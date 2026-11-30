@@ -145,3 +145,18 @@ Official references are in the site's Resources menu: Linux man-pages, docs.kern
 - AWS DDoS mitigation: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/mitigation-techniques.html
 - Cloudflare proactive defense: https://developers.cloudflare.com/ddos-protection/best-practices/proactive-defense/
 - NGINX request limiting: https://nginx.org/en/docs/http/ngx_http_limit_req_module.html
+
+## Python 코드 초압축 가이드 (v5)
+
+왼쪽 네트워크/OS/DDoS 모듈 31개와 Workspace 주요 탭, 시뮬레이터 내부 탭을 포함해 총 63개의 Python 3 표준 라이브러리 예제를 제공합니다. 예제는 코드 복사 후 `python3 example.py`로 로컬에서 실행합니다. 브라우저의 시뮬레이터는 JavaScript이며, Python 코드를 실제로 실행하지 않습니다. 각 코드에는 예상 결과와 오탐/보안 주의사항이 표시됩니다. 모든 Python 63개 코드 스니펫은 문법·기본 실행 검증을 통과했습니다.
+
+### 63개 Python 핵심 예제 CLI
+
+```bash
+python labs/python_quick_examples.py --list
+python labs/python_quick_examples.py oslab:fd
+python labs/python_quick_examples.py detection:beacon
+python labs/python_quick_examples.py --show ddoslab:tokens
+```
+
+모든 예제는 합성/로컬 정보만 다루며 공격 트래픽을 발생시키지 않습니다.
