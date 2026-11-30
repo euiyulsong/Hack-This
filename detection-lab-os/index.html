@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1020">
+<meta name="description" content="네트워크·운영체제와 Detection Engineering의 핵심을 배우고, 공격 시나리오·탐지 룰·오탐 평가를 브라우저에서 직접 실습하는 한국어 핸즈온 랩">
+<title>Detection Lab · Network to Agentic Security</title>
+<style>:root{--bg:#080d19;--panel:#0e1627;--panel2:#111c30;--panel3:#192740;--border:#233049;--muted:#8291aa;--text:#e9f0fa;--accent:#7cf3be;--accent2:#67aef6;--warn:#f3bd70;--danger:#ff8495;--purple:#bcabff;--mono:'DM Mono',monospace;--sans:'Inter','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.68}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}::selection{background:#235e55;color:white}
+.app{display:flex;min-height:100vh}.sidebar{width:262px;flex-shrink:0;position:sticky;top:0;height:100vh;background:#0b1322;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:20}.brand{padding:26px 22px 28px;display:flex;align-items:center;gap:11px}.brand-icon{height:39px;width:39px;border-radius:12px;background:var(--accent);color:#0d2c26;font:900 22px var(--sans);display:flex;align-items:center;justify-content:center;letter-spacing:-2px}.brand-icon span{color:#298b70}.brand strong{font-size:12px;letter-spacing:1px;display:block}.brand small{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:1.15px;margin-top:2px}.sidebar-scroll{padding:0 12px;overflow-y:auto;flex:1}.sidebar-scroll::-webkit-scrollbar{width:4px}.sidebar-scroll::-webkit-scrollbar-thumb{background:var(--border)}.nav-section{display:flex;justify-content:space-between;padding:22px 13px 10px;font:10px var(--mono);letter-spacing:1.25px;color:#60728e}.nav-item{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:#a4b2c6;padding:9px 13px;border-radius:8px;text-align:left;font-size:12px;margin:2px 0;transition:.17s}.nav-item:hover{color:var(--text);background:#162239}.nav-item.active{color:var(--accent);background:#17342e}.nav-icon{font:16px var(--mono);width:20px;text-align:center}.nav-badge{font:10px var(--mono);margin-left:auto;border:1px solid #335c51;border-radius:4px;padding:0 5px}.lesson-dot{width:7px;height:7px;border:1px solid #65758e;border-radius:50%;margin:0 6px}.lesson-dot.done{background:var(--accent);border-color:var(--accent)}.sidebar-bottom{font:10px var(--mono);color:var(--accent);border-top:1px solid var(--border);margin:15px;padding:16px 8px 2px}.sidebar-bottom small{color:var(--muted);display:block;margin:3px 0 0 15px}.online-dot{display:inline-block;background:var(--accent);width:7px;height:7px;border-radius:50%;margin-right:7px}.main-shell{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:67px;padding:0 39px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#090e1aed;backdrop-filter:blur(15px);z-index:10}.breadcrumbs{display:flex;gap:12px;align-items:center;font:10px var(--mono);letter-spacing:1px;color:var(--muted)}.breadcrumbs b{font-weight:400;color:#43536b}.breadcrumbs strong{font-size:11px;color:var(--text);font-weight:500;letter-spacing:.3px}.topbar-right{display:flex;gap:20px;align-items:center}.status{font:10px var(--mono);color:var(--accent)}.status i{display:inline-block;height:6px;width:6px;border-radius:50%;background:var(--accent);margin-right:4px}.today-pill{color:#8a9bb3;font:10px var(--mono);padding:5px 8px;border:1px solid var(--border);border-radius:5px}.mobile-toggle{display:none}.footer{margin-top:auto;border-top:1px solid var(--border);padding:20px 40px;color:#667893;font-size:11px;display:flex;justify-content:space-between}
+main{max-width:1320px;width:100%;padding:36px 42px 55px;margin:0 auto}.eyebrow{color:var(--accent);font:11px var(--mono);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}.page-title{font-weight:800;font-size:clamp(26px,3vw,39px);letter-spacing:-1.5px;line-height:1.32;margin:0}.page-sub{color:#a0b0c5;max-width:820px;font-size:14px;line-height:1.9;margin:14px 0 26px}.accent{color:var(--accent)}.headline-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.hero{border:1px solid #2c4b53;background:radial-gradient(ellipse at 87% 5%,#24484999,transparent 48%),linear-gradient(125deg,#152238,#101a2c);padding:33px 36px;border-radius:14px;margin-bottom:23px;position:relative;overflow:hidden}.hero:after{content:'◈';position:absolute;right:35px;top:7px;font-size:155px;color:#5decb012;pointer-events:none}.hero h1{font-size:clamp(29px,3.5vw,48px);line-height:1.24;letter-spacing:-2px;margin:5px 0 13px;font-weight:800}.hero p{color:#a9bed0;max-width:660px;line-height:1.95}.hero-actions{display:flex;gap:9px;margin-top:25px;flex-wrap:wrap}.button{border:1px solid var(--border);padding:10px 16px;border-radius:7px;background:var(--panel3);color:#d9e6f6;font-weight:600;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.button:hover{border-color:#4c6882;background:#20344d;text-decoration:none}.button.primary{background:var(--accent);border-color:var(--accent);color:#08211b}.button.primary:hover{background:#a7ffd8}.button.ghost{background:transparent}.button.sm{padding:7px 11px;font-size:11px}.button:disabled{opacity:.45;cursor:not-allowed}
+.stats-grid,.grid-2,.grid-3,.grid-4{display:grid;gap:14px}.stats-grid{grid-template-columns:repeat(4,1fr);margin-bottom:26px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.card,.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:21px}.stat-card .number{font-size:30px;font-weight:800;letter-spacing:-1px;margin:4px 0}.stat-label,.overline{font:10px var(--mono);color:var(--muted);letter-spacing:1.1px}.stat-desc{font-size:11px;color:#8798ae}.section-title{font-size:18px;letter-spacing:-.6px;font-weight:750;margin:34px 0 13px;display:flex;align-items:center;justify-content:space-between}.section-title small{font-size:11px;color:var(--muted);font-weight:400}.card h3{margin:0 0 7px;font-size:15px}.card p{color:var(--muted);font-size:12px;line-height:1.8;margin:7px 0 0}.lesson-card{display:flex;flex-direction:column;min-height:182px;cursor:pointer;transition:transform .15s,border-color .15s}.lesson-card:hover{transform:translateY(-3px);border-color:#427262}.lesson-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.lesson-num{font:11px var(--mono);color:var(--accent)}.tag{display:inline-block;padding:3px 7px;background:#233044;color:#a8c0d9;border:1px solid #33445e;border-radius:5px;font:10px var(--mono);white-space:nowrap}.tag.p0{background:#3d3032;color:#ffc6a9;border-color:#655047}.tag.p1{background:#263a3c;color:#9ad5cc;border-color:#355752}.tag.green{background:#153b31;color:#77edb9;border-color:#28634f}.tag.red{background:#432a38;color:#f8b2bb;border-color:#6d3a4b}.lesson-card .bottom{margin-top:auto;padding-top:16px;font:11px var(--mono);color:#9db1c7}.progress-line{background:#1b2a42;border-radius:12px;height:7px;overflow:hidden;margin-top:9px}.progress-line>div{height:100%;background:linear-gradient(90deg,#4ebea0,#86efbd);transition:width .3s}.muted{color:var(--muted)}.mono{font-family:var(--mono)}.kicker{font:10px var(--mono);letter-spacing:1.2px;color:var(--accent)}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:22px}.article{min-width:0}.article-block{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:24px 28px;margin:14px 0}.article h2{font-size:19px;margin:4px 0 11px}.article h3{font-size:14px;margin:20px 0 8px}.article p,.article li{font-size:13px;color:#bdcbda;line-height:1.95}.article ul,.article ol{padding-left:20px}.article li{margin:5px 0}.article strong{color:#eff6fb}.article code,.inline-code{font:12px var(--mono);background:#1c2c44;color:#a5f0d2;padding:2px 5px;border-radius:4px}.article pre,.code-block{background:#07101e;border:1px solid #283854;padding:16px 17px;color:#bce8e2;white-space:pre-wrap;overflow:auto;font:12px/1.8 var(--mono);border-radius:7px}.article table,.data-table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}.article th,.data-table th{color:#b4cadc;background:#16243a;font-weight:600}.article th,.article td,.data-table td,.data-table th{padding:10px 11px;border-bottom:1px solid #223049}.article td{color:#b2c2d6}.callout{background:#142e31;border-left:3px solid #71dcb4;color:#bbefde;font-size:12px;line-height:1.85;padding:13px 16px;border-radius:0 6px 6px 0;margin:16px 0}.callout.warn{background:#332c26;border-color:#e7ae65;color:#e9cfac}.right-rail{position:sticky;top:88px;align-self:start}.toc-box{margin-bottom:15px}.toc-box .cap{font:10px var(--mono);color:var(--muted);letter-spacing:1px}.toc-box p{font-size:12px;color:#c0d0df}.check-row{display:flex;align-items:center;gap:9px;font-size:12px;padding:8px 0}.check-row input{accent-color:var(--accent);width:15px;height:15px}.reference-list{padding:0;margin:12px 0;list-style:none}.reference-list li{margin:10px 0;font-size:12px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font:11px var(--mono);color:#a8bacf}.field input,.field select,.field textarea,.select,input[type=number],input[type=text]{background:#0b1525;color:#e3ecfa;border:1px solid #33445d;border-radius:7px;padding:10px 11px;min-width:0;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.field input[type=range]{padding:0;accent-color:var(--accent);width:100%;border:0}.controls-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.controls-row .field{min-width:150px;flex:1}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head h3{margin:0;font-size:14px}.tab-bar{display:flex;gap:4px;padding:5px;background:#111d31;border:1px solid var(--border);border-radius:9px;margin:22px 0 18px;overflow-x:auto}.tab{border:0;background:transparent;color:#94a5b9;padding:10px 15px;border-radius:6px;white-space:nowrap;font-size:12px}.tab.active{background:#23423d;color:var(--accent);font-weight:700}.lab-output{background:#07111f;border:1px solid #20344e;border-radius:8px;padding:16px;font:12px/1.8 var(--mono);color:#b8d6e8;white-space:pre-wrap;overflow:auto;min-height:100px}.event-row{cursor:pointer}.event-row:hover{background:#192c43}.event-row.selected{background:#21403e}.table-wrap{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--border);border-radius:8px}.data-table{white-space:nowrap}.data-table td{font:11px var(--mono);color:#b6c9de}.data-table th{font:10px var(--mono);letter-spacing:.5px;position:sticky;top:0;z-index:2}.data-table tr:last-child td{border:0}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#6b9cc7}.dot.attack{background:#ff899d}.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{padding:13px;border:1px solid var(--border);border-radius:8px;background:#102039}.metric .val{font-size:22px;font-weight:800}.metric .lab{font:10px var(--mono);color:var(--muted)}.metric.good .val{color:var(--accent)}.metric.bad .val{color:var(--danger)}.steps{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.step{padding:8px 12px;border:1px solid #375067;background:#132339;border-radius:8px;font:12px var(--mono)}.step.active{color:#0f2922;background:var(--accent);border-color:var(--accent)}.code-editor{background:#08111f;color:#b8eadb;border:1px solid #36516e;border-radius:8px;width:100%;min-height:330px;padding:19px;font:12px/1.75 var(--mono);tab-size:2;white-space:pre;resize:vertical;outline:none}.code-editor:focus{border-color:var(--accent)}.pill-group{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#1b2b40;border:1px solid #314663;padding:7px 10px;border-radius:6px;color:#b2cce3;font:11px var(--mono)}.pill.active{background:#244740;color:var(--accent);border-color:#417263}.question{margin:14px 0;padding:18px;border:1px solid var(--border);border-radius:9px;background:var(--panel)}.question h3{font-size:13px;margin:0 0 14px}.answer-option{display:block;padding:10px 13px;margin:6px 0;border-radius:6px;background:#14243a;border:1px solid #2a4056;cursor:pointer;font-size:12px}.answer-option input{accent-color:var(--accent);margin-right:10px}.answer-option.correct{border-color:#3b9b74;background:#19392f}.answer-option.wrong{border-color:#9e5057;background:#3b272f}.quiz-result{font-size:27px;font-weight:800}.code-sample{position:relative}.copy-btn{position:absolute;top:8px;right:8px}.split-panel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.timeline{position:relative;padding-left:24px}.timeline:before{content:'';position:absolute;left:8px;top:7px;bottom:12px;background:#35536a;width:1px}.timeline-item{position:relative;margin:0 0 17px}.timeline-item:before{content:'';width:8px;height:8px;background:var(--accent);border:3px solid #193d37;position:absolute;left:-22px;top:5px;border-radius:50%}.timeline-item strong{display:block;font-size:12px}.timeline-item span{font-size:12px;color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;padding:13px 18px;border-radius:8px;background:#1f4d43;color:#cbffea;box-shadow:0 10px 35px #0008;z-index:100;font-size:12px}
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}.grid-4{grid-template-columns:repeat(2,1fr)}.lesson-layout{grid-template-columns:1fr}.right-rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:780px){.sidebar{position:fixed;left:-270px;transition:left .2s;box-shadow:5px 0 30px #0005}.sidebar.open{left:0}.mobile-toggle{display:block;background:none;border:0;color:var(--text);font-size:22px;margin-right:14px}.topbar{padding:0 18px}.topbar-right .today-pill{display:none}main{padding:22px 16px 44px}.hero{padding:25px 23px}.hero:after{display:none}.hero h1{letter-spacing:-1px}.grid-2,.grid-3,.split-panel{grid-template-columns:1fr}.metrics-grid{grid-template-columns:repeat(2,1fr)}.footer{padding:17px 20px}.footer span:last-child{display:none}.article-block{padding:20px}.right-rail{grid-template-columns:1fr}.headline-row{flex-direction:column}.stats-grid{gap:9px}.stat-card{padding:14px}.stat-card .number{font-size:25px}}
+
+/* Deep learning and cookbook additions */
+.depth-section{border-color:#365d5b;background:linear-gradient(180deg,#132335,#101c2c)}
+.depth-section .overline{color:var(--accent)}.depth-section>h2{margin:14px 0 14px}
+.depth-section .hint{font-size:12px;color:#9dccba}.depth-links{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.code-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 7px;color:#90c5b1;font:10px var(--mono);letter-spacing:.5px}
+.code-heading .button{white-space:nowrap}.inline-action{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0}.recipe-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;align-items:start}.recipe-list{display:flex;flex-direction:column;gap:6px;max-height:800px;overflow:auto}.recipe-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#101a2b;border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);text-align:left}.recipe-row:hover,.recipe-row.selected{border-color:#4d8e7e;background:#173129}.recipe-row strong{font-size:13px}.recipe-row small{color:var(--muted);font-size:11px;line-height:1.6}.recipe-detail pre{white-space:pre;overflow:auto;max-height:640px}.recipe-detail p{color:#b9cbe0}.case-hero{border:1px solid #335a61;border-radius:11px;background:linear-gradient(125deg,#192b3d,#102b2b);padding:23px 26px;margin-bottom:18px}.case-hero h2{font-size:24px;margin:7px 0}.case-hero p{color:#bfd3e3;line-height:1.8}.detail-list{padding-left:21px;color:#b9cbe0;font-size:12px;line-height:1.9}.detail-list li{margin:7px 0}.card .code-block{white-space:pre;overflow-x:auto;max-height:510px}.depth-section pre{white-space:pre;overflow-x:auto}.depth-section .table-wrap{max-height:unset}.recipe-grid .card{min-width:0}
+@media(max-width:1000px){.recipe-grid{grid-template-columns:1fr}.recipe-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
+@media(max-width:550px){.recipe-list{grid-template-columns:1fr}.depth-links{display:block}.depth-links a{display:block;margin-top:12px}.case-hero{padding:17px}.recipe-detail{padding:15px}.depth-section{padding:18px}}
+
+/* OS learning modules and interactive sandbox */
+.os-panel{margin-top:20px;min-height:190px}.os-panel h3{margin:0 0 13px}.os-panel p{font-size:12px;color:#bed2e2;line-height:1.8}.os-output{margin-top:14px}.os-flow{margin:16px 0;display:grid;gap:8px}.os-flow-step{display:flex;gap:14px;align-items:center;padding:13px 14px;background:#101f32;border:1px solid #30445b;border-radius:8px;font-size:12px;line-height:1.65}.os-flow-step span:last-child{flex:1}.os-process-tree,.os-fd-box{font:12px/2 var(--mono);white-space:pre-wrap;background:#0b1424;border:1px solid #31445b;padding:16px;border-radius:8px;margin-top:17px;color:#c3e4f0}.os-gantt{display:flex;align-items:stretch;gap:2px;margin:16px 0;min-height:60px;overflow:auto}.os-gantt-chunk{min-width:35px;background:#234d4d;border:1px solid #3b736c;color:#b8f2d9;text-align:center;display:flex;flex-direction:column;justify-content:center;padding:8px 2px;font:12px var(--mono)}.os-gantt-chunk:nth-child(even){background:#213b59;border-color:#34537d}.os-gantt-chunk small{font-size:9px;color:#b5c9d4;margin-top:2px}.os-queue{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}.os-worker{min-width:52px;background:#10233b;border:1px solid #34516b;border-radius:7px;text-align:center;padding:14px 8px;font:bold 12px var(--mono);color:#a8bcca}.os-worker.running{background:#193c34;border-color:#487862;color:#b9ffdf}.os-worker small{display:block;font-size:9px;margin-top:5px}.os-quiz-count{font:12px var(--mono);color:#a7cfbc;margin:10px 0}.os-tab-bar{flex-wrap:wrap;overflow:visible}.os-tab-bar .tab{flex:1 1 100px}.article-block h2{line-height:1.35}.article pre{font-size:11px}@media(max-width:780px){.os-gantt{min-width:0}.os-gantt-chunk{min-width:32px}.os-tab-bar .tab{flex:1 1 110px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">D<span>·</span></div><div><strong>DETECTION LAB</strong><small>NETWORK → AI SECURITY</small></div></div>
+  <div class="sidebar-scroll">
+   <div class="nav-section">WORKSPACE</div>
+   <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>대시보드</button>
+   <button class="nav-item" data-view="simulator"><span class="nav-icon">⌁</span>네트워크 실습<span class="nav-badge">4</span></button>
+   <button class="nav-item" data-view="logs"><span class="nav-icon">⌕</span>로그 탐색기</button>
+   <button class="nav-item" data-view="detection"><span class="nav-icon">◇</span>탐지 룰 실험실</button>
+   <button class="nav-item" data-view="coding"><span class="nav-icon">{ }</span>코드 실습</button>
+   <button class="nav-item" data-view="cookbook"><span class="nav-icon">⌘</span>Python 레시피<span class="nav-badge">14</span></button>
+   <button class="nav-item" data-view="playbooks"><span class="nav-icon">▤</span>조사 플레이북<span class="nav-badge">8</span></button>
+   <button class="nav-item" data-view="streamlab"><span class="nav-icon">⥈</span>Event-time 실습</button>
+   <button class="nav-item" data-view="quiz"><span class="nav-icon">☑</span>실력 점검</button>
+   <div class="nav-section">NETWORK + DETECTION <span id="progressMini">0/13</span></div>
+   <div id="lessonNav"></div>
+   <div class="nav-section">OPERATING SYSTEMS <span id="osProgressMini">0/11</span></div>
+   <button class="nav-item" data-view="oslab"><span class="nav-icon">▣</span>OS 인터랙티브 실습<span class="nav-badge">8</span></button>
+   <div id="osLessonNav"></div>
+   <div class="nav-section">REFERENCE</div>
+   <button class="nav-item" data-view="resources"><span class="nav-icon">↗</span>공식 문서·코드</button>
+  </div>
+  <div class="sidebar-bottom"><div class="online-dot"></div>100% LOCAL SIMULATION<br><small>실제 네트워크 전송·스캔 없음</small></div>
+ </aside>
+ <div class="main-shell">
+  <header class="topbar"><button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">☰</button><div class="breadcrumbs"><span>ACADEMY</span><b>/</b><strong id="crumb">Overview</strong></div><div class="topbar-right"><span class="status"><i></i> INTERACTIVE LAB</span><span class="today-pill">2026 EDITION</span></div></header>
+  <main id="page" tabindex="-1"></main>
+  <footer class="footer"><span>Detection Lab · 안전한 합성 로그 데이터 기반 교육용 시뮬레이션</span><span>Learn · Detect · Investigate</span></footer>
+ </div>
+</div>
+<script>
+/* Detection Lab learning content. All code and data are educational. */
+window.LESSONS = [
+{ id:'fundamentals',title:'보안 네트워크 전체 그림',level:'P0',duration:'25분',summary:'패킷 → 흐름 → 텔레메트리 → 탐지 → 대응의 연결 구조',goals:['5-tuple과 Network Flow를 구분한다','어떤 장비/로그가 어떤 증거를 남기는지 설명한다'],html:`
+<h2>1. 실무 관점의 네트워크</h2><p>Detection Engineer가 네트워크를 배우는 이유는 프로토콜을 구현하기 위해서가 아니라 <strong>공격 행위가 어떤 데이터로 관측되는지</strong> 이해하기 위해서다. 패킷은 헤더와 페이로드를 포함한 통신 단위이고, Flow는 동일한 5-tuple을 공유하는 연결의 집계다. 둘은 동일하지 않다.</p>
+<pre>Endpoint / Workload (process, user, container)
+  ↓  packet: Ethernet → IP → TCP/UDP → App
+Network / Host Sensor (SPAN, TAP, EDR)
+  ↓  telemetry: Zeek / Suricata / VPC Flow / Sysmon
+Collector → Kafka → Schema validation → Enrichment
+  ↓
+Rule / anomaly detector → Alert → SIEM → Investigation
+  ↓
+Analyst / Agent → 승인 → SOAR 대응 → 감사 로그</pre>
+<h3>가시성의 계층</h3><table><tr><th>관측 지점</th><th>볼 수 있는 것</th><th>못 보는 것 / 주의점</th></tr><tr><td>Network Flow</td><td>IP/Port/Protocol/Bytes/Duration</td><td>프로세스/HTTP 본문/URL 경로 대부분</td></tr><tr><td>Zeek protocol logs</td><td>DNS 질의, HTTP, TLS 메타데이터</td><td>암호화된 내용은 통상 불가</td></tr><tr><td>EDR</td><td>PID, 프로세스 트리, 파일, 연결</td><td>미설치 장비, 커널/센서 사각지대</td></tr><tr><td>Identity / IAM</td><td>계정, 로그인, 권한 사용</td><td>패킷 구조 자체</td></tr></table>
+<div class="callout">이 사이트의 <strong>합성 이벤트</strong>는 교육 편의를 위해 flow·DNS·EDR·인증 정보를 하나로 합친 통합 스키마다. 실제 Zeek conn.log 하나만으로 프로세스 이름이나 로그인 실패를 알 수 있는 건 아니다.</div>
+<h3>5-tuple</h3><p><code>(src_ip, src_port, dst_ip, dst_port, protocol)</code>이 연결의 기본 식별자다. 실무에서는 NAT 전후 IP, 트래픽 방향, 호스트 ID, 클라우드 리소스 ID, 시간도 함께 기록한다.</p>
+<pre>{ "src_ip": "10.0.1.10", "src_port": 53022,
+  "dst_ip": "203.0.113.8", "dst_port": 443,
+  "proto": "tcp", "ts": "...", "bytes_out": 4200 }</pre>
+<h3>어떤 공격이 어디에 보이나?</h3><ul><li>Port Scan → 여러 목적지 포트, 실패한 TCP 연결, SYN 위주 트래픽</li><li>C2 Beaconing → 고정 목적지로 유사한 시간 간격의 연결</li><li>DNS Tunneling → 긴 하위 도메인, 인코딩 같은 랜덤 문자열, 비정상 쿼리량</li><li>Lateral Movement → SMB/RDP/SSH, 내부 자산 간 새로운 연결 및 계정 행위</li><li>Exfiltration → 기준선 대비 업로드량 급증, 새 외부 목적지, 데이터 접근 증거</li></ul>
+`},
+{ id:'tcp',title:'TCP / UDP / 패킷 분석',level:'P0',duration:'45분',summary:'3-way handshake, SYN/RST, 재전송, TCP 상태와 UDP/QUIC',goals:['SYN·SYN-ACK·ACK·RST의 의미를 구분한다','연결 실패와 스캔 징후의 상관관계를 설명한다'],html:`
+<h2>2. TCP 연결의 생애주기</h2><p>TCP는 순서/재전송/흐름제어를 담당하는 전송 계층 프로토콜이다. <strong>3-way handshake</strong>는 <code>SYN → SYN/ACK → ACK</code>. 각 세그먼트는 순서 번호와 acknowledgment 번호를 사용한다. 방화벽 정책, SYN backlog, 타임아웃 때문에 SYN을 보냈어도 연결이 성립하지 않을 수 있다.</p>
+<pre>Client                 Server
+SYN seq=x       ──────→
+                ←────── SYN + ACK seq=y, ack=x+1
+ACK ack=y+1     ──────→
+[Established, app data can flow]
+FIN/ACK or RST → normal close or abrupt termination</pre>
+<h3>플래그가 탐지에서 의미하는 것</h3><table><tr><th>표시</th><th>용도</th><th>보안 해석</th></tr><tr><td>SYN</td><td>연결 시작</td><td>많은 서로 다른 포트 대상 SYN은 스캔 후보</td></tr><tr><td>SYN/ACK</td><td>연결 수락</td><td>응답 유무로 접근 가능성 추론 가능</td></tr><tr><td>RST</td><td>연결 즉시 종료</td><td>닫힌 포트/정책/앱 종료 등 다양한 원인</td></tr><tr><td>FIN</td><td>정상적 종료 절차</td><td>완료된 세션이나 종료 흐름 해석</td></tr><tr><td>PSH</td><td>데이터 전달 힌트</td><td>단독으로 악성 판단 불가</td></tr></table>
+<p>Zeek <code>conn_state</code>에서는 <code>SF</code>(정상 종료), <code>S0</code>(SYN만 관측), <code>REJ</code>(연결 거부), <code>RSTO</code>(originator RST) 등의 상태를 본다. 이는 <strong>Zeek의 분석 결과</strong>이며 OS TCP 상태 이름과 1:1로 같지 않다.</p>
+<h3>UDP · ICMP · QUIC</h3><ul><li>UDP는 연결 수립/전송 보장을 제공하지 않는다. DNS와 QUIC에서 흔하다.</li><li>ICMP는 도달 불가, TTL 초과, Ping 등에 활용된다. 차단 또는 누락이 흔하다.</li><li>QUIC은 UDP 위에서 암호화·재전송·혼잡제어를 처리한다. HTTP/3에서 사용되므로 TCP만 보면 일부 웹 트래픽을 놓친다.</li></ul>
+<div class="callout warn">스캐닝 탐지는 SYN만 보면 위험하다. 정상적인 헬스 체크, 모니터링, 재시도, 로드밸런서 동작도 대량의 SYN을 만들 수 있다. Host/IP 별 baseline과 Allowlist를 결합해야 한다.</div>
+<h3>실습 명령 (본인 환경·허가된 PCAP에서만)</h3><pre>tcpdump -nn -r sample.pcap 'tcp or udp'
+# Wireshark display filter
+# tcp.flags.syn == 1 && tcp.flags.ack == 0
+# tcp.analysis.retransmission
+# dns || tls || quic</pre>
+<p>홈의 네트워크 실습에서 TCP 3-way handshake 단계를 클릭해보자.</p>`},
+{ id:'ip',title:'IP / CIDR / Routing / NAT',level:'P0',duration:'45분',summary:'Subnet, gateway, private IP, SNAT/DNAT, 5-tuple 변형',goals:['CIDR 네트워크/브로드캐스트 주소를 계산한다','NAT 전후 로그 상의 IP 차이를 설명한다'],html:`
+<h2>3. IP와 서브넷</h2><p>IPv4는 32비트 주소이고 <code>10.0.4.0/24</code>는 상위 24비트가 네트워크 식별자라는 뜻이다. IPv6는 128비트이며 별도 주소/라우팅 지식이 필요하다. 빠른 학습에서는 IPv4 CIDR를 먼저 익히고 IPv6 로그에도 동일한 탐지 원칙을 적용한다.</p>
+<table><tr><th>CIDR</th><th>주소 개수</th><th>일반적인 용도</th></tr><tr><td>/16</td><td>65,536</td><td>대규모 내부 주소 공간</td></tr><tr><td>/24</td><td>256</td><td>하나의 작은 IPv4 서브넷</td></tr><tr><td>/32</td><td>1</td><td>특정 호스트</td></tr></table>
+<p>사설 IPv4 범위는 <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>이다. <code>203.0.113.0/24</code>와 <code>198.51.100.0/24</code>는 문서용 예시 주소이고 실제 공격 인프라가 아니다.</p>
+<h3>Routing</h3><p>호스트는 목적지 IP에 대해 가장 구체적으로 일치하는 경로(Longest Prefix Match)를 선택한다. 목적지가 자기 서브넷 밖이면 일반적으로 Gateway로 전달한다. 탐지에서는 <em>내부→내부</em> 통신(East-West)과 <em>내부→외부</em> 통신(North-South)을 구분하는 것이 중요하다.</p>
+<h3>NAT</h3><ul><li><strong>SNAT</strong>: 출발지 주소/포트를 변경. 많은 내부 호스트가 하나의 공인 IP로 나갈 수 있다.</li><li><strong>DNAT</strong>: 목적지 주소/포트를 변경. 로드밸런서/포트 포워딩 상황에서 등장.</li><li>탐지에선 NAT 전후 로그의 연결을 매칭해야 원래 프로세스나 호스트를 찾을 수 있다.</li></ul>
+<pre>Before SNAT: 10.0.1.7:51234 → 198.51.100.9:443
+After SNAT : 198.51.100.1:40002 → 198.51.100.9:443
+# 다른 src IP! NAT 매핑 시각·port·flow ID로 상관분석</pre>
+<div class="callout">IP주소 단독으로 사용자를 식별하지 마라. DHCP, NAT, VPN, Proxy, IPv6 Privacy Address 때문에 IP→주체 매핑은 시간에 따라 바뀐다.</div><p>네트워크 실습 탭의 <strong>CIDR 계산기</strong>에서 /16, /24, /28을 바꿔보자.</p>`},
+{ id:'dns',title:'DNS 공격 탐지',level:'P0',duration:'50분',summary:'Resolver, 레코드, NXDOMAIN, DGA, DNS Tunneling, DoH',goals:['DNS 질의를 읽고 이상 징후를 제시한다','DNS 단독 탐지의 오탐·가시성 문제를 설명한다'],html:`
+<h2>4. DNS가 중요한 이유</h2><p>DNS는 사람 친화적인 이름을 IP나 기타 레코드로 바꿔준다. 애플리케이션은 로컬 캐시→재귀 리졸버→권한 DNS 서버 등의 경로를 통해 해석한다. DNS는 일반적으로 UDP/53을 사용하지만 TCP/53, DoT(853), DoH(HTTPS)도 존재한다.</p>
+<table><tr><th>유형</th><th>뜻</th><th>탐지 관점</th></tr><tr><td>A / AAAA</td><td>IPv4 / IPv6 주소</td><td>새로운 목적지·도메인</td></tr><tr><td>CNAME</td><td>별칭</td><td>최종 대상 도메인 확인</td></tr><tr><td>TXT</td><td>텍스트</td><td>터널링에 악용될 수 있으나 정상 사용 광범위</td></tr><tr><td>MX</td><td>메일 서버</td><td>메일 전송 관련 검증</td></tr><tr><td>NXDOMAIN</td><td>없는 이름</td><td>DGA 의심 후보, 정상 오타도 발생</td></tr><tr><td>TTL</td><td>캐시 유효 기간</td><td>짧거나 긴 TTL은 단독 IOC가 아님</td></tr></table>
+<h3>DNS Tunneling / DGA 분석</h3><p>공격자는 고유한 서브도메인을 대량 생성하거나, 데이터를 인코딩하여 DNS 이름의 일부로 담을 수 있다. 탐지 Feature는 <code>qname_length</code>, 첫 번째 label 길이, label entropy, NXDOMAIN 비율, 고유 서브도메인 수, 쿼리 간격, 신규 도메인 여부다.</p>
+<pre># 교육용 의심 패턴 (실제 악성 도메인 아님)
+7m8qa3p9nz2x5q.lab-demo.invalid
+2kq82mflc7n5w.lab-demo.invalid
+
+# 정상적이지만 길 수 있음
+assets-0123456789abcdef.cdn.example.com</pre>
+<div class="callout warn">높은 엔트로피나 긴 도메인은 DGA의 증거가 아니다. CDN, telemetry, tracking, cloud 서비스도 유사한 패턴을 만든다. 재귀 리졸버에서 관측하면 단말의 개별 DNS 요청이 캐시 때문에 보이지 않을 수 있다. DoH/DoT는 추가적인 가시성 문제를 만든다.</div>
+<p>네트워크 실습의 DNS 분석기에서 임의의 도메인을 넣고 길이, 엔트로피, 비정상 특징을 비교해보자.</p>`},
+{ id:'http',title:'HTTP / HTTPS / TLS',level:'P0',duration:'50분',summary:'HTTP 메소드와 응답, TLS 협상, SNI, 암호화된 트래픽 관측 한계',goals:['HTTP 메타데이터와 암호화된 콘텐츠를 구분한다','TLS 기반 C2 탐지에서 확인 가능한 필드를 설명한다'],html:`
+<h2>5. HTTP의 기본 구조</h2><p>HTTP Request는 Method, Path, Headers, Body로 구성된다. 응답에는 Status Code와 Headers/Body가 있다. HTTP/2는 멀티플렉싱, HTTP/3는 QUIC 기반이다.</p>
+<pre>GET /api/v1/invoices HTTP/1.1
+Host: app.example.com
+User-Agent: LabClient/1.0
+Authorization: Bearer [REDACTED]
+
+HTTP/1.1 200 OK
+Content-Type: application/json</pre>
+<table><tr><th>항목</th><th>예시</th><th>의미</th></tr><tr><td>Method</td><td>GET POST PUT DELETE</td><td>행위 유형. POST만으로 유출 판단 X</td></tr><tr><td>Status</td><td>200 301 403 404 429 500</td><td>실패 증가·재시도 패턴 확인</td></tr><tr><td>Host / URI</td><td>api.example.com /v1</td><td>보이는 조건이면 목적지·경로 분석</td></tr><tr><td>User-Agent</td><td>curl/8.0</td><td>클라이언트 힌트. 위조 가능</td></tr></table>
+<h3>TLS Handshake</h3><p>TLS는 서버 인증·키 합의·암호화를 지원한다. 일반 HTTPS 443 연결에서는 네트워크 센서가 IP, 포트, 타이밍, 크기와 일부 TLS handshake 메타데이터를 관측할 수 있지만 <strong>HTTP URL path, body, Authorization header는 기본적으로 읽을 수 없다</strong>.</p>
+<pre>ClientHello: TLS versions, cipher suites, extensions, SNI* 
+ServerHello: parameters / key agreement
+Certificate + authentication (TLS 1.3 encrypted phase)
+Encrypted Application Data (HTTP contents are encrypted)
+* ECH 사용 시 실제 서버 이름도 숨겨질 수 있음</pre>
+<h3>세부 포인트</h3><ul><li>SNI(Server Name Indication): 전통적인 TLS ClientHello에 있는 서버 이름, ECH 등에서 노출이 제한될 수 있다.</li><li>ALPN: h2, http/1.1 등 응용 프로토콜 협상. HTTP/3/QUIC는 별도 고려.</li><li>JA3/JA4: 클라이언트의 TLS/QUIC 특성 기반 fingerprint. 버전, 수집 조건, 충돌과 오탐 가능성 존재.</li><li>Proxy / TLS inspection: 정책·법적 요건 충족 시 가시성이 늘 수 있으나 추가 구성 필요.</li></ul>
+<div class="callout">네트워크 Flow 한 줄만으로 “HTTPS에서 어떤 파일을 업로드했다”라고 단정하면 안 된다. Flow bytes 증가, EDR 파일 접근, Proxy 로그, Cloud object access log 등 다중 증거가 필요하다.</div>`},
+{ id:'firewall',title:'Firewall / ACL / VPN',level:'P1',duration:'40분',summary:'Stateful filtering, ingress/egress, 방화벽 로그, 터널·프록시',goals:['Stateful firewall과 ACL의 차이를 설명한다','정상 연결과 차단 이벤트를 보안상 해석한다'],html:`
+<h2>6. 방화벽이 보는 것</h2><p>네트워크 ACL은 규칙에 따라 패킷을 허용하거나 차단한다. Stateful firewall은 기존 연결의 상태를 추적하여 응답 트래픽을 판단한다. WAF는 일반적으로 L7 HTTP 요청을 대상으로 규칙을 적용한다.</p>
+<table><tr><th>장치</th><th>주 관측 단위</th><th>주의</th></tr><tr><td>L3/L4 Firewall</td><td>IP/Port/Protocol/State</td><td>암호화된 본문은 보지 못함</td></tr><tr><td>WAF</td><td>HTTP request / headers</td><td>호스트 내부 프로세스 행위는 별도</td></tr><tr><td>IDS/IPS</td><td>서명/프로토콜/행위</td><td>암호화·트래픽 미러링·성능 제약</td></tr><tr><td>VPN / Proxy</td><td>터널/사용자/목적지</td><td>종단 IP와 사용자 상관분석 필요</td></tr></table>
+<h3>Ingress vs Egress</h3><p><strong>Ingress</strong>는 자산으로 들어오는 통신, <strong>Egress</strong>는 자산에서 나가는 통신이다. C2/유출에는 Egress, 공개 포트 공격에는 Ingress가 자주 중요하다. 내부 자산 간 East-West traffic도 놓치지 않아야 한다.</p>
+<pre># 교육용 정책 예시, 실행 명령 아님
+ALLOW 10.0.0.0/16 → 10.0.2.10:443 TCP
+DENY  0.0.0.0/0   → 10.0.2.10:22 TCP
+ALLOW ESTABLISHED return traffic
+# 더 구체적인 예외·상태·순서는 제품별로 다름</pre>
+<div class="callout warn">Firewall의 DENY 횟수가 많다고 반드시 공격은 아니다. 잘못된 설정, 오배포, 포트 변동, 취약점 스캐너도 원인이 된다. 반대로 ALLOW라고 안전한 연결이라는 뜻도 아니다.</div>`},
+{ id:'identity',title:'SSH / SMB / RDP / 인증',level:'P1',duration:'50분',summary:'Lateral Movement와 계정 기반 침해 탐지에 필요한 프로토콜',goals:['SMB/RDP/SSH 연결과 인증 이벤트를 연관짓는다','Brute Force와 정상 자동화의 차이를 설명한다'],html:`
+<h2>7. 횡적 이동은 네트워크만으로 볼 수 없다</h2><p>내부 자산 침해 후 다른 호스트로 이동할 때 SSH(22), SMB(445), RDP(3389), WinRM(5985/5986) 등이 활용될 수 있다. 포트 번호는 관례일 뿐 변경 가능하므로 실제 프로토콜과 프로세스 증거가 필요하다.</p>
+<table><tr><th>프로토콜</th><th>용도</th><th>탐지 보강 데이터</th></tr><tr><td>SSH</td><td>원격 셸</td><td>sshd 인증/프로세스 실행 로그</td></tr><tr><td>SMB</td><td>파일 공유 / 원격 서비스</td><td>Windows Event, EDR, 공유 접근 기록</td></tr><tr><td>RDP</td><td>원격 데스크톱</td><td>로그온 유형, 세션 생성 이벤트</td></tr><tr><td>Kerberos</td><td>AD 인증 티켓</td><td>Domain Controller 보안 이벤트</td></tr><tr><td>LDAP</td><td>디렉터리 조회</td><td>대량 조회/권한 변경 감사 로그</td></tr></table>
+<h3>실무 조사 질문</h3><ul><li>이 계정은 평소 이 서버에 접속하는가?</li><li>새로운 소스 호스트에서 다수 대상에 순차적으로 로그인했는가?</li><li>로그인 성공 뒤 비정상적인 프로세스 또는 권한 변경이 있었는가?</li><li>배포 자동화, Jump Host, 관리 작업 등 정상 설명이 있는가?</li></ul>
+<pre># Authentication 이벤트 스키마 예시 (통합 교육 로그)
+{"src_ip":"10.0.1.50","dst_ip":"10.0.1.20",
+ "dst_port":22,"event_type":"auth",
+ "auth_result":"failure","username":"svc-deploy"}</pre>
+<div class="callout">Brute Force는 단순 연결 수가 아니라 인증 실패와 성공 전환, 계정·IP 분포, 시간대, 주체의 권한까지 확인하는 것이 좋다.</div>`},
+{ id:'cloud',title:'Cloud / Kubernetes Networking',level:'P1',duration:'60분',summary:'VPC, Subnet, Security Group, Pod CNI, NetworkPolicy, NAT Gateway',goals:['VPC Flow Logs의 기본 제한을 설명한다','Pod IP가 변하는 환경에서 식별자를 설계한다'],html:`
+<h2>8. 클라우드 네트워크</h2><p>AWS VPC는 논리적으로 분리된 네트워크다. Subnet, Route Table, Internet Gateway, NAT Gateway, Security Group, NACL 등이 경로와 접근 제어를 구성한다.</p>
+<table><tr><th>요소</th><th>핵심</th><th>탐지 시 고려</th></tr><tr><td>Security Group</td><td>상태 저장 인스턴스/ENI 보안 규칙</td><td>허용된 통신 / 변경 감사</td></tr><tr><td>NACL</td><td>서브넷 레벨 stateless ACL</td><td>요청/응답 각각 평가</td></tr><tr><td>NAT Gateway</td><td>Outbound source NAT</td><td>원본 소스 식별을 위한 연결정보</td></tr><tr><td>VPC Flow Logs</td><td>Flow metadata 기록</td><td>패킷 본문 아님, 집계/누락/필드 차이</td></tr></table>
+<h3>Kubernetes</h3><p>Pod는 IP가 일시적이고 CNI가 Pod 네트워킹을 담당한다. Service는 안정적 접근점을 제공하지만 최종 대상 Pod는 변할 수 있다. NetworkPolicy는 네트워크 플러그인이 실제로 집행해야 효과가 있다.</p>
+<pre>Client Pod → Service → Pod endpoint
+              └→ IP/port translate (구현별로 상이)
+Pod → node / CNI → NAT/egress → Internet
+
+Relevant context: cluster, namespace, pod UID,
+service account, workload, node, container ID</pre>
+<h3>탐지시 주의할 점</h3><ul><li>Pod IP가 재사용되므로 timestamp와 Pod UID를 결합한다.</li><li>Sidecar/Service Mesh, TLS mTLS 때문에 소스/목적지와 암호화 계층이 달라진다.</li><li>DNS 요청이 CoreDNS를 거쳐 원래 Pod attribution이 사라질 수 있다.</li><li>VPC Flow Logs와 CNI-level flow가 보여주는 필드는 같지 않다.</li><li>eBPF 기반 관측은 프로세스와 네트워크 연결을 결합할 수 있지만 agent 권한/오버헤드를 고려한다.</li></ul>
+<div class="callout warn">클라우드 로그는 수집 설정, 비용, 샘플링, 배포 구성을 확인해야 한다. 로그에 필드가 없다는 사실은 행위가 없었다는 증거가 아니다.</div>`},
+{ id:'telemetry',title:'Zeek / Suricata / EDR / SIEM',level:'P0',duration:'60분',summary:'현실적인 로그의 스키마, 연결 키, 누락/중복, 신뢰 수준',goals:['Zeek conn/dns/ssl 및 Suricata EVE 차이를 설명한다','Flow와 EDR·인증 이벤트를 연결한다'],html:`
+<h2>9. Telemetry 스키마</h2><p><strong>Zeek</strong>는 네트워크 프로토콜을 분석해 구조화된 로그를 만든다. <strong>Suricata</strong>는 IDS/IPS/NSM 엔진으로 EVE JSON에 탐지·프로토콜 이벤트 등을 출력한다. <strong>EDR</strong>은 호스트 프로세스·파일·네트워크·사용자 활동을 담는다. SIEM은 다양한 소스를 통합·검색·상관분석한다.</p>
+<table><tr><th>소스</th><th>대표 필드</th><th>한계</th></tr><tr><td>Zeek conn.log</td><td>ts, uid, id.orig_h/p, id.resp_h/p, proto, duration, orig_bytes, resp_bytes, conn_state</td><td>프로세스 이름 직접 제공 X</td></tr><tr><td>Zeek dns.log</td><td>ts, uid, query, qtype_name, rcode_name, answers</td><td>쿼리/응답 관측 위치 영향</td></tr><tr><td>Zeek ssl.log</td><td>ts, uid, version, server_name, cipher (설정·트래픽에 따라 다름)</td><td>암호화된 HTTP payload X</td></tr><tr><td>Suricata eve.json</td><td>timestamp, event_type, flow_id, alert, dns, tls, http</td><td>설정에 따라 다른 필드·이벤트</td></tr><tr><td>VPC Flow Logs</td><td>srcaddr,dstaddr,srcport,dstport,protocol,bytes,action,log-status</td><td>집계·누락·페이로드 없음</td></tr><tr><td>EDR / Sysmon</td><td>process_guid, PID, Parent, User, Image, Network/DNS</td><td>에이전트 설치/정책 종속</td></tr></table>
+<h3>실전 Join 전략</h3><p>Zeek는 <code>uid</code>로 같은 센서가 보는 연결 기반 로그를 조인할 수 있다. 다른 센서와 EDR은 센서별 ID가 다르므로 5-tuple + 시간 허용오차 + NAT 맵 + host ID로 연결 후보를 만든다.</p>
+<pre>Network (flow_id, 5-tuple, timestamp)
+  + Asset inventory (IP ↔ host_id at timestamp)
+  + NAT / proxy session mapping
+  + EDR (host_id, process_guid, process tree)
+  + Identity (user_id, login event)
+    ↓
+Investigation entity graph (entity resolution + provenance)</pre>
+<div class="callout">경고: 서로 다른 시계, 시각 정밀도, 방향 전환, NAT, IP 재사용으로 잘못된 Join이 발생한다. 각 증거에 원본 로그 ID와 신뢰도를 보존한다.</div>
+<h3>실습</h3><p>로그 탐색기에서 각각의 <em>event_type</em>과 <em>src_ip</em>, <em>dst_ip</em>를 필터링하고 Alert 후보를 클릭해 원본 합성 이벤트를 살펴보자.</p>`},
+{ id:'attck',title:'MITRE ATT&CK / 탐지 사고',level:'P0',duration:'45분',summary:'Tactic / Technique / Procedure, IOC vs Behavior, Detection-as-Code',goals:['Tactic과 Technique의 차이를 설명한다','IOC와 행위 탐지의 장단점을 비교한다'],html:`
+<h2>10. 공격자를 어떻게 모델링하나?</h2><p><strong>MITRE ATT&CK</strong>는 실제 공격자 행위를 체계화한 지식 기반이다. Tactic은 공격자가 왜 행동하는가(목적), Technique은 무엇을 하는가(방법), Procedure는 특정 사례에서 어떻게 구현했는가를 의미한다.</p>
+<table><tr><th>개념</th><th>예시</th><th>탐지</th></tr><tr><td>IOC</td><td>악성 도메인/IP/hash</td><td>빠르지만 변조·만료·오탐 위험</td></tr><tr><td>TTP</td><td>주기적 C2, 내부 접근 확장</td><td>일반화 가능하나 튜닝 어려움</td></tr><tr><td>Behavior</td><td>평소와 다른 인증·접속·전송</td><td>정상 기준선과 세그먼트 필요</td></tr></table>
+<h3>대표 ATT&CK 기법</h3><ul><li><strong>T1046</strong> Network Service Discovery — 호스트/서비스 탐색</li><li><strong>T1110</strong> Brute Force — 비밀번호 무차별 대입</li><li><strong>T1021</strong> Remote Services — 원격 서비스 통한 횡적 이동</li><li><strong>T1071.004</strong> Application Layer Protocol: DNS — DNS 기반 C2</li><li><strong>T1071.001</strong> Application Layer Protocol: Web Protocols — HTTP/S 기반 C2</li><li><strong>T1041</strong> Exfiltration Over C2 Channel — 명령제어 채널을 통한 유출</li></ul>
+<h3>탐지 설계 질문</h3><ol><li>어떤 공격 가설(TTP)을 잡는가?</li><li>어떤 로그가 없으면 못 잡는가? 그 필드가 실제로 수집되는가?</li><li>집계 키, 시간창, threshold는?</li><li>정상 활동이 같은 패턴을 만드는 경우는?</li><li>분석가가 Alert를 받고 무엇을 해야 하는가?</li><li>레드팀/리플레이 테스트와 Production 모니터링 계획은?</li></ol>
+<div class="callout warn">ATT&CK 기법을 단순히 태그로 붙이는 것만으로 탐지 커버리지가 생기지는 않는다. 해당 TTP를 검증하는 <strong>데이터 소스, 테스트, 대응 플레이북</strong>이 필요하다.</div>`},
+{ id:'rules',title:'Detection Rule / Sigma / 품질',level:'P0',duration:'60분',summary:'Threshold·Aggregation·Join·Sigma, 정밀도/재현율, 오탐 최적화',goals:['Port Scan 탐지 규칙을 구성한다','TP/FP/FN과 Precision/Recall/F1를 계산한다'],html:`
+<h2>11. Detection-as-Code</h2><p>탐지 규칙은 데이터 조건과 집계 로직, Alert 메타데이터, 예외, Test Case, 버전, 운영 주체가 합쳐진 제품이다. 단순한 <code>if x &gt; 20</code> 이상을 요구한다.</p>
+<h3>Port Scan 후보 탐지 SQL</h3><pre>SELECT src_ip, COUNT(DISTINCT dst_port) AS unique_ports
+FROM connection_events
+WHERE timestamp &gt;= :window_start
+  AND timestamp &lt; :window_end
+  AND conn_state IN ('S0', 'REJ')
+GROUP BY src_ip
+HAVING COUNT(DISTINCT dst_port) &gt;= 20;</pre>
+<h3>Sigma rule (구조 예시)</h3><pre>title: Multiple Failed Authentication Attempts
+id: 123e4567-e89b-42d3-a456-426614174000
+status: experimental
+logsource:
+  category: authentication
+  product: windows
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+level: medium
+# 다수 실패의 시간창 집계는 SIEM correlation rule에 별도 구현</pre>
+<p>Sigma는 여러 SIEM으로 옮길 수 있는 규칙 표현을 제공하지만, 단일 이벤트 규칙과 집계/상관분석 지원은 구분해야 한다. 이 YAML은 학습용 단순 예시이며 운영에 쓰려면 정확한 EventID 필드 매핑·플랫폼 변환·테스트를 거쳐야 한다.</p>
+<h3>Detection Quality</h3><pre>Precision = TP / (TP + FP)
+Recall    = TP / (TP + FN)
+F1        = 2 × Precision × Recall / (Precision + Recall)
+FPR       = FP / (FP + TN)
+Base-rate fallacy: 드문 공격은 낮은 FPR이어도
+대량의 정상 이벤트에서 알림이 폭증할 수 있음</pre>
+<h3>실전 튜닝 순서</h3><ol><li>필수 필드 가용성·중복 확인</li><li>분모 기준 선정: event/host/incident 중 무엇을 평가하는가?</li><li>Threshold/window 최적화, 세그먼트별 기준선</li><li>기존 악성 재현 자료 및 정상 데이터로 테스트</li><li>Allowlist·Suppress·Dedup과 사용자/자산 문맥 추가</li><li>Shadow deploy → Canary → 전면 배포 → 회귀 테스트</li></ol>
+<div class="callout">이 사이트의 Precision/Recall은 <strong>합성 이벤트 단위 레이블</strong>로 계산된다. 실제 운영에서는 Alert/Incident 단위 검증과 탐지 지연, 조사 비용을 함께 평가해야 한다.</div>`},
+{ id:'stream',title:'실시간 탐지 파이프라인',level:'P1',duration:'55분',summary:'Kafka, Event Time, Window, Watermark, Dedup, State, Backpressure',goals:['이벤트 시간 기반 윈도우와 지연 도착을 다룬다','중복 Alert와 Backpressure의 대응을 설명한다'],html:`
+<h2>12. 실시간 Detection Pipeline</h2><p>Detection Engineer의 어려움은 규칙 자체보다 데이터 전달의 품질과 운영이다. <strong>event_time</strong>(로그가 발생한 시간)과 <strong>processing_time</strong>(시스템이 처리한 시간)을 구분한다.</p>
+<pre>Collectors → Kafka raw topics → Parse/schema validation
+→ enrichment (asset/user/geo/reputation)
+→ keyed state (src_ip / account / dest)
+→ window aggregation + rule evaluation
+→ alert dedup + severity + evidence
+→ SIEM/SOAR/Agent + audit store</pre>
+<h3>윈도우 종류</h3><table><tr><th>종류</th><th>특징</th><th>예시</th></tr><tr><td>Tumbling</td><td>겹치지 않는 고정 구간</td><td>매 1분 포트 개수</td></tr><tr><td>Sliding</td><td>겹치는 일정 길이 구간</td><td>최근 60초 계속 평가</td></tr><tr><td>Session</td><td>활동 간격으로 구분</td><td>로그인 시도 세션</td></tr></table>
+<h3>Late / Duplicate / State</h3><ul><li><strong>Watermark</strong>: 늦게 도착하는 이벤트에 대해 어느 시점까지 기다릴지 결정.</li><li><strong>Dedup</strong>: event_id + sensor/source identifier로 중복 제거. 원본이 안정적 ID를 주지 않을 수도 있다.</li><li><strong>Idempotent sink</strong>: 같은 Alert가 재발행돼도 동일한 Alert Key로 Upsert.</li><li><strong>State TTL</strong>: 무한정 키별 집계 상태를 유지하지 않음. High cardinality/hot key 방어.</li><li><strong>Backpressure</strong>: Kafka lag, buffer, 제한, degrade mode, priority 등을 관찰.</li></ul>
+<pre># Python-like pseudocode: 1-minute event-time keyed window
+stream.key_by(lambda e: e.src_ip) \
+  .window(sliding=60, every=10, event_time=True) \
+  .aggregate(unique_dst_ports) \
+  .filter(lambda x: x.count &gt;= 20) \
+  .upsert_alert(key=(src_ip,window_end,rule_version))</pre>
+<div class="callout warn">Exactly-once라고 해도 외부 알림 API의 중복 발송을 자동으로 막지는 못한다. 소스/상태/싱크 전반의 일관성과 idempotency key가 필요하다.</div>`},
+{ id:'agent',title:'Alert Triage / Agentic Investigation',level:'P1',duration:'65분',summary:'Evidence Graph, Tool Contract, RBAC, Approval, Hallucination, Evaluation',goals:['증거 중심 조사 Agent 플로우를 설계한다','자동 조치의 권한·감사·Human Approval를 설명한다'],html:`
+<h2>13. Agentic Detection의 초점</h2><p>기존 Detection Engineering이 <em>위협 후보를 빠르게 식별하는 것</em>이라면 Agentic Investigation은 <em>경고를 충분한 근거로 해석하고 다음 행동을 제안하는 것</em>이다. LLM은 근거 수집/설명에 유용하지만 탐지의 단일 진실 소스가 되어선 안 된다.</p>
+<pre>Alert (rule, evidence IDs, entity IDs)
+  ↓  bounded read-only tools
+[asset inventory] [network logs] [EDR] [identity]
+  ↓
+Evidence normalization / correlation / provenance
+  ↓
+Hypothesis generation (benign vs malicious)
+  ↓
+Confidence + gaps + citations + next best query
+  ↓
+Human approval for isolation, block, credential reset
+  ↓
+Audit trail / feedback / evaluation</pre>
+<h3>좋은 Tool Contract</h3><pre>{
+ "tool":"get_network_connections",
+ "args":{"host_id":"host-123", "since":"-30m"},
+ "role":"security-investigator-readonly",
+ "timeout_ms":3000,
+ "max_results":100,
+ "audit":"investigation-uuid"
+}</pre>
+<h3>안전·품질 설계 체크</h3><ul><li>툴마다 최소 권한, 테넌트/조직 격리, 데이터 마스킹</li><li>조회·조치 분리. 격리/차단은 별도 승인 프로세스</li><li>프롬프트 인젝션 방지: 로그/URL/프로세스 인수는 신뢰할 수 없는 외부 입력</li><li>증거 링크 / 수집 시각 / 센서 / Confidence를 출력에 보존</li><li>PII·민감정보·Secrets를 불필요하게 모델 입력에 넣지 않음</li><li>Timeout, Retry, Circuit breaker, result cap, rate limiting, budget</li><li>오탐 감소뿐 아니라 Investigation accuracy, citation correctness, tool-call precision, time-to-triage 평가</li></ul>
+<div class="callout">모델이 “악성일 가능성 높음”이라고 말하는 것과 검증된 보안 이벤트는 다르다. 공격 사실의 단정은 증거 기반 검토를 거쳐야 한다. 탐지/조사/차단의 책임 경계를 문서화하라.</div>`}
+];
+window.REFERENCE_LINKS=[
+['Zeek Logs','https://docs.zeek.org/en/current/reference/logs/index.html','conn/dns/ssl 로그의 실제 스키마 및 예시'],
+['Suricata EVE','https://docs.suricata.io/en/latest/output/eve/eve-json-output.html','IDS/IPS와 EVE JSON 이벤트'],
+['MITRE ATT&CK','https://attack.mitre.org/','TTP 및 탐지 전략'],
+['SigmaHQ','https://sigmahq.io/docs/basics/rules.html','Detection-as-Code 형식'],
+['AWS VPC Flow Logs','https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html','클라우드 Flow 수집 및 한계'],
+['AWS Flow Fields','https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html','필드 정확한 의미와 버전'],
+['Wireshark docs','https://www.wireshark.org/docs/','PCAP 및 프로토콜 분석'],
+['Sysmon','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon','Windows host telemetry'],
+['Kubernetes NetworkPolicy','https://kubernetes.io/docs/concepts/services-networking/network-policies/','K8s 네트워크 접근 정책'],
+['MITRE DNS C2','https://attack.mitre.org/techniques/T1071/004/','DNS C2 기법']
+];
+window.QUIZ=[
+{q:'TCP 3-way handshake의 올바른 순서는?',o:['ACK → SYN → RST','SYN → SYN/ACK → ACK','FIN → ACK → SYN','SYN → FIN → ACK'],a:1,e:'SYN, SYN/ACK, ACK으로 양쪽의 초기 sequence 번호를 합의한다.'},
+{q:'Flow Log 하나만으로 일반적으로 확인할 수 없는 항목은?',o:['목적지 IP','송신 바이트량','EDR 프로세스 실행 경로','목적지 포트'],a:2,e:'프로세스 실행 경로는 EDR 등의 Host telemetry가 필요하다.'},
+{q:'10.0.2.0/24의 IPv4 주소 개수는?',o:['24','64','256','1,024'],a:2,e:'/24는 호스트 부분 8비트이므로 2^8=256개의 주소가 있다.'},
+{q:'긴 랜덤 서브도메인을 발견했다. 가장 타당한 조치는?',o:['악성으로 단정','도메인 즉시 차단','다른 DNS/EDR 맥락과 결합해 검증','무시'],a:2,e:'CDN/Telemetry/Tracking도 유사한 도메인을 쓴다.'},
+{q:'HTTPS에서 패킷 메타데이터로 보통 알기 어려운 것은?',o:['목적지 IP','TCP 포트','HTTP 요청 Body','패킷 크기'],a:2,e:'기본적인 TLS 통신에서 HTTP body는 암호화된다.'},
+{q:'동일 호스트의 서로 다른 서비스 접속을 집계하는 가장 흔한 키는?',o:['src_ip + window','HTTP status','TLS cipher','User-Agent'],a:0,e:'Port scan의 기본 집계는 src_ip × 시간창에서 distinct dst_port다.'},
+{q:'C2 Beaconing의 징후로 적절한 것은?',o:['443 포트 이용 자체','주기적 연결 + 자산/프로세스/목적지 문맥','HTTPS 사용','DNS 조회 없음'],a:1,e:'연결 간격의 규칙성은 힌트이고 정상 API/health check와 구분해야 한다.'},
+{q:'Precision 계산법은?',o:['TP/(TP+FN)','TN/(TN+FP)','TP/(TP+FP)','(TP+TN)/All'],a:2,e:'Precision은 실제로 올린 경고 중 참 경고 비율이다.'},
+{q:'Kubernetes에서 IP만으로 Pod를 영구 식별할 수 있나?',o:['항상 가능','Pod IP 재사용 가능하므로 시간·Pod UID 필요','Service IP와 동일','NAT가 없다'],a:1,e:'Pod lifecycle 때문에 IP는 시간에 따라 재사용된다.'},
+{q:'Watermark는 무엇에 주로 쓰는가?',o:['TLS 키 생성','Late event 처리 시점 판단','포트 차단','IP 변환'],a:1,e:'event-time window가 언제 결과를 닫을지/갱신할지를 결정할 때 쓰인다.'},
+{q:'Agent가 서버 격리를 요청한다면?',o:['LLM이 바로 실행','증거와 권한 확인, 승인 절차 후 실행','Alert만 있으면 자동화','원본 로그 삭제'],a:1,e:'파괴적 대응은 별도 권한과 승인·감사 절차가 필요하다.'},
+{q:'Zeek conn.log에 항상 들어있지 않은 필드는?',o:['id.orig_h','id.resp_p','conn_state','process_guid'],a:3,e:'process_guid는 EDR/Sysmon 종류의 호스트 로그에서 얻는다.'}
+];
+
+</script><script>
+/* More detailed learning content, safe offline exercises. */
+window.DEEP_NOTES = {
+  "fundamentals": {
+    "title": "패킷 → Flow → Alert로 바뀌는 과정",
+    "conceptual": "패킷은 1회 전송 단위이고 Flow는 통신 방향·시간·5-tuple 등으로 묶은 집계 결과다. 센서는 같은 사건의 서로 다른 면을 본다. Zeek conn.log의 orig_h/resp_h는 관측된 연결 방향이며, process나 user를 자동 포함하지 않는다. 보안 분석 파이프라인은 ingest → 정규화 → asset/identity enrichment → 집계 → 증거 기록 → alert → triage로 설계한다. 필드가 없으면 unknown을 유지하고 ‘안전’으로 간주하지 않는다.",
+    "fields": [
+      [
+        "Flow",
+        "src/dst IP·port, protocol, time, byte count",
+        "프로세스 이름·HTTP 본문은 모름"
+      ],
+      [
+        "Zeek DNS",
+        "query, qtype_name, rcode_name, uid",
+        "DNS 센서가 본 요청/응답"
+      ],
+      [
+        "EDR",
+        "host ID, process GUID, parent, user",
+        "호스트 에이전트가 실제 수집한 범위"
+      ],
+      [
+        "Identity",
+        "principal, action, result, source IP",
+        "로그인·토큰 사용 기록"
+      ]
+    ],
+    "code": "from collections import Counter\nflows = [\n    {'src':'10.0.0.7','dst':'198.51.100.5','port':443},\n    {'src':'10.0.0.7','dst':'198.51.100.5','port':443},\n    {'src':'10.0.0.8','dst':'203.0.113.4','port':22},\n]\ncounts = Counter((x['src'],x['dst'],x['port']) for x in flows)\nprint(counts.most_common(1))",
+    "expected": "[(('10.0.0.7', '198.51.100.5', 443), 2)]",
+    "nuances": [
+      "NAT·Proxy 이후에는 서로 다른 원본 호스트가 동일 IP로 보일 수 있다.",
+      "Flow count는 packet count와 다르다. 수집기가 aggregation/sampling을 할 수 있다.",
+      "원본 로그 ID·센서·시간·변환 버전을 증거에 남겨야 한다."
+    ],
+    "exercise": "같은 IP/Port 연결 2건을 두 개의 공격으로 단정해도 될까? 어떤 정보가 부족할까?",
+    "source": "https://docs.zeek.org/en/current/reference/logs/conn.html"
+  },
+  "tcp": {
+    "title": "연결 상태를 시간 순서로 해석하기",
+    "conceptual": "TCP SYN은 연결 시작 요청, SYN+ACK는 서버의 응답, 마지막 ACK는 연결 수립 완료다. SYN만 많아도 단순 스캔이 아닐 수 있다. 패킷 손실·비대칭 캡처·백엔드 장애·로드밸런서 재시도 모두 원인이 될 수 있기 때문이다. Zeek S0/REJ/SF는 센서가 해석한 연결 결과이며 Linux 소켓 상태와 1:1 대응하지 않는다. UDP는 handshake가 없어서 요청/응답, 크기, 빈도, ICMP 오류를 활용한다.",
+    "fields": [
+      [
+        "SYN",
+        "TCP flags.syn=1, ack=0",
+        "연결 시도"
+      ],
+      [
+        "SYN+ACK",
+        "flags.syn=1, ack=1",
+        "응답을 본 연결"
+      ],
+      [
+        "RST",
+        "flags.rst=1",
+        "거부·중단·정책 등"
+      ],
+      [
+        "Zeek S0 / REJ",
+        "conn_state",
+        "단독 악성 판정 금지"
+      ]
+    ],
+    "code": "attempts = [\n    {'host':'10.0.1.9','port':22,'state':'REJ'},\n    {'host':'10.0.1.9','port':80,'state':'S0'},\n    {'host':'10.0.1.9','port':443,'state':'SF'},\n]\nfailed = [e for e in attempts if e['state'] in {'S0','REJ'}]\nratio = len(failed) / len(attempts)\nprint(f'fail_ratio={ratio:.2f}, distinct_ports={len({x[\"port\"] for x in attempts})}')",
+    "expected": "fail_ratio=0.67, distinct_ports=3",
+    "nuances": [
+      "RST가 많다는 이유만으로 침해를 확정할 수 없다.",
+      "QUIC/HTTP3는 UDP 기반이므로 TCP-only 센서는 웹 활동 일부를 놓친다.",
+      "SYN+ACK 응답이 ‘포트가 열림’을 의미하는지는 경로와 방화벽의 중간 응답에 따라 달라진다."
+    ],
+    "exercise": "네트워크 실습 TCP 상태를 순서대로 눌러보고, S0가 100건인데 서버가 정상일 때의 가능성을 2가지 적어보자.",
+    "source": "https://docs.zeek.org/en/current/reference/logs/conn.html"
+  },
+  "ip": {
+    "title": "CIDR·라우팅·NAT를 코드로 판정",
+    "conceptual": "CIDR에서 /N은 IPv4 네트워크 비트 N개다. 라우팅은 최장 일치 Prefix를 선택한다. SNAT는 출발지 주소(때로 포트)를 바꾸고 DNAT는 목적지를 바꾼다. 탐지 시 NAT 전후 두 5-tuple을 그냥 동일 연결로 묶으면 안 된다. 세션 매핑·타임스탬프·ENI/Host ID 등의 근거가 필요하다. 특히 172.16.0.0/12 전부가 사설망이지 172.x.x.x가 모두 사설망인 것은 아니다.",
+    "fields": [
+      [
+        "ipaddress.ip_network",
+        "CIDR membership, prefix",
+        "IPv4/IPv6 모두 지원"
+      ],
+      [
+        "src_ip, src_port",
+        "NAT 전 원본 정보",
+        "로그에 남지 않을 수 있음"
+      ],
+      [
+        "translated_ip/port",
+        "SNAT 이후 값",
+        "NAT 장비 연결 맵이 필요"
+      ],
+      [
+        "route table",
+        "next hop / longest-prefix",
+        "트래픽 방향 식별"
+      ]
+    ],
+    "code": "from ipaddress import ip_address, ip_network\nsubnet = ip_network('10.2.0.0/23')\nfor ip in ['10.2.1.9','10.2.2.9','172.20.1.1','172.32.1.1']:\n    addr = ip_address(ip)\n    print(ip, 'in_subnet=', addr in subnet, 'private=', addr.is_private)\nprint('addresses=', subnet.num_addresses)",
+    "expected": "10.2.1.9는 /23에 속함. addresses=512",
+    "nuances": [
+      "Python is_private은 사설 RFC1918뿐 아니라 비전역 특수 주소 판정을 포함할 수 있다. 업무 요구가 RFC1918이면 그 세 네트워크에 명시적으로 매칭하자.",
+      "클라우드 NAT/로드밸런서에서는 클라이언트 IP가 proxy 헤더 또는 별도 로그에 있다.",
+      "IPv6는 /64·임시 주소를 고려해야 하며 IPv4 int 연산 로직으로 처리하면 안 된다."
+    ],
+    "exercise": "10.2.0.0/23이 포함하는 주소 범위를 먼저 계산해보고 CIDR 계산기로 확인하자.",
+    "source": "https://docs.python.org/3/library/ipaddress.html"
+  },
+  "dns": {
+    "title": "DNS Tunneling·DGA의 다변량 탐지",
+    "conceptual": "DNS 질의는 Stub Resolver→Recursive Resolver→Authoritative Server를 거친다. qtype A/AAAA는 주소, TXT는 텍스트, CNAME은 alias를 나타낸다. NXDOMAIN은 이름 없음이다. 터널링은 긴/고유 서브도메인, 인코딩 같은 패턴, 일정한 주기, 큰 TXT 응답 등이 함께 보일 수 있다. 하지만 CDN·Telemetry도 고유·긴 이름을 사용하므로 첫 Label 엔트로피만으로 탐지하면 오탐이 크다. DoH/DoT는 센서 관측 위치에 따라 DNS Query 가시성이 없을 수 있다.",
+    "fields": [
+      [
+        "query / qtype_name",
+        "질의 이름·레코드",
+        "QNAME 정규화 필요"
+      ],
+      [
+        "rcode_name",
+        "NOERROR / NXDOMAIN",
+        "실패율 특징"
+      ],
+      [
+        "uid",
+        "conn.log와 센서 내부 Join",
+        "센서별 범위"
+      ],
+      [
+        "registered_domain",
+        "eTLD+1 그룹핑",
+        "Public Suffix List를 이용"
+      ]
+    ],
+    "code": "import math\nfrom collections import Counter\nqueries = ['a8f3c2d4.lab.invalid','a8f3c2d5.lab.invalid','www.example.com']\ndef entropy(s):\n    n=len(s)\n    return -sum((c/n)*math.log2(c/n) for c in Counter(s).values()) if n else 0\nfor q in queries:\n    label=q.split('.')[0]\n    print(label, 'len=', len(label), 'entropy=', round(entropy(label),2))",
+    "expected": "각 첫 label의 길이와 Shannon entropy 출력",
+    "nuances": [
+      "entropy 계산은 고정 길이 창·문자 집합에 따라 의미가 달라진다.",
+      "registered_domain을 단순히 마지막 두 조각으로 구하면 co.uk 등의 Public Suffix에서 틀린다.",
+      "도메인 만료·DNS 캐시·쿼리 수집 위치가 탐지율에 영향을 준다."
+    ],
+    "exercise": "CDN 도메인의 첫 Label도 랜덤처럼 생긴 이유는 무엇일까? 도메인 수/에러율/프로세스를 추가해보자.",
+    "source": "https://docs.zeek.org/en/current/reference/logs/dns.html"
+  },
+  "http": {
+    "title": "암호화된 통신에서 무엇을 볼 수 있나",
+    "conceptual": "HTTP 요청은 method, Host/authority, path, headers, body로 구성되지만 HTTPS에서는 HTTP 내용이 TLS로 암호화된다. 수동 네트워크 센서는 IP·포트·타이밍·크기와 일부 handshake 특성만 본다. 고전적인 TLS의 SNI는 관찰할 수 있어도 ECH는 실제 서버 이름 노출을 줄인다. TLS 1.3 서버 인증서도 구간에 따라 암호화된다. 복호화 프록시·엔드포인트·서버 로그가 있는 환경에서만 HTTP 경로·바디를 볼 수 있다.",
+    "fields": [
+      [
+        "dst_ip/port",
+        "Flow 센서",
+        "항상 HTTP라는 뜻 아님"
+      ],
+      [
+        "server_name",
+        "TLS ClientHello SNI(조건부)",
+        "ECH에서는 제한 가능"
+      ],
+      [
+        "http.path / host",
+        "프록시/서버 로그",
+        "Flow에서 추정하지 말 것"
+      ],
+      [
+        "process_guid",
+        "EDR 호스트 이벤트",
+        "L7 URL이 없는 경우 많음"
+      ]
+    ],
+    "code": "logs = [\n    {'src':'10.0.0.5','dst':'203.0.113.5','bytes_out':800,'sni':'api.example.com'},\n    {'src':'10.0.0.5','dst':'203.0.113.5','bytes_out':950,'sni':'api.example.com'},\n]\nprint('flows=', len(logs), 'outbound=', sum(x['bytes_out'] for x in logs))\nprint('HTTP body known?', any('http_body' in x for x in logs))",
+    "expected": "flows=2 outbound=1750 / HTTP body known? False",
+    "nuances": [
+      "JA3/JA4는 client fingerprint이며 단독 악성 식별자가 아니다.",
+      "User-Agent·HTTP Host는 요청을 기록한 센서에만 보이고 값은 위조될 수 있다.",
+      "HTTP/3는 QUIC/UDP에 탑재되므로 443/TCP만 가정하지 않는다."
+    ],
+    "exercise": "시뮬레이터에서 Network Sensor, TLS Proxy, EDR 별로 확인 가능한 정보를 분류해보자.",
+    "source": "https://www.rfc-editor.org/rfc/rfc8446"
+  },
+  "firewall": {
+    "title": "Stateless ACL과 Stateful 정책 차이",
+    "conceptual": "Stateless ACL은 패킷 방향마다 규칙을 평가하고, Stateful Firewall은 연결 상태에 따라 응답 패킷을 허용할 수 있다. 정책은 순서/우선순위/기본 deny 동작이 제품마다 달라서 룰 이름만 보고 해석하면 안 된다. ACCEPT는 악성 여부가 아니라 네트워크 제어 결과다. REJECT가 많으면 설정 오류·백오프 재시도·진단 작업일 수도 있다.",
+    "fields": [
+      [
+        "action",
+        "ACCEPT / REJECT",
+        "허용 여부이지 정상·악성 레이블 아님"
+      ],
+      [
+        "direction",
+        "ingress / egress",
+        "자산 기준 방향"
+      ],
+      [
+        "src/dst IP/port",
+        "누가 누구에게",
+        "NAT 전후 다를 수 있음"
+      ],
+      [
+        "rule_id",
+        "어느 정책에 매칭",
+        "변경 감사와 연결"
+      ]
+    ],
+    "code": "rules = [\n    {'src':'10.0.0.0/8','port':443,'action':'ALLOW'},\n    {'src':'0.0.0.0/0','port':22,'action':'DENY'},\n]\nfrom ipaddress import ip_address, ip_network\ndef decide(src,port):\n    for r in rules:\n        if ip_address(src) in ip_network(r['src']) and port==r['port']:\n            return r['action']\n    return 'DENY'  # 교육용 first-match 정책\nprint(decide('10.2.3.4',443), decide('203.0.113.4',22))",
+    "expected": "ALLOW DENY",
+    "nuances": [
+      "실제 AWS Security Group은 first-match 룰 목록이 아니다. 위 코드는 모델 비교용이다.",
+      "NACL은 stateless로 반환 트래픽도 규칙이 필요할 수 있다.",
+      "방화벽 차단 이벤트는 단순 스캐닝과 장애를 구분할 때 process/change log가 도움 된다."
+    ],
+    "exercise": "허용된 443 연결이 유출로 판단될 수 있는 조건은 무엇일까? 바이트/목적지 신규성/EDR을 생각해보자.",
+    "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+  },
+  "identity": {
+    "title": "횡적 이동을 계정·프로세스와 결합",
+    "conceptual": "SSH(22), SMB(445), RDP(3389), WinRM(5985/5986)는 횡적 이동 때 확인할 원격 서비스다. 단, 포트는 바꿀 수 있고 정상 관리 업무도 같은 프로토콜을 쓴다. Windows 로그인 실패(4625)→성공(4624)·특정 로그온 타입·새 원격 프로세스 생성·서비스 생성 등의 인과관계를 조사한다. Kerberos/LDAP는 티켓 발급·디렉터리 탐색 단서를 제공할 수 있다.",
+    "fields": [
+      [
+        "Event 4625 / 4624",
+        "Windows 실패/성공 로그인",
+        "정책과 Audit 설정 필요"
+      ],
+      [
+        "account / host",
+        "주체·대상",
+        "서비스 계정 예외 중요"
+      ],
+      [
+        "ProcessGuid / Parent",
+        "원격 실행 추적",
+        "EDR/호스트 센서 필요"
+      ],
+      [
+        "dst_port / proto",
+        "접속 경로",
+        "포트만으로 프로토콜 판정 X"
+      ]
+    ],
+    "code": "from collections import defaultdict\nattempts = [\n    ('alice','10.0.1.9','FAIL'),('alice','10.0.1.9','FAIL'),\n    ('alice','10.0.1.9','FAIL'),('alice','10.0.1.9','SUCCESS'),\n]\nstates=defaultdict(list)\nfor user,src,result in attempts: states[(user,src)].append(result)\nfor key, seq in states.items():\n    print(key, seq.count('FAIL')>=3 and seq[-1]=='SUCCESS')",
+    "expected": "('alice', '10.0.1.9') True",
+    "nuances": [
+      "공격 가설은 인증 실패→성공의 순서가 중요할 수 있다.",
+      "같은 계정의 MFA 실패와 SSH 비밀번호 실패는 동일한 이벤트가 아니다.",
+      "Jump Host, 원격 관리 자동화, 백업 작업을 Allowlist가 아니라 검증된 기준선으로 관리한다."
+    ],
+    "exercise": "성공 로그인 후 시작된 프로세스가 없다면 탐지 신뢰도는 어떻게 바뀔까?",
+    "source": "https://attack.mitre.org/techniques/T1021/"
+  },
+  "cloud": {
+    "title": "VPC Flow·Kubernetes의 엔티티 결합",
+    "conceptual": "AWS VPC Flow Logs는 aggregation interval로 집계된 메타데이터이며 raw packet dump가 아니다. 기본/사용자 정의 포맷의 필드 종류가 다르며 SKIPDATA가 발생할 수 있다. Kubernetes Pod IP는 생명주기가 짧아 Pod UID·namespace·cluster·service account와 시각을 함께 저장해야 한다. NetworkPolicy는 CNI가 지원·집행하는지 확인해야 실제 격리를 기대할 수 있다.",
+    "fields": [
+      [
+        "interface-id / instance-id",
+        "ENI·자산 식별",
+        "서비스 구성 따라 없음"
+      ],
+      [
+        "start / end",
+        "Flow 집계 구간",
+        "정확한 패킷 시간 아님"
+      ],
+      [
+        "log-status",
+        "OK / SKIPDATA / NODATA",
+        "누락 관측 상태"
+      ],
+      [
+        "pod_uid / namespace",
+        "K8s 자산 컨텍스트",
+        "Telemetry 별 조인 필요"
+      ]
+    ],
+    "code": "flows = [\n    {'eni':'eni-lab','src':'10.0.2.5','start':100,'end':160,'bytes':1200,'status':'OK'},\n    {'eni':'eni-lab','src':'10.0.2.5','start':160,'end':220,'bytes':None,'status':'SKIPDATA'},\n]\nusable=[x for x in flows if x['status']=='OK']\nprint('visible_bytes=',sum(x['bytes'] for x in usable))\nprint('incomplete=',len(usable)!=len(flows))",
+    "expected": "visible_bytes=1200 / incomplete=True",
+    "nuances": [
+      "SKIPDATA를 0 Bytes로 바꾸면 탐지 Recall을 잘못 추정할 수 있다.",
+      "Pod IP↔Pod UID 매핑은 이벤트 발생 시각을 기준으로 해야 한다.",
+      "Service Mesh Sidecar와 NAT는 통신 주체를 바꿔 보이게 만든다."
+    ],
+    "exercise": "같은 Pod IP를 다른 시각에 다른 UID가 사용한 경우 탐지 엔티티 키를 어떻게 구성해야 할까?",
+    "source": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html"
+  },
+  "telemetry": {
+    "title": "서로 다른 센서 로그를 안전하게 정규화",
+    "conceptual": "Zeek conn.log의 id.orig_h/p와 id.resp_h/p를 교육용 공통 src/dst로 매핑할 수 있지만 originator는 ‘최초로 통신을 시작한 쪽’이지 반드시 내부 사용자라는 뜻이 아니다. Suricata EVE의 event_type, flow_id와 Zeek uid는 같은 ID가 아니다. EDR의 process GUID는 host 컨텍스트를 제공한다. 정규화는 field-level provenance를 남기고 결측치를 0·False로 조용히 채우지 않아야 한다.",
+    "fields": [
+      [
+        "Zeek uid",
+        "같은 Zeek 센서의 프로토콜 로그 Join",
+        "다른 센서 ID와 불일치"
+      ],
+      [
+        "Suricata flow_id",
+        "EVE 내 Flow 상관관계",
+        "Zeek uid와 불일치"
+      ],
+      [
+        "EDR process_guid",
+        "프로세스·부모 트리",
+        "Host GUID와 함께 해석"
+      ],
+      [
+        "sensor / raw_id",
+        "원본 추적성·감사",
+        "정규화 과정에 보존"
+      ]
+    ],
+    "code": "raw={'ts':1700000000.0,'uid':'Cexample','id.orig_h':'10.0.1.4',\n     'id.resp_h':'203.0.113.6','id.resp_p':443,'orig_bytes':None}\ndef normalize_conn(r):\n    return {'event_time':r['ts'],'src_ip':r['id.orig_h'],\n            'dst_ip':r['id.resp_h'],'dst_port':r['id.resp_p'],\n            'bytes_out':r.get('orig_bytes'),\n            'provenance':{'sensor':'zeek','raw_id':r['uid']}}\nprint(normalize_conn(raw))",
+    "expected": "정규화 결과에는 bytes_out=None과 provenance가 남음",
+    "nuances": [
+      "수집기별 clock skew와 timestamp 단위(s vs ms)를 정규화한다.",
+      "NAT/Proxy/Direction reversal 때문에 5-tuple 조인은 후보 생성 후 검증한다.",
+      "PII/로그 보존 기간, 원본 로그 접근권한, 민감한 DNS Query 보호가 중요하다."
+    ],
+    "exercise": "Zeek conn.log와 EDR 연결을 조인할 때 시간 오차 ±5초를 허용하면 어떤 FP가 발생할까?",
+    "source": "https://docs.zeek.org/en/current/reference/logs/conn.html"
+  },
+  "attck": {
+    "title": "공격 가설 → 데이터 → 룰 → 테스트로 쪼개기",
+    "conceptual": "ATT&CK는 공격자의 목적(Tactic), 방법(Technique), 구체적 구현(Procedure)을 연결하는 지식체계다. 탐지 룰의 ATT&CK 태그만 추가해도 Coverage가 생기는 것은 아니다. “T1046 서비스 탐색” 가설이라면 수집 가능 로그, 규칙 조건, 위협 재현, 정상 baseline, false positive 근거, 대응 플레이북을 함께 설계해야 한다. IOC IP만 매칭하는 탐지는 인프라 변경으로 쉽게 깨질 수 있다.",
+    "fields": [
+      [
+        "T1046",
+        "Network Service Discovery",
+        "연결·프로세스·반복 포트"
+      ],
+      [
+        "T1110",
+        "Brute Force",
+        "인증 실패/성공·주체"
+      ],
+      [
+        "T1021",
+        "Remote Services",
+        "SSH/RDP/SMB, Host/Identity"
+      ],
+      [
+        "T1071.004",
+        "Application Layer Protocol: DNS",
+        "쿼리 패턴·프로세스"
+      ]
+    ],
+    "code": "hypothesis={\n 'technique':'T1046',\n 'telemetry':['zeek.conn','edr.network'],\n 'key':['src_host','window_60s'],\n 'signal':'distinct_dst_ports >= 20',\n 'normal_exceptions':['approved_scanner'],\n 'validation':'benign replay + authorized emulation'\n}\nprint(hypothesis['technique'], len(hypothesis['telemetry']))",
+    "expected": "T1046 2",
+    "nuances": [
+      "진짜 커버리지는 시나리오·관측률·테스트 증거로 관리한다.",
+      "하나의 Technique은 여러 탐지 전략을 필요로 한다.",
+      "TTP 기반 탐지도 공격 도구·환경에 따라 우회되고 오탐이 발생한다."
+    ],
+    "exercise": "각 룰에 “누가 증거를 보고 무엇을 판단할지” 조사 질문을 한 문장으로 붙여보자.",
+    "source": "https://attack.mitre.org/detectionstrategies/"
+  },
+  "rules": {
+    "title": "탐지 규칙의 집계·점수·재현성",
+    "conceptual": "하나의 if문은 룰의 signal에 불과하다. 실제 Detection-as-Code는 버전, 스키마 계약, threshold, group by, window, exception, 테스트, 소유자, 튜닝 기록을 포함한다. event-level precision이 좋아도 한 공격을 수백 Alert로 생성하면 Analyst 부담이 크다. Alert aggregation, dedup/suppression, incident-level 평가를 따로 해야 한다. Sigma 단일 탐지 룰은 보통 이벤트 선택을 정의하고, 시간 집계·여러 이벤트 관계는 Sigma correlation 또는 SIEM에서 별도 처리한다.",
+    "fields": [
+      [
+        "group by",
+        "src_host / user / dst_ip",
+        "그룹의 정체성 보장"
+      ],
+      [
+        "threshold / window",
+        "횟수·시간 범위",
+        "환경 baseline 필요"
+      ],
+      [
+        "dedup_key",
+        "같은 Alert 반복 방지",
+        "룰 버전/엔티티/창 포함"
+      ],
+      [
+        "TP/FP/FN/TN",
+        "평가 ground truth",
+        "label leakage 금지"
+      ]
+    ],
+    "code": "TP, FP, FN = 8, 2, 4\nprecision = TP / (TP + FP)\nrecall = TP / (TP + FN)\nf1 = 2*precision*recall/(precision+recall)\nprint(f'precision={precision:.2f}, recall={recall:.2f}, f1={f1:.2f}')",
+    "expected": "precision=0.80, recall=0.67, f1=0.73",
+    "nuances": [
+      "비교 기간과 class prevalence가 바뀌면 precision도 달라진다.",
+      "unknown/unreviewed 이벤트를 음성 레이블로 가정하지 않는다.",
+      "평가에는 데이터 누락·시간 지연·탐지 지연 MTTD도 기록한다."
+    ],
+    "exercise": "탐지 Studio에서 Threshold를 높여 FP가 줄 때 FN이 늘어나는지 확인해보자.",
+    "source": "https://sigmahq.io/docs/meta/correlations"
+  },
+  "stream": {
+    "title": "Event time·Watermark·Idempotency의 실제 비용",
+    "conceptual": "Event time은 행위가 일어난 시각, processing time은 파이프라인이 읽은 시각이다. 윈도우 기반 탐지에서 late event는 이미 닫힌 창의 결과를 바꾸거나 늦게 도착할 수 있다. Watermark는 해당 시점 이전의 이벤트가 대체로 도착했다고 추정하는 진행 신호이며 완전한 보장은 아니다. 재처리·중복·At-least-once 전송은 Alert 이중 생성으로 이어질 수 있다. event ID dedup, deterministic alert key, sink upsert로 완화한다.",
+    "fields": [
+      [
+        "event_time",
+        "로그가 보고하는 사건 시각",
+        "clock skew 주의"
+      ],
+      [
+        "ingest_time",
+        "Collector 수신 시각",
+        "지연 시간 관측"
+      ],
+      [
+        "watermark",
+        "상태 정리/윈도우 완료 신호",
+        "늦은 이벤트 허용 정책"
+      ],
+      [
+        "dedup_key",
+        "같은 원본 이벤트 식별",
+        "TTL과 source scope 고려"
+      ]
+    ],
+    "code": "from collections import defaultdict\nrows=[('a',11,1),('b',12,1),('a',11,1),('c',72,1)]\nseen=set(); sums=defaultdict(int)\nfor event_id,ts,value in rows:\n    if event_id in seen: continue\n    seen.add(event_id)\n    sums[(ts//60)*60]+=value\nprint(dict(sorted(sums.items())))",
+    "expected": "{0: 2, 60: 1}",
+    "nuances": [
+      "중복 제거 키가 진짜 고유하지 않으면 정상 이벤트를 지운다.",
+      "하위 노드 재시작 시 메모리 Set만으로는 Exactly-once를 보장하지 못한다.",
+      "Alert도 별도 stable key로 DB upsert, 감사 로그를 두어야 한다."
+    ],
+    "exercise": "새로운 스트림 실습에서 watermark 허용 지연을 0초와 30초로 바꿔 결과 차이를 비교하자.",
+    "source": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/"
+  },
+  "agent": {
+    "title": "LLM Agent의 조사 권한·증거·승인 체계",
+    "conceptual": "Investigation Agent는 “탐지 알림”을 증거 없이 악성으로 단정하면 안 된다. Analyst가 하듯 원본 로그 ID·시간·호스트·프로세스·계정 정보를 수집하고 가설을 지지/반박하는 증거를 분리해야 한다. 조회 도구는 tenant/role/asset 범위가 고정된 읽기 전용 계약으로 시작하고, 격리/차단/계정 비활성화는 별도 승인과 감사가 필요하다. 도구 출력에 포함된 명령 문장을 LLM 시스템 지시로 승격하지 않는다.",
+    "fields": [
+      [
+        "alert_id",
+        "조사 대상 경보",
+        "source + rule_version 함께"
+      ],
+      [
+        "evidence_ids",
+        "원본 로그 인용 ID",
+        "상세 로그로 추적 가능"
+      ],
+      [
+        "access_scope",
+        "tenant/role/asset",
+        "권한이 서버에서 강제되어야 함"
+      ],
+      [
+        "human_approval",
+        "high impact 대응 승인",
+        "정책에 맞는 승인 기록"
+      ]
+    ],
+    "code": "def propose(action, evidence, approved=False):\n    if not evidence: return {'status':'needs_evidence'}\n    risky={'isolate_host','disable_account','block_ip'}\n    if action in risky and not approved:\n        return {'status':'needs_human_approval','action':action}\n    return {'status':'proposal_only','action':action,\n            'evidence_ids':list(evidence)}\nprint(propose('isolate_host',['zeek:C123']))",
+    "expected": "{'status': 'needs_human_approval', 'action': 'isolate_host'}",
+    "nuances": [
+      "이 코드는 실제 SOAR 조치를 수행하지 않는다. 승인 확인은 서비스 측에서 검증해야 한다.",
+      "LLM-as-a-judge 단독 평가는 증거 누락·환각·잘못된 자동 조치의 위험을 놓친다.",
+      "정확도 외에도 비용, 조사시간, escalation rate, high-impact safety violation을 측정한다."
+    ],
+    "exercise": "가짜 조사 요약에 없는 프로세스 이름이 등장하면 어떤 검증 게이트를 넣을까?",
+    "source": "https://attack.mitre.org/detectionstrategies/"
+  }
+};
+window.DETECTION_CASES = [
+  {
+    "id": "scan",
+    "title": "내부 Port Scan",
+    "technique": "T1046",
+    "hypothesis": "서버 10.0.1.8이 60초 동안 평소보다 많은 목적지 포트를 탐색하는가?",
+    "logs": [
+      "Zeek conn.log: orig_h, resp_h, resp_p, ts, conn_state",
+      "EDR: process_guid, executable",
+      "승인된 스캐너 자산 목록"
+    ],
+    "steps": [
+      "src_host × 60s로 그룹화하여 distinct(dst_ip,dst_port) 및 실패율 계산",
+      "신규 목적지·연결 미완료율·프로세스 실행 정보를 보강",
+      "관리 점검·스캐너 일정과 대조 후 Analyst에게 증거 제공"
+    ],
+    "python": "from collections import defaultdict\nflows=[('10.0.1.8',20,'S0'),('10.0.1.8',21,'REJ'),('10.0.1.8',22,'SF')]\ng=defaultdict(set)\nfor src,port,state in flows:\n    if state in {'S0','REJ'}: g[src].add(port)\nprint({k:len(v) for k,v in g.items()})",
+    "fp": [
+      "모니터링 시스템",
+      "취약점 진단 스캐너",
+      "서비스 재시도 폭증"
+    ],
+    "validation": "Authorized scanning을 정상 샘플로 포함하고, 새로운 소스의 시나리오를 별도로 시험한다.",
+    "decision": "패킷 하나만으로 감염 판단 X. 분당 포트 다양성과 host process를 증거로 묶는다."
+  },
+  {
+    "id": "beacon",
+    "title": "C2 Beacon 후보",
+    "technique": "T1071.001",
+    "hypothesis": "동일 호스트에서 외부 목적지로 규칙적인 시간 간격으로 통신하는가?",
+    "logs": [
+      "Flow / Zeek conn: timestamp, duration, dst",
+      "DNS/TLS metadata: domain, SNI(조건부)",
+      "EDR process ↔ connection"
+    ],
+    "steps": [
+      "5-tuple 또는 host + dst key별 시간순 정렬",
+      "연결 간격의 CV, 야간 활동, 목적지 신규성 계산",
+      "허용된 health-check와 프로세스 서명 비교"
+    ],
+    "python": "from statistics import mean, pstdev\nts=[0,30,60,90,121]\nd=[b-a for a,b in zip(ts,ts[1:])]\ncv=pstdev(d)/mean(d) if mean(d)>0 else None\nprint(round(cv,3))",
+    "fp": [
+      "헬스체크·Telemetry agent",
+      "정기 배치 작업",
+      "CDN 요청"
+    ],
+    "validation": "정상 API polling 사례와 간헐적 재연결을 포함하여 threshold 민감도 평가.",
+    "decision": "간격 CV만 낮으면 탐지 후보이며 명령제어 확정 증거가 아니다."
+  },
+  {
+    "id": "dns-tunnel",
+    "title": "DNS Tunneling 후보",
+    "technique": "T1071.004",
+    "hypothesis": "특정 호스트가 긴 고유 subdomain을 대량으로 질의하면서 TXT/NXDOMAIN 비율도 높은가?",
+    "logs": [
+      "Zeek dns.log: query, qtype, rcode, uid",
+      "DNS resolver logs: principal/client IP",
+      "EDR: lookup을 일으킨 process"
+    ],
+    "steps": [
+      "소스×등록 도메인×5분 그룹별 고유 qname 수",
+      "레이블 길이/엔트로피·NXDOMAIN 비율 결합",
+      "CDN/Telemetry baseline 및 최근 설치 앱과 비교"
+    ],
+    "python": "queries=['abcd1234.lab.invalid','efgh5678.lab.invalid','www.example.com']\nfrom collections import Counter\ncounts=Counter(q.split('.')[-2] for q in queries)\nprint(counts) # 임의 TLD 예제, 실제 eTLD+1 parsing 아님",
+    "fp": [
+      "CDN cache key",
+      "고유 Tracking token",
+      "보안 솔루션 데이터 전송"
+    ],
+    "validation": "도메인 등록 suffix 변형 및 DoH 환경에서 관측률을 따로 기록.",
+    "decision": "긴 Label 단독 판정 금지. 원본 query, resolver, process를 함께 조사한다."
+  },
+  {
+    "id": "brute",
+    "title": "인증 Brute Force",
+    "technique": "T1110",
+    "hypothesis": "한 계정/소스에 실패 로그인이 집중되고 이후 성공했는가?",
+    "logs": [
+      "Windows 4625 / 4624, Linux sshd",
+      "IdP/IAM authentication and MFA",
+      "Source IP / account / device / time"
+    ],
+    "steps": [
+      "사용자×소스×5분 실패 수 계산",
+      "실패 이후 성공 또는 다수 계정 접근 연결",
+      "VPN/SSO·사용자 위치·관리자 권한 확인"
+    ],
+    "python": "from collections import Counter\nrows=[('alice','fail'),('alice','fail'),('bob','fail'),('alice','success')]\nprint(Counter(u for u,r in rows if r=='fail'))",
+    "fp": [
+      "패스워드 잘못 설정한 서비스 계정",
+      "운영 중 비밀번호 만료",
+      "기기 시간 동기화 실패"
+    ],
+    "validation": "실패만 있는 경우와 성공 전환 사례를 분리하여 평가한다.",
+    "decision": "실패가 많다는 이유로 계정 자동 비활성화 X. 사용자 영향·MFA 확인."
+  },
+  {
+    "id": "lateral",
+    "title": "Lateral Movement",
+    "technique": "T1021",
+    "hypothesis": "침해 의심 호스트에서 여러 내부 서버의 원격 관리 포트로 접근했는가?",
+    "logs": [
+      "Internal flow: 22/445/3389/5985",
+      "EDR: remote process, parent process",
+      "Domain Controller / Authentication logs"
+    ],
+    "steps": [
+      "원격 관리 포트 접근 fan-out 집계",
+      "사용자/프로세스 기준선, 처음 접근하는 서버 비율 계산",
+      "로그인 성공과 새 서비스/프로세스 실행 여부를 상관분석"
+    ],
+    "python": "conns=[('host-a','server-1',445),('host-a','server-2',445),('host-a','server-3',3389)]\nseen={dst for src,dst,p in conns if src=='host-a' and p in (22,445,3389)}\nprint('new_targets=',len(seen))",
+    "fp": [
+      "원격 백업",
+      "Patch orchestration",
+      "IT 관리자 점검"
+    ],
+    "validation": "지정된 Jump Host와 비정상 서비스 계정의 사례를 나눠 테스트.",
+    "decision": "Flow만 있으면 원격 실행까지 확정하지 않고 인증/EDR을 찾는다."
+  },
+  {
+    "id": "exfil",
+    "title": "Data Exfiltration 후보",
+    "technique": "T1041",
+    "hypothesis": "내부 호스트가 드문 외부 목적지로 비정상적으로 큰 outbound bytes를 전송했는가?",
+    "logs": [
+      "Flow: bytes_out, bytes_in, direction",
+      "Proxy/HTTP headers, cloud object audit(가능 시)",
+      "EDR file read / archive / process"
+    ],
+    "steps": [
+      "asset×dst×10분 outbound bytes 합계",
+      "자산/시간대 baseline 대비 편차 계산",
+      "대규모 정상 백업·배포와 비교하고 파일 접근 증거 추적"
+    ],
+    "python": "from collections import defaultdict\nrows=[('host-a','203.0.113.4',4_000_000),('host-a','203.0.113.4',6_000_000)]\nagg=defaultdict(int)\nfor host,dst,b in rows: agg[(host,dst)]+=b\nprint(dict(agg))",
+    "fp": [
+      "데이터 백업·CDN 업로드",
+      "이미지/동영상 업로드",
+      "ETL 이동 작업"
+    ],
+    "validation": "신규 목적지·민감 데이터 접근·기준선 이탈을 각각 검증.",
+    "decision": "Flow byte 수가 실제 유출 데이터 크기와 같다고 주장하지 않는다."
+  },
+  {
+    "id": "k8s",
+    "title": "Kubernetes Egress",
+    "technique": "T1071.001",
+    "hypothesis": "새로 생성된 Pod가 관찰되지 않던 외부 도메인에 egress를 시작했는가?",
+    "logs": [
+      "CNI flow / Hubble telemetry",
+      "Kubernetes audit: pod UID / serviceAccount",
+      "Workload deploy & image change events"
+    ],
+    "steps": [
+      "Flow IP를 시각별 Pod UID로 resolve",
+      "Workload baseline과 namespace·serviceAccount 결합",
+      "승인된 배포/외부 SaaS 트래픽인지 확인"
+    ],
+    "python": "pods=[{'uid':'pod-1','ip':'10.42.0.5','start':0,'end':50},\n      {'uid':'pod-2','ip':'10.42.0.5','start':51,'end':90}]\ndef resolve(ip,t):\n    return next((p['uid'] for p in pods if p['ip']==ip and p['start']<=t<=p['end']),None)\nprint(resolve('10.42.0.5',60))",
+    "fp": [
+      "서비스 신규 배포",
+      "사이드카 업데이트",
+      "정상 SaaS 연동"
+    ],
+    "validation": "Pod 재생성/동일 IP 재사용을 포함한 데이터로 엔티티 조인 정확도 평가.",
+    "decision": "Pod IP만으로 영구적인 공격 주체를 확정하지 않는다."
+  },
+  {
+    "id": "agent",
+    "title": "Agentic Investigation",
+    "technique": "—",
+    "hypothesis": "Alert가 제시한 증거로 침해 여부를 판단할 수 있는가, 추가 증거가 필요한가?",
+    "logs": [
+      "Alert + Rule version + detection evidence IDs",
+      "Zeek/EDR/Identity의 원본 로그",
+      "Asset / RBAC / approval / audit trail"
+    ],
+    "steps": [
+      "Alert context로 조사 범위를 최소화",
+      "Read-only tool로 증거를 수집하고 상호 모순점 찾기",
+      "확신도와 대안 가설 표기, 승인 없이는 조치 금지"
+    ],
+    "python": "alert={'id':'al-1','evidence_ids':['zeek:CX1'],'risk':'medium'}\nrequired={'alert_id':alert['id'],'evidence_ids':alert['evidence_ids']}\nprint('investigation_context=',required)",
+    "fp": [
+      "LLM이 분석가 의견을 사실로 환각",
+      "수집 불가능한 데이터에 근거",
+      "프롬프트 인젝션에 의한 도구 오용"
+    ],
+    "validation": "Evidence omission, hallucination, tool error, permission bypass 회귀 테스트.",
+    "decision": "LLM 초안은 조사 보조, 고위험 자동 조치는 Human Approval이 필요하다."
+  }
+];
+window.CODE_RECIPES = [
+  {
+    "id": "ip",
+    "title": "IPv4/CIDR membership",
+    "category": "network",
+    "why": "CIDR를 손계산 대신 Python ipaddress로 검증",
+    "code": "from ipaddress import ip_address, ip_network\nnet = ip_network('10.20.0.0/20')\nprint(ip_address('10.20.12.5') in net)\nprint(net.num_addresses)",
+    "expected": "True\n4096",
+    "gotcha": "IPv6에도 ip_network을 쓸 수 있다."
+  },
+  {
+    "id": "tcp",
+    "title": "TCP State 카운트",
+    "category": "network",
+    "why": "Zeek state를 연결 품질/스캔 분석에 활용",
+    "code": "from collections import Counter\nrows = [{'conn_state':'S0'},{'conn_state':'SF'},{'conn_state':'REJ'}]\nprint(Counter(r['conn_state'] for r in rows))",
+    "expected": "Counter({'S0': 1, 'SF': 1, 'REJ': 1})",
+    "gotcha": "S0는 관측 위치·네트워크 손실 때문에 생길 수 있다."
+  },
+  {
+    "id": "dns",
+    "title": "도메인 엔트로피",
+    "category": "network",
+    "why": "DNS 긴 Label 분석에서 쓰는 간단한 feature",
+    "code": "import math\nfrom collections import Counter\ndef entropy(text):\n    n = len(text)\n    return -sum((v/n)*math.log2(v/n) for v in Counter(text).values()) if n else 0\nprint(round(entropy('a8c2d5f7'),2))",
+    "expected": "3.00",
+    "gotcha": "엔트로피만으로 악성 판단하지 않는다."
+  },
+  {
+    "id": "normalize",
+    "title": "Zeek conn.log 정규화",
+    "category": "telemetry",
+    "why": "raw sensor field→공통 스키마, 원본 추적성 유지",
+    "code": "raw = {'ts':1700000000, 'uid':'C1', 'id.orig_h':'10.0.0.3',\n       'id.resp_h':'203.0.113.3', 'id.resp_p':443, 'orig_bytes':None}\nnormalized = {'ts':raw['ts'], 'src_ip':raw['id.orig_h'],\n              'dst_ip':raw['id.resp_h'], 'dst_port':raw['id.resp_p'],\n              'bytes_out':raw['orig_bytes'], 'raw_id':raw['uid']}\nprint(normalized['bytes_out'] is None, normalized['raw_id'])",
+    "expected": "True C1",
+    "gotcha": "임의 bytes를 0으로 채우지 않는다."
+  },
+  {
+    "id": "scan",
+    "title": "Port Scan 후보",
+    "category": "detection",
+    "why": "1분 src별 목적지 포트의 다양성 집계",
+    "code": "from collections import defaultdict\nrows = [('10.0.1.8',20),('10.0.1.8',21),('10.0.1.8',22)]\nports = defaultdict(set)\nfor src, port in rows: ports[src].add(port)\nprint([ip for ip, seen in ports.items() if len(seen)>=3])",
+    "expected": "['10.0.1.8']",
+    "gotcha": "실무에서는 윈도우와 실패율, 정상 scanner를 검증한다."
+  },
+  {
+    "id": "beacon",
+    "title": "Beaconing CV",
+    "category": "detection",
+    "why": "반복 통신의 주기성을 수치화",
+    "code": "from statistics import mean, pstdev\ntimestamps = [0,30,60,90,120]\nintervals = [b-a for a,b in zip(timestamps,timestamps[1:])]\ncv = pstdev(intervals)/mean(intervals)\nprint(round(cv,3))",
+    "expected": "0.0",
+    "gotcha": "주기적 API/health check도 CV가 낮다."
+  },
+  {
+    "id": "brute",
+    "title": "로그인 실패 집계",
+    "category": "detection",
+    "why": "사용자 단위 실패 횟수 계산",
+    "code": "from collections import Counter\nrows=[('alice','fail'),('bob','ok'),('alice','fail')]\nc=Counter(user for user,result in rows if result=='fail')\nprint(c['alice'])",
+    "expected": "2",
+    "gotcha": "실패→성공 순서·MFA·정상 자동화 확인."
+  },
+  {
+    "id": "exfil",
+    "title": "Outbound Byte 집계",
+    "category": "detection",
+    "why": "외부 송신량 이상치에 쓸 집계",
+    "code": "from collections import defaultdict\nflows=[('host-a','203.0.113.2',8000),('host-a','203.0.113.2',9000)]\nbytes_by_dst=defaultdict(int)\nfor host,dst,n in flows: bytes_by_dst[(host,dst)]+=n\nprint(bytes_by_dst[('host-a','203.0.113.2')])",
+    "expected": "17000",
+    "gotcha": "아웃바운드 bytes만으로 파일 유출 확정 불가."
+  },
+  {
+    "id": "dedup",
+    "title": "At-least-once Dedup",
+    "category": "stream",
+    "why": "중복 event_id로 인한 Alert 과대 집계 예방",
+    "code": "events=[{'id':'e1','value':2},{'id':'e1','value':2},{'id':'e2','value':3}]\nseen=set(); total=0\nfor e in events:\n    if e['id'] in seen: continue\n    seen.add(e['id']); total+=e['value']\nprint(total)",
+    "expected": "5",
+    "gotcha": "재시작까지 보장하려면 persistent state 필요."
+  },
+  {
+    "id": "windows",
+    "title": "Event-time Window",
+    "category": "stream",
+    "why": "processing 순서와 상관없이 event_time으로 그룹핑",
+    "code": "from collections import defaultdict\nevents=[{'ts':63,'n':1},{'ts':3,'n':2},{'ts':14,'n':1}]\nwindows=defaultdict(int)\nfor e in events: windows[(e['ts']//60)*60]+=e['n']\nprint(dict(sorted(windows.items())))",
+    "expected": "{0: 3, 60: 1}",
+    "gotcha": "실제 스트림에서는 watermark, lateness, eviction 정책이 추가된다."
+  },
+  {
+    "id": "join",
+    "title": "Time-bounded Host ↔ Flow Join",
+    "category": "correlation",
+    "why": "시간 오차를 제한한 이종 로그 조인",
+    "code": "flows=[{'host':'h1','ts':100,'dst':'203.0.113.2'}]\nproc=[{'host':'h1','ts':102,'name':'python'}]\njoined=[(f['dst'],p['name']) for f in flows for p in proc\n        if f['host']==p['host'] and abs(f['ts']-p['ts'])<=5]\nprint(joined)",
+    "expected": "[('203.0.113.2', 'python')]",
+    "gotcha": "시간 근접만으로 동일 소켓을 확정할 수 없다."
+  },
+  {
+    "id": "metrics",
+    "title": "Precision / Recall / F1",
+    "category": "evaluation",
+    "why": "탐지 rule quality의 기초 지표",
+    "code": "tp,fp,fn=8,2,4\np=tp/(tp+fp); r=tp/(tp+fn)\nf1=2*p*r/(p+r)\nprint(round(p,2),round(r,2),round(f1,2))",
+    "expected": "0.8 0.67 0.73",
+    "gotcha": "Review 미완료 이벤트를 TN으로 처리하지 말 것."
+  },
+  {
+    "id": "alertkey",
+    "title": "Stable Alert Key",
+    "category": "stream",
+    "why": "재처리에서도 같은 엔티티·윈도우 Alert를 1개로",
+    "code": "import hashlib\nidentity='scan|v2|host-1|window-120'\nkey=hashlib.sha256(identity.encode()).hexdigest()[:12]\nprint(key==hashlib.sha256(identity.encode()).hexdigest()[:12])",
+    "expected": "True",
+    "gotcha": "처리 시각이 아닌 event-time window를 key에 사용."
+  },
+  {
+    "id": "approval",
+    "title": "Human Approval Gate",
+    "category": "agent",
+    "why": "고영향 자동 조치를 기본적으로 막는 최소 계약",
+    "code": "def request(action, evidence_ids, approved=False):\n    if not evidence_ids: return 'NEED_EVIDENCE'\n    if action in {'isolate','block'} and not approved: return 'NEED_APPROVAL'\n    return 'PROPOSAL_ONLY'\nprint(request('isolate',['zeek:C1']))",
+    "expected": "NEED_APPROVAL",
+    "gotcha": "실제 실행 권한은 별도의 서버 정책으로 강제한다."
+  }
+];
+window.STREAM_SAMPLE = [
+  {
+    "id": "c1",
+    "event": 8,
+    "arrival": 8,
+    "src": "10.0.1.10",
+    "port": 20
+  },
+  {
+    "id": "c2",
+    "event": 18,
+    "arrival": 18,
+    "src": "10.0.1.10",
+    "port": 21
+  },
+  {
+    "id": "b1",
+    "event": 21,
+    "arrival": 21,
+    "src": "10.0.2.9",
+    "port": 443
+  },
+  {
+    "id": "c3",
+    "event": 29,
+    "arrival": 29,
+    "src": "10.0.1.10",
+    "port": 22
+  },
+  {
+    "id": "c3",
+    "event": 29,
+    "arrival": 31,
+    "src": "10.0.1.10",
+    "port": 22
+  },
+  {
+    "id": "c4",
+    "event": 40,
+    "arrival": 40,
+    "src": "10.0.1.10",
+    "port": 23
+  },
+  {
+    "id": "c5",
+    "event": 58,
+    "arrival": 58,
+    "src": "10.0.1.10",
+    "port": 24
+  },
+  {
+    "id": "n1",
+    "event": 65,
+    "arrival": 65,
+    "src": "10.0.2.9",
+    "port": 443
+  },
+  {
+    "id": "c6",
+    "event": 47,
+    "arrival": 70,
+    "src": "10.0.1.10",
+    "port": 25
+  },
+  {
+    "id": "c7",
+    "event": 24,
+    "arrival": 75,
+    "src": "10.0.1.10",
+    "port": 26
+  },
+  {
+    "id": "c8",
+    "event": 77,
+    "arrival": 80,
+    "src": "10.0.1.10",
+    "port": 27
+  },
+  {
+    "id": "c9",
+    "event": 89,
+    "arrival": 91,
+    "src": "10.0.1.10",
+    "port": 28
+  },
+  {
+    "id": "b2",
+    "event": 42,
+    "arrival": 96,
+    "src": "10.0.2.9",
+    "port": 443
+  },
+  {
+    "id": "c10",
+    "event": 119,
+    "arrival": 121,
+    "src": "10.0.1.10",
+    "port": 29
+  },
+  {
+    "id": "c11",
+    "event": 135,
+    "arrival": 135,
+    "src": "10.0.1.10",
+    "port": 30
+  }
+];
+
+</script><script>
+/* Operating Systems for Detection Engineering: safe local-first learning material. */
+window.OS_LESSONS = [
+{
+ id:'os-kernel',os:true,title:'OS 구조 · 커널 · System Call',level:'P0',duration:'35분',summary:'User/Kernel Mode, syscall, CPU·메모리·I/O 경계와 보안 센서',
+ goals:['시스템 콜과 라이브러리 함수의 차이 설명','권한 경계와 syscall telemetry의 가시성 설명'],
+ html:`<h2>01. 프로세스가 CPU를 사용하는 실제 흐름</h2>
+ <p><strong>프로그램</strong>은 디스크의 실행 파일, <strong>프로세스</strong>는 실행 중인 주소 공간과 자원을 소유한 실행 단위다. 커널은 CPU 스케줄링, 가상 메모리, 파일/소켓, 디바이스와 권한 검사를 관리한다. 스레드는 프로세스 내 실행 흐름으로 주소 공간과 열린 파일을 공유한다.</p>
+ <pre>Python bytecode / native instruction (user mode)
+  → syscall wrapper (예: os.read / socket.recv)
+  → CPU 특권 전환 → kernel syscall handler
+  → FD·권한·버퍼 검사 → I/O / 장치 / 대기
+  → 반환 (user mode)</pre>
+ <h3>중요한 구분</h3><ul><li><strong>사용자 모드</strong> 명령도 CPU에서 실행된다. 커널이 CPU를 독점하는 것이 아니다.</li><li><strong>System call</strong>은 응용 프로그램이 커널 서비스를 요청하는 공식 경로다. 모든 Python 함수가 syscall을 호출하지 않는다.</li><li><strong>Context switch</strong>는 다른 스레드/프로세스로 CPU 실행 주체가 바뀌는 것. syscall 진입·복귀가 항상 프로세스 전환을 의미하지는 않는다.</li><li><strong>Interrupt</strong>는 장치 등의 비동기 신호, exception/page fault는 실행 과정에서 발생하는 동기 사건이다.</li></ul>
+ <h3>탐지 관점</h3><p>프로세스 실행(execve), 파일 접근(openat), 네트워크 연결(connect)을 auditd/eBPF/EDR이 관측할 수 있다. <strong>로깅 정책이 없거나 유실이 발생하면 이벤트가 반드시 남는 것은 아니다.</strong> 이름만으로 공격 여부를 판단하지 않고 부모 프로세스, UID, 파일 경로, 목적지와 결합한다.</p>
+ <pre># Linux에서 자신의 프로세스 기본 정보만 읽기
+python -c "import os;print('PID',os.getpid(),'PPID',os.getppid())"
+# 자신의 /proc 상태 확인
+cat /proc/self/status | head -25
+# 설치되어 있을 때 자기 명령의 syscall 관찰 (Linux)
+strace -f -e trace=write,exit_group python -c 'print("hello")'</pre>
+ <div class="callout warn">strace는 Linux 전용이며 설치/ptrace 권한이 필요할 수 있다. 시스템 전체 트레이싱을 요구하지 않는다.</div>`
+},
+{
+ id:'os-process',os:true,title:'Process · fork/exec · PID',level:'P0',duration:'40분',summary:'프로세스 트리, 부모/자식, execve, 상태·종료·좀비',
+ goals:['fork와 exec의 차이 및 PID/PPID 설명','비정상 부모-자식 실행 관계를 추적'],
+ html:`<h2>02. fork와 exec를 구분하면 프로세스 탐지가 보인다</h2>
+ <pre>parent (PID=100, service)
+  └─ fork() → child (PID=101, parent PID=100)
+                 └─ execve('/usr/bin/tool') → PID=101 유지
+                 └─ exit(status) → 부모가 wait()로 회수</pre>
+ <p><strong>fork()</strong>는 기존 프로세스를 바탕으로 자식을 만들고(주소 공간은 통상 copy-on-write), <strong>execve()</strong>는 현재 프로세스의 실행 이미지와 argv/env를 바꾼다. execve만으로 새 PID가 생기지 않는다. <strong>waitpid()</strong>는 자식의 종료 상태를 회수한다.</p>
+ <h3>상태와 경계</h3><ul><li>R: 실행 중 또는 runnable, S: 인터럽트 가능한 대기, D: 일반적으로 깨울 수 없는 I/O 대기, T: 정지, Z: 종료했지만 아직 회수되지 않은 zombie.</li><li>고아가 된 자식은 적절한 부모/서브리퍼에게 재양육된다. PID 재사용 때문에 숫자 PID만으로 사건을 join하면 위험하다. <strong>host·boot ID·process start time</strong> 또는 sensor GUID를 포함해 식별한다.</li><li><strong>execve의 argv</strong>는 탐지에 중요하지만 비밀번호 등 비밀이 노출될 수 있으므로 수집·보관 정책이 필요하다.</li></ul>
+ <h3>행위 기반 탐지 예시</h3><pre>web-server → shell → network utility → external IP
+parent_exe=/usr/sbin/nginx
+child_exe=/bin/sh
+child_cmdline='sh -c ...'
+# 이것만으로 확정하지 말고 workload baseline 및 배포 작업과 비교</pre>
+ <p>정상 운영·디버깅·배포에서도 비슷한 트리가 나올 수 있다. PID와 시간 정합성을 확인하고 exec, DNS, connect 이벤트를 연결한다.</p>`
+},
+{
+ id:'os-scheduling',os:true,title:'CPU · Scheduler · Thread · await',level:'P0',duration:'40분',summary:'Runnable vs blocked, CPU time, preemption, asyncio와 Worker',
+ goals:['await가 CPU를 항상 반환하는 것이 아님을 설명','CPU-bound와 I/O-bound의 성능 문제를 구분'],
+ html:`<h2>03. 왜 await 중에는 CPU를 안 쓰는가?</h2>
+ <p>프로세스는 <strong>가상 주소 공간/자원</strong>을, 스레드는 <strong>실행 흐름·레지스터·스택</strong>을 갖는다. 스케줄러는 실행 가능한 작업을 CPU에 배치한다. I/O가 대기 중인 스레드는 runnable하지 않을 수 있어 CPU를 다른 작업에 쓸 수 있다.</p>
+ <pre>async def handler():
+    result = await fetch_db()  # 비동기 awaitable이 미완료면 coroutine 양보
+    return transform(result)   # 동기 CPU 작업은 이벤트 루프를 점유
+
+# await은 OS system call 그 자체가 아니다.
+# Python event loop가 Task 사이에서 제어 흐름을 조정한다.</pre>
+ <h3>CPU / I/O 구분</h3><ul><li><strong>CPU-bound</strong>: 계산 중 실제 CPU 사용; await가 없는 긴 계산은 event loop를 막는다. 프로세스 풀·native 가속이 선택지다.</li><li><strong>I/O-bound</strong>: 소켓/디스크 완료 대기; 비동기 I/O와 thread pool이 동시 대기를 처리할 수 있다.</li><li><strong>GIL</strong>: 일반 CPython의 Python bytecode 실행에는 기본적으로 한 프로세스 내 제약이 있다. 하지만 I/O 대기는 GIL을 해제할 수 있고 일부 빌드/버전은 free-threaded 동작을 지원한다.</li><li><strong>Preemption</strong>: CPU를 회수할 수 있다. 학습 시 Round Robin으로 쉽게 모델링하지만 실제 Linux 일반 작업 스케줄링은 단순 RR이 아니다(현대 커널은 EEVDF 계열).</li></ul>
+ <h3>보안/운영 연결</h3><p>100% CPU는 반드시 악성 채굴을 의미하지 않는다. 프로세스 executable, 명령, cgroup 사용량, 예약 작업과 함께 분석한다. <code>ps -eo pid,ppid,stat,pcpu,comm</code> 및 <code>top</code>은 관측 도구이고, 부하는 순간값/샘플 기간 영향을 받는다.</p>`
+},
+{
+ id:'os-memory',os:true,title:'Virtual Memory · Page Fault · OOM',level:'P0',duration:'40분',summary:'Stack/Heap, MMU, 페이지 테이블, COW, RSS, OOMKilled',
+ goals:['가상주소→물리프레임 변환과 page fault 설명','OOM과 메모리 증가를 탐지 신호와 연결'],
+ html:`<h2>04. 프로세스마다 가상 주소 공간을 갖는다</h2>
+ <p>CPU가 사용하는 <strong>가상주소</strong>를 MMU가 페이지 테이블을 통해 <strong>물리 메모리</strong>에 매핑한다. 페이지가 없거나 접근 권한을 위반하면 page fault가 발생한다. <strong>유효한 demand paging fault는 정상 동작</strong>이며, 잘못된 접근의 경우 segmentation fault가 발생할 수 있다.</p>
+ <pre>Virtual address = [virtual page number | page offset]
+Page table: virtual page 3 → physical frame 9
+Physical address = frame 9 × page_size + offset</pre>
+ <h3>Stack vs Heap vs mmap</h3><ul><li>Stack은 함수 호출 프레임·지역값 등(언어별 최적화 차이), Heap은 동적 객체 메모리다. 주소 공간에는 공유 라이브러리·mmap·코드·데이터도 있다.</li><li><strong>RSS</strong>는 현재 RAM에 거주하는 물리 페이지 규모이며, 공유 페이지 중복·예약된 가상공간(VSZ)과 다르다.</li><li>fork의 <strong>COW</strong>는 부모·자식이 페이지를 공유하다 변경 시 복사하는 방식. 데이터 전체를 즉시 복사하지 않는다.</li><li><strong>OOM Killer</strong> 또는 cgroup 한도가 프로세스를 종료할 수 있다. Kubernetes <code>OOMKilled</code>와 애플리케이션 예외는 구분한다.</li></ul>
+ <h3>보안 관점</h3><p>비정상 메모리 사용과 실행 가능한 익명 메모리 매핑은 조사 단서지만 정상 JIT·런타임에도 나타난다. 메모리 덤프는 비밀정보를 포함할 수 있다. 최소 수집·격리·승인이 필요하다.</p>
+ <pre>cat /proc/self/maps | head -12
+# 프로세스 전체 맵 노출 가능: 본인 프로세스만 확인 권장</pre>`
+},
+{
+ id:'os-fd',os:true,title:'File Descriptor · Socket · epoll',level:'P0',duration:'45분',summary:'FD 번호, open file description, read/write, socket, blocking I/O',
+ goals:['FD와 inode·socket의 관계 설명','dup/fork 시 FD와 오프셋 공유를 설명'],
+ html:`<h2>05. 파일과 소켓 모두 FD로 접근한다</h2>
+ <p>Linux 프로세스는 보통 <strong>0(stdin), 1(stdout), 2(stderr)</strong>부터 FD 번호를 사용한다. FD는 프로세스의 테이블 인덱스이며 커널의 <strong>open file description</strong>을 참조한다. 같은 description을 가리키는 FD는 파일 오프셋과 status flags를 공유할 수 있다.</p>
+ <pre>fd = open("a.txt", O_RDONLY)  → fd 3
+read(3, 64)                  → kernel VFS read
+socket()                     → fd 4 (socket resource)
+connect(4, addr)             → TCP connection initiation
+close(3)                     → fd reference release</pre>
+ <h3>dup·fork·exec 핵심</h3><ul><li><code>dup(3)</code>은 새 FD 번호를 만들지만 동일한 open file description을 가리키므로 <strong>파일 오프셋이 공유</strong>된다.</li><li>fork 이후 자식도 일부 FD를 상속한다. exec 시 <code>FD_CLOEXEC</code> 설정된 FD는 닫힌다(일반적 라이브러리 기본값은 언어/생성 방법에 따라 다름).</li><li>Blocking <code>read</code>는 데이터가 없을 때 기다릴 수 있다. Nonblocking에서는 <code>EAGAIN</code> 등이 나올 수 있다. <code>select/epoll</code>은 FD 준비 상태를 감시한다.</li></ul>
+ <h3>Detection 포인트</h3><p>프로세스→소켓 FD→remote endpoint를 묶는 것이 매우 중요하다. Flow Logs는 주로 IP/port 정보이고 <strong>어떤 프로세스가 connect했는지는 호스트 센서가 필요</strong>하다. FD 개수 증가로 장애가 생겨도 공격이 아닐 수 있다.</p>
+ <pre># 자신의 FD를 확인 (Linux)
+ls -l /proc/self/fd
+# 어느 프로세스가 어느 포트를 갖는지 (권한 범위 내)
+ss -tupan</pre>`
+},
+{
+ id:'os-ipc',os:true,title:'IPC · Signal · Exit Code',level:'P1',duration:'35분',summary:'pipe/socketpair, SIGTERM/SIGKILL, graceful shutdown',
+ goals:['SIGTERM vs SIGKILL 및 종료 코드 설명','파이프·소켓·공유 메모리 개념 구분'],
+ html:`<h2>06. 프로세스끼리 통신하고 종료하는 법</h2>
+ <p><strong>IPC</strong>는 서로 다른 실행 단위의 통신이다. 파이프는 바이트 스트림, Unix domain socket은 로컬 메시지/스트림 통신, 공유 메모리는 같은 메모리 페이지 접근, 신호는 간단한 비동기 알림이다.</p>
+ <h3>Signal 이해</h3><ul><li><code>SIGTERM</code>은 종료 요청이며 프로그램이 처리하거나 무시할 수 있다. 애플리케이션은 연결 정리/작업 완료 후 종료할 수 있다.</li><li><code>SIGKILL</code>은 프로그램에서 처리/차단할 수 없어 즉시 종료된다(커널 상태 및 상황에 따라 지연될 수 있음).</li><li>shell에서 signal로 종료 시 종종 <code>128+signal number</code> 형태의 상태가 노출된다. 실제 wait status를 직접 해석할 때는 인코딩/플랫폼 차이가 있다.</li></ul>
+ <h3>서비스 운영</h3><p>Kubernetes가 Pod 종료 시 SIGTERM을 보내고 grace period가 끝나면 SIGKILL할 수 있다. 장기 작업은 checkpoint/멱등성/재시도 설계가 필요하다.</p>
+ <pre># python subprocess는 자식 프로세스를 안전하게 기다린다
+python -c "import subprocess; print(subprocess.run(['echo','ok'],capture_output=True,text=True).stdout.strip())"</pre>
+ <div class="callout warn">공용 서버에서 임의 PID에 kill·ptrace하지 않는다. 자신의 테스트 프로세스만 대상으로 한다.</div>`
+},
+{
+ id:'os-permission',os:true,title:'UID/GID · chmod · Capabilities',level:'P0',duration:'40분',summary:'파일 권한, 소유자/그룹, umask, sudo·capability와 권한 상승',
+ goals:['rwx/옥탈 권한과 실행 조건 계산','root/setuid/capability/namespace 차이 설명'],
+ html:`<h2>07. 파일 권한은 소유자·그룹·기타로 나뉜다</h2>
+ <pre>-rwxr-x---  app  operators  /opt/app/bin
+  7  5  0    owner group other
+  r=4, w=2, x=1 ; 0750</pre>
+ <ul><li><strong>UID/GID</strong>는 커널 권한 검사의 주요 주체. 실제 유효 UID/EUID, 보조 그룹, ACL 등도 영향을 준다.</li><li>디렉터리의 <code>x</code>는 탐색(traverse) 권한이다. 파일에 x가 있더라도 상위 디렉터리 접근이 막히면 실행할 수 없다.</li><li><strong>umask</strong>는 새 파일/디렉터리 생성 시 기본 모드에서 권한 비트를 제한한다. 통상 새 일반 파일은 0666, 디렉터리는 0777을 기반으로 적용한다.</li><li><strong>setuid</strong> 실행 파일은 조건이 맞을 때 유효 UID를 전환할 수 있다. <strong>Linux capabilities</strong>는 root 특권을 더 잘게 나눈다.</li></ul>
+ <h3>Detection 관점</h3><p>중요 바이너리의 권한 변경, 비정상 setuid 비트 부여, 권한 높은 프로세스가 낯선 자식을 생성한 상황을 조사한다. chmod 자체는 정상 운영에도 흔하다.</p>
+ <pre># 자신의 계정/기본 mask 확인
+id
+umask
+# 테스트 임시파일만 chmod
+python -c "import tempfile,os; p=tempfile.NamedTemporaryFile(delete=False); p.close();os.chmod(p.name,0o640);print(oct(os.stat(p.name).st_mode&0o777));os.unlink(p.name)"</pre>`
+},
+{
+ id:'os-filesystem',os:true,title:'Filesystem · inode · /proc · /var/log',level:'P1',duration:'35분',summary:'inode, hard/symbolic link, path, mount, procfs, journald',
+ goals:['inode와 경로를 구분하고 삭제된 열린 파일 설명','/proc·journalctl이 제공하는 증거와 한계 파악'],
+ html:`<h2>08. 파일 경로와 inode는 다르다</h2>
+ <p>파일명은 디렉터리 엔트리이고 inode는 소유자·권한·크기·데이터 블록 등의 메타데이터를 가리킨다. 여러 <strong>hard link</strong>가 하나의 inode를 참조할 수 있다. <strong>symlink</strong>는 경로를 나타내는 별도의 링크 객체다.</p>
+ <p>파일을 삭제(<code>unlink</code>)해도 열린 FD가 있으면 참조가 남아 파일 내용·디스크 공간이 유지될 수 있다. <strong>rename()</strong>은 같은 파일시스템 내 파일 교체를 원자적으로 수행할 수 있지만, durable write를 보장하려면 파일/디렉터리 fsync 등의 조건을 따져야 한다.</p>
+ <h3>Linux 운영 포인트</h3><ul><li><code>/proc</code>: 커널이 제공하는 가상 파일시스템. PID별 <code>cmdline</code>, <code>status</code>, <code>maps</code>, <code>fd</code> 등; 접근 권한·namespace 제한 존재.</li><li><code>/var/log</code> 또는 <code>journalctl</code>: 로그 저장 위치·보존 정책은 배포판과 설정에 따라 다르다.</li><li><code>mount</code>와 namespace: 컨테이너 내부 경로는 호스트의 동일 경로와 다를 수 있다.</li></ul>
+ <h3>탐지</h3><p>임시 디렉터리 실행, 서비스 파일 수정, 로그 삭제, 비정상 심볼릭 링크 변경은 단서다. 실제 사건에서는 생성 주체·해시·시점·승인을 결합해야 한다.</p>
+ <pre>stat /proc/self/status
+ls -li /tmp | head
+journalctl --user -n 5 --no-pager  # 사용자 로그가 있을 때</pre>`
+},
+{
+ id:'os-concurrency',os:true,title:'Concurrency · Lock · Semaphore',level:'P0',duration:'45분',summary:'Race condition, mutex, semaphore, deadlock, GIL과 thread-safety',
+ goals:['lost update와 semaphore의 동시성 제어 차이 설명','lock과 idempotency가 해결하는 문제를 구분'],
+ html:`<h2>09. 경쟁 상태(race condition)는 어떤 상황에서 생기나</h2>
+ <pre>counter = 0
+Thread A: READ counter → 0
+Thread B: READ counter → 0
+Thread A: WRITE counter=1
+Thread B: WRITE counter=1    # expected 2, actual 1</pre>
+ <ul><li><strong>Mutex</strong>는 임계구역을 한 실행 흐름만 진입하게 한다. <strong>Semaphore(5)</strong>는 동시에 최대 5개 진입을 허용한다.</li><li><strong>Deadlock</strong>은 자원을 서로 기다리며 진행하지 못하는 상태. 락 획득 순서를 일관되게 유지하면 위험을 줄일 수 있다.</li><li><strong>GIL</strong>이 데이터 레이스 없는 프로그램을 자동 보장하지 않는다. 외부 I/O와 shared state는 명시적 동기화가 필요하다.</li><li><strong>Idempotency key</strong>는 중복 요청의 부작용을 억제하는 논리이고, lock은 동시 접근을 직렬화하는 메커니즘이다. 목적이 다르다.</li></ul>
+ <h3>Detection Engineering 활용</h3><p>Alert를 여러 worker가 처리할 때 중복 발송과 레이스를 구분해야 한다. '동일 사건 1회 알림'을 원한다면 idempotency key/원자적 unique insert를 쓰고, 느린 enrichment는 semaphore로 동시성을 제한할 수 있다.</p>`
+},
+{
+ id:'os-telemetry',os:true,title:'auditd · eBPF · EDR · Process Telemetry',level:'P0',duration:'50분',summary:'execve/open/connect, 프로세스 트리와 네트워크 상관분석, 탐지 신호',
+ goals:['호스트 로그와 네트워크 Flow를 join할 때 키 구성','수집 누락·권한·오탐을 고려한 탐지 규칙 설계'],
+ html:`<h2>10. OS 이벤트가 탐지 로그가 되는 과정</h2>
+ <pre>User process
+  ├─ execve()       → process.exec (parent/child, argv, UID)
+  ├─ openat()       → file.open / write (file path, inode)
+  ├─ connect()      → network.connect (PID, socket, dest)
+  └─ setuid()       → identity/privilege transition
+Sensor (auditd, eBPF, EDR) → normalized events → correlation → alert</pre>
+ <p><strong>auditd</strong>는 설정된 규칙에 따라 Linux 감사 이벤트를 기록한다. <strong>eBPF</strong>는 커널 이벤트에 부착해 데이터를 수집할 수 있는 기술이다. 둘 다 수집 지점·정책·드롭 조건에 따라 가시성이 달라진다. EDR은 제품별로 다르며 '무조건 모든 syscall 기록'이 아니다.</p>
+ <h3>정규화 스키마 예시</h3><pre>{
+ "host_id":"h-17","boot_id":"b-4",
+ "pid":421,"process_start_ns":18900000000,
+ "ppid":120,"exe":"/bin/sh","uid":1000,
+ "action":"exec","timestamp":"2026-11-26T02:00:00Z"
+}</pre>
+ <h3>조사 예시</h3><p>웹 서버가 예상치 못한 셸을 시작하고, 같은 <strong>host+boot+PID+start time</strong>에 연결된 프로세스가 처음 보는 외부 IP로 connect한다면 우선순위를 높일 수 있다. 그러나 쉘 실행·외부 통신 중 어느 하나만으로 악성을 확정하지 않는다.</p>
+ <h3>운영 체크리스트</h3><ul><li>Host clock skew / ingestion latency / dropped events</li><li>Process exec 시 PID 재사용 방지, container PID namespace 매핑</li><li>민감 argv/env 로깅 제한, PII 및 비밀 수집 정책</li><li>정상 배포·진단 스크립트 예외, rule version, alert FP/FN 검증</li></ul>`
+},
+{
+ id:'os-container',os:true,title:'Container OS · cgroups · Namespace',level:'P1',duration:'40분',summary:'PID/mount/network namespace, CPU quota, cgroup OOM, Kubernetes',
+ goals:['컨테이너가 VM과 다른 이유 설명','Pod OOMKilled / CPU throttling / PID1 종료 문제 구분'],
+ html:`<h2>11. 컨테이너는 독립 커널이 아니라 격리된 프로세스 집합</h2>
+ <p>일반적인 Linux 컨테이너는 <strong>host kernel을 공유</strong>한다. Namespaces는 PID, network, mount, user 등을 격리하고 <strong>cgroups</strong>는 CPU·메모리 같은 자원 사용을 제한·계측한다. 이미지 레이어/파일시스템 격리 자체가 커널 보안 경계를 완전히 대체하지는 않는다.</p>
+ <h3>꼭 구분할 것</h3><ul><li><strong>PID namespace</strong>: 컨테이너 안에서는 PID 1이지만 호스트에서는 다른 PID일 수 있다. Host/Container PID를 같이 보존한다.</li><li><strong>CPU limit</strong>: cgroup quota를 초과하면 throttling 발생 가능. CPU 사용률이 낮아도 지연이 커질 수 있다.</li><li><strong>Memory limit</strong>: 메모리가 cgroup 한도를 넘으면 OOM이 발생할 수 있다. 메모리 RSS와 request/limit은 다르다.</li><li><strong>SecurityContext</strong>: runAsNonRoot, capabilities, seccomp, readOnlyRootFilesystem 등의 최소 권한 설정이 중요하다.</li></ul>
+ <h3>탐지와 트러블슈팅</h3><p>네트워크 Flow만으로는 pod / host의 실제 작업을 단정하기 어렵다. Pod UID + container ID + namespace + start time + process 정보까지 이어야 한다. 권한 상승 징후(예: 예상치 못한 mount/namespace 변경)는 컨테이너 baseline과 비교한다.</p>
+ <pre># 자신에게 허용된 cgroup 설정 확인 (Linux 환경에 따라 상이)
+cat /proc/self/cgroup
+cat /proc/self/ns/pid 2>/dev/null || true
+# K8s 접근 권한이 있다면 읽기 전용 정보
+kubectl describe pod &lt;pod-name&gt;  # 예시 명령</pre>`
+}
+];
+LESSONS.push(...OS_LESSONS);
+Object.assign(DEEP_NOTES, {
+'os-kernel':{title:'시스템 콜 경계의 정확한 의미',conceptual:'Python 함수는 사용자 공간에서 시작하고 필요한 경우 커널의 syscall 핸들러에 진입한다. syscall이 있다고 반드시 context switch가 일어나는 것은 아니다. perf/audit 같은 도구는 커널 이벤트의 일부를 관측하며 센서 구성에 따라 수집이 달라진다.',fields:[['pid/ppid','/proc 또는 EDR','PID 재사용 가능'],['syscall','auditd/eBPF','규칙/이벤트 누락 확인'],['uid/euid','커널 credential','실제 권한 주체 확인']],code:`import os, sys\nprint('pid=', os.getpid(), 'ppid=', os.getppid())\nprint('cwd=', os.getcwd())\nprint('python=', sys.executable)`,expected:'자신의 PID, 부모 PID, 현재 디렉터리, 인터프리터 경로 출력 (값은 환경별로 다름)',nuances:['syscall ≠ 프로세스 스위치','kernel mode ≠ 항상 CPU 점유','strace는 실행 환경/권한에 따라 불가'],exercise:'getpid()가 왜 자신의 식별자이고 /proc/self가 왜 자신을 가리키는지 설명',source:'https://man7.org/linux/man-pages/man2/syscalls.2.html'},
+'os-process':{title:'실행과 종료 이벤트를 구분',conceptual:'fork는 새 프로세스를, exec는 현재 프로세스의 이미지를 대체한다. 부모-자식 그래프와 PID를 동시에 추적하고 부트·프로세스 시작 시간을 결합해야 고유성이 높아진다.',fields:[['pid, ppid, start time','/proc, EDR','재사용되는 PID 주의'],['exe, argv','exec telemetry','프로세스명 스푸핑과 개인정보'],['exit status','waitpid, process exit','SIGTERM/SIGKILL 구분']],code:`import subprocess, os, sys\np = subprocess.Popen([sys.executable, '-c', 'import os;print("child", os.getpid())'])\nprint('parent=', os.getpid(), 'child=', p.pid)\nprint('exit=', p.wait())`,expected:'부모·자식 PID가 다르고 자식 종료 코드 0 (python 명령이 PATH에 있는 환경)',nuances:['subprocess는 구현/플랫폼에 따라 fork+exec 또는 posix_spawn을 사용','부모가 wait하지 않으면 종료 자식이 잠시 좀비로 남을 수 있다','PID 단독 join 금지'],exercise:'부모 프로세스가 실행한 자식 프로세스의 PID·종료 코드를 확인',source:'https://man7.org/linux/man-pages/man2/execve.2.html'},
+'os-scheduling':{title:'await와 OS scheduler',conceptual:'await는 비동기 태스크가 미완료 awaitable을 기다릴 때 이벤트 루프에게 제어권을 반환할 수 있다. 실제 CPU 스케줄링은 OS가 스레드 단위로 진행하며, 둘은 다른 계층이다.',fields:[['state: running/sleeping','ps /proc','순간 스냅샷'],['CPU time','process metrics','누적 시간과 % 차이'],['blocked vs runnable','scheduler/runqueue','await≠실제 syscall']],code:`import asyncio, time\nasync def job(i):\n    print('begin', i)\n    await asyncio.sleep(.05)\n    print('end', i)\nasync def main(): await asyncio.gather(job(1), job(2))\nasyncio.run(main())`,expected:'begin 1, begin 2 후 end가 출력. sleep 대기 동안 서로 교차 수행',nuances:['await 없이 CPU 계산을 오래하면 이벤트 루프가 막힘','단순 RR은 교육용 모델, 일반 Linux는 EEVDF 계열','threadpool은 자동으로 Python CPU-bound 병렬이 되지 않음'],exercise:'await asyncio.sleep을 time.sleep으로 바꿨을 때 총 경과 시간 비교',source:'https://docs.kernel.org/scheduler/sched-eevdf.html'},
+'os-memory':{title:'가상 주소 번역과 page fault',conceptual:'가상 메모리는 페이지 단위로 물리 프레임에 매핑된다. Page fault는 유효한 지연 로딩에도 쓰이므로 그 자체가 악성이 아니다. RSS는 VSZ와 다르다.',fields:[['RSS / VmRSS','/proc/pid/status','샘플·공유 페이지'],['page fault','/proc/pid/stat','정상 fault 포함'],['OOMKilled','cgroup / K8s','limit 초과인지 확인']],code:`import os\nwith open('/proc/self/status') as f:\n    for line in f:\n        if line.startswith(('VmRSS:', 'VmSize:')): print(line.strip())\n# Linux 전용. 미지원 OS에서는 /proc 경로가 없다.`,expected:'현재 프로세스의 가상 메모리와 상주 메모리 출력 (Linux)',nuances:['예약 가상공간 ≠ 물리 메모리 사용량','페이지 폴트 대부분 정상일 수 있음','OOMKilled는 cgroup·호스트 압박을 분리 조사'],exercise:'VmSize와 VmRSS 차이를 자신의 프로세스에서 비교',source:'https://man7.org/linux/man-pages/man5/proc_pid_status.5.html'},
+'os-fd':{title:'dup와 공유 open file description',conceptual:'프로세스별 FD 테이블의 엔트리는 open file description을 가리킨다. dup를 통해 복제한 FD는 하나의 오프셋을 공유하므로 첫 FD로 읽은 다음 두 번째 FD로 읽으면 이어진 위치를 읽는다.',fields:[['fd 0/1/2','프로세스 FD 테이블','stdin/out/err'],['inode, file offset','커널 VFS','경로와 별개'],['socket FD','EDR / proc fd','프로세스→연결 join 필요']],code:`import os, tempfile\nwith tempfile.TemporaryFile() as f:\n    f.write(b'abcdef'); f.seek(0)\n    other=os.dup(f.fileno())\n    print(os.read(other,2))   # b'ab'\n    print(os.read(f.fileno(),2))  # b'cd'\n    os.close(other)`,expected:"b'ab' 다음 b'cd' 출력 (공유 파일 오프셋)",nuances:['fd 숫자는 프로세스 로컬','독립 open은 오프셋을 공유하지 않음','close-on-exec 설정을 확인해야 함'],exercise:'os.dup 대신 같은 파일 별도 open과 오프셋 차이 비교',source:'https://man7.org/linux/man-pages/man2/dup.2.html'},
+'os-ipc':{title:'signal과 안전한 subprocess',conceptual:'SIGTERM은 정상 종료 요청이며 SIGKILL은 프로그램 측 핸들러가 실행되지 않는다. 파이프는 단방향 바이트 스트림이며 subprocess의 communicate는 stdout/stderr의 데드락 위험을 줄인다.',fields:[['pid / exit','subprocess, EDR','정상 종료/신호 종료 구분'],['pipe','FD / telemetry','자체 buffer/흐름'],['signal','OS 이벤트','모든 signal이 기록되는 것 아님']],code:`import subprocess,sys\np=subprocess.run([sys.executable,'-c','print("safe child")'],\n                 capture_output=True,text=True,timeout=3)\nprint(p.returncode,p.stdout.strip())`,expected:'0 safe child',nuances:['SIGKILL은 cleanup handler 실행 불가','무분별한 kill 금지','subprocess는 shell=False 기본으로 사용'],exercise:'자기 테스트 자식의 returncode와 stderr가 다른 상황을 비교',source:'https://docs.python.org/3/library/subprocess.html'},
+'os-permission':{title:'rwx와 파일 권한 검증',conceptual:'파일/디렉터리 모드는 UID, GID, ACL, capability, 상위 경로 권한과 함께 결정된다. chmod는 실제 적용 시 기존 객체에 영향을 미치므로 임시 파일에서만 연습한다.',fields:[['mode 0750','stat / chmod','owner/group/other'],['euid, groups','process credentials','effective 권한 사용'],['capabilities','/proc/pid/status','root 전체 권한과 구분']],code:`import os,tempfile,stat\nwith tempfile.TemporaryDirectory() as d:\n    p=os.path.join(d,'example.txt')\n    open(p,'w').close()\n    os.chmod(p,0o640)\n    print(oct(stat.S_IMODE(os.stat(p).st_mode)))`,expected:'0o640',nuances:['ACL / 보안 모듈로 mode만으로 결론 불가','디렉터리 x 권한은 탐색 권한','수상한 chmod 로그만으로 공격 확정 금지'],exercise:'0750과 0640 차이를 설명하고 OS Lab 권한 계산기에서 확인',source:'https://man7.org/linux/man-pages/man7/inode.7.html'},
+'os-filesystem':{title:'경로보다 inode와 참조',conceptual:'삭제된 파일도 열린 FD를 통해 사용될 수 있다. hard link는 같은 inode를 가리키고 symlink는 경로를 가리킨다. rename 교체의 atomicity와 fsync durability는 별개다.',fields:[['inode','stat','여러 경로 가능'],['proc/pid/fd','procfs','권한·namespace 제약'],['service log','journald/var/log','로테이션/보존 설정']],code:`import os,tempfile\nwith tempfile.TemporaryDirectory() as d:\n    p=os.path.join(d,'a');q=os.path.join(d,'b')\n    open(p,'w').write('hello');os.link(p,q)\n    print(os.stat(p).st_ino==os.stat(q).st_ino)\n    os.unlink(p);print(open(q).read())`,expected:'True 다음 hello',nuances:['cross-filesystem hard link 불가','unlink와 fd close는 별도','프로세스 namespace에 따라 경로 해석 달라짐'],exercise:'하드링크 두 경로가 같은 inode인지 확인',source:'https://man7.org/linux/man-pages/man7/inode.7.html'},
+'os-concurrency':{title:'락과 멱등성의 범위',conceptual:'Mutex는 공유 상태의 원자적 갱신을 보호하고 semaphore는 동시 실행량을 제한한다. 분산 멱등성은 요청 결과가 중복 반영되지 않도록 별도 저장소·트랜잭션이 필요하다.',fields:[['counter / lock','threading.Lock','경쟁 조건'],['active workers','Semaphore','동시 상한'],['event id','DB unique key','중복 처리 통제']],code:`import threading\nvalue=[0];lock=threading.Lock()\ndef work():\n    for _ in range(1000):\n        with lock: value[0]+=1\nts=[threading.Thread(target=work) for _ in range(4)]\nfor t in ts:t.start()\nfor t in ts:t.join()\nprint(value[0])`,expected:'4000',nuances:['GIL에 의존하는 동기화는 안전하지 않음','Semaphore는 중복 처리 방지 수단 아님','락 순서 불일치가 데드락 발생 가능'],exercise:'lock 없애고 race를 재현하는 read-sleep-write 예시 작성',source:'https://docs.python.org/3/library/threading.html'},
+'os-telemetry':{title:'프로세스 + 네트워크 correlation',conceptual:'네트워크 센서가 보는 5-tuple과 호스트 EDR이 보는 process GUID가 같지 않다. PID 재사용, time skew, 네트워크 주소 변환, 컨테이너 PID namespace를 고려해야 한다.',fields:[['host_id boot_id pid start_ns','EDR','프로세스 식별 조합'],['parent_pid / parent_guid','exec sensor','부모 생존 기간 확인'],['dst ip/port/socket','net telemetry','NAT·time skew 가능']],code:`events=[{'pid':42,'start':100,'kind':'exec','exe':'/bin/sh'},\n        {'pid':42,'start':100,'kind':'connect','dst':'198.51.100.7'}]\nby={(x['pid'],x['start']):x for x in events if x['kind']=='exec'}\nfor e in events:\n    if e['kind']=='connect':\n        print(by.get((e['pid'],e['start']),{}).get('exe'),e['dst'])`,expected:'/bin/sh 198.51.100.7',nuances:['출력만으로 악성 판정 불가','host/boot ID도 join에 포함','로그 드롭·late event 처리 필요'],exercise:'서로 다른 start time을 같은 pid에 주어 잘못 join되지 않는지 확인',source:'https://attack.mitre.org/datacomponents/DC0032/'},
+'os-container':{title:'Namespace / Cgroup이 바꾸는 관측 단위',conceptual:'컨테이너는 host 커널을 공유하며 namespace가 자원 뷰를 격리하고 cgroup이 자원을 제한한다. pid=1은 namespace 상대값이고, OOMKilled·throttling은 자원 정책과 연관된다.',fields:[['host_pid / ns_pid','container runtime','PID 매핑 주의'],['memory.events','cgroup v2','OOM 카운트'],['cpu.stat','cgroup v2','throttled_usec 등']],code:`from pathlib import Path\nfor f in ['/proc/self/cgroup','/sys/fs/cgroup/memory.events']:\n    p=Path(f)\n    if p.exists(): print(f, p.read_text()[:250])\n    else: print(f, 'not available')`,expected:'Linux에서 자신의 cgroup path 및 memory.events 일부 출력; 환경별 값/파일 다름',nuances:['cgroup v1/v2 필드 차이','Container PID ≠ Host PID','image ≠ 격리 경계 전체'],exercise:'실행 환경에서 /proc/self/cgroup이 존재하는지 확인',source:'https://docs.kernel.org/admin-guide/cgroup-v2.html'}
+});
+window.OS_REFERENCE_LINKS=[
+ ['Linux man-pages — fork/exec','https://man7.org/linux/man-pages/man2/fork.2.html','fork·process lifecycle의 사실 확인'],
+ ['Linux man-pages — proc fd','https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html','PID별 FD와 소켓 심볼릭 링크'],
+ ['Linux Kernel Scheduler — EEVDF','https://docs.kernel.org/scheduler/sched-eevdf.html','현대 Linux 일반 작업 스케줄링 개요'],
+ ['Linux Kernel — cgroup v2','https://docs.kernel.org/admin-guide/cgroup-v2.html','CPU/memory limit과 계측 파일'],
+ ['Python — asyncio','https://docs.python.org/3/library/asyncio.html','Python event loop / await의 정확한 의미'],
+ ['Python — threading','https://docs.python.org/3/library/threading.html','Lock, Semaphore, Condition'],
+ ['MITRE ATT&CK — Process Creation','https://attack.mitre.org/datacomponents/DC0032/','프로세스 이벤트 활용 Detection 사례']
+];
+REFERENCE_LINKS.push(...OS_REFERENCE_LINKS);
+
+</script><script>
+/* Self-contained OS simulator. Models OS concepts; never executes host syscalls. */
+(()=>{'use strict';
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[ch]));
+const TABS=[['syscalls','User / Kernel'],['process','fork / exec'],['scheduler','CPU Scheduler'],['fd','FD / Socket'],['memory','Virtual Memory'],['permissions','rwx / UID'],['concurrency','Lock / Semaphore'],['telemetry','EDR Correlation']];
+const st={tab:'syscalls',syscall:'read',procStep:0,quantum:2,bursts:'5,3,4',fdMode:'dup',fdCount:2,virtualAddress:8195,access:'read',perm:'750',actor:'group',operation:'read',threadLock:false,semaphore:3,join:'composite',result:null,quiz:{}};
+function header(title,desc){return `<div class="eyebrow">OPERATING SYSTEMS / SECURITY ENGINEERING</div><h1 class="page-title">${title}</h1><p class="page-sub">${desc}</p>`;}
+function code(s){return `<pre class="lab-output">${esc(s)}</pre>`;}
+function panel(title,body){return `<div class="card os-panel"><h3>${title}</h3>${body}</div>`;}
+function output(data){return `<div class="card os-output"><div class="panel-head"><h3>실행 결과 · 설명</h3><span class="tag green">BROWSER MODEL</span></div><pre id="os-output" class="lab-output">${esc(data)}</pre></div>`;}
+const steps={
+ read:['Python의 os.read(fd, n) 호출', '커널 전환 후 FD가 유효한지·접근 가능한지 검사','파일/파이프 데이터가 없다면 blocking 또는 EAGAIN','읽은 바이트 수를 반환하고 사용자 모드에서 계속 실행'],
+ connect:['socket.connect((host,port))','커널이 FD·주소·라우팅·권한·TCP 상태를 처리','비차단 connect는 EINPROGRESS가 가능; 3-way handshake 진행','완료/오류가 앱에 전달됨 (네트워크 센서와 EDR 가시성 다름)'],
+ sleep:['asyncio.sleep()를 await','파이썬 이벤트 루프가 현재 coroutine을 미완료 상태로 보관','이벤트 루프에서 다른 runnable Task 실행 가능','타이머 완료 후 같은 태스크를 이어서 실행'],
+ cpu:['Python 함수에서 큰 계산 수행','User mode에서 CPU 명령 실행; 보통 매 연산 syscall 불필요','OS scheduler는 필요 시 스레드를 선점할 수 있음','await가 없다면 동일 이벤트 루프 내 다른 coroutine은 진행 못함']
+};
+function syscallPage(){return panel('01 · 호출 단계 선택',`<div class="pill-group">${Object.entries({read:'read()',connect:'connect()',sleep:'await sleep()',cpu:'CPU loop'}).map(([v,t])=>`<button class="pill ${st.syscall===v?'active':''}" data-os-sys="${v}">${t}</button>`).join('')}</div><div class="os-flow">${steps[st.syscall].map((txt,i)=>`<div class="os-flow-step"><span class="lesson-num">0${i+1}</span><span>${esc(txt)}</span></div>`).join('')}</div><div class="callout">syscall 진입 자체는 스레드의 context switch가 아니야. asyncio의 await는 Python 이벤트 루프 수준의 양보이며 반드시 커널 진입을 수반하지 않아.</div>`)+output(st.syscall==='cpu'?'CPU-bound 계산은 user mode에서 계속 실행. 다른 Python Task를 진행시키려면 실제 await 지점, task 분할 또는 별도 실행 단위가 필요하다.':st.syscall==='sleep'?'비동기 sleep의 경우 다른 coroutine이 실행될 수 있으나, 그 자체로 CPU를 다른 OS 프로세스에 양도했다고 단정할 수 없다.':'네트워크/FD 이벤트와 프로세스 식별 정보는 센서 종류에 따라 결합해야 한다.');}
+const processStates=[
+ ['0. 시작','부모 process PID=410, 상태 R. 자식 없음.','초기 process metadata: host/boot/start time + PID'],
+ ['1. fork()','자식 PID=411 생성. PPID=410. 부모와 별도 가상 주소 공간, COW 공유 가능.','process_creation; fork는 exec를 의미하지 않는다.'],
+ ['2. execve()','자식 PID=411 유지. /usr/bin/python3 실행 이미지로 대체. argv/env 변경.','process_exec; 실행 이미지 변경을 기록한다.'],
+ ['3. exit()','자식 PID=411 종료. 부모가 회수하지 않았다면 잠시 Z(zombie).','process_exit; wait하지 않은 상태의 PID 엔트리 존재.'],
+ ['4. waitpid()','부모가 자식의 exit status 회수. zombie가 소멸한다.','exit_code와 signal 종료를 구분한다.']
+];
+function processPage(){let s=processStates[st.procStep];return panel('02 · 프로세스 생명주기 조작',`<p>버튼으로 fork → execve → exit → waitpid 순서의 프로세스 상태를 이동시켜 봐.</p><div class="controls-row"><button class="button" id="osProcPrev" ${st.procStep===0?'disabled':''}>← 이전</button><button class="button primary" id="osProcNext" ${st.procStep===processStates.length-1?'disabled':''}>다음 단계 →</button><button class="button" id="osProcReset">초기화</button></div><div class="os-process-tree"><div>systemd (PID=1)</div><div>└─ service (PID=410, <span class="accent">R</span>)</div>${st.procStep>0&&st.procStep<4?`<div>　└─ ${st.procStep>1?'/usr/bin/python3':'forked child'} (PID=411, <span class="${st.procStep===3?'red':'accent'}">${st.procStep===3?'Z':'R/S'}</span>)</div>`:st.procStep===4?'<div>　└─ (child reaped; PID 411 entry removed)</div>':''}</div>`)+output(`${s[0]}\n${s[1]}\n\nDetection telemetry: ${s[2]}\n\n주의: PID=411은 호스트와 시간에 따라 재사용될 수 있다. execve는 PID를 유지한다.`);}
+function schedule(bursts, q){const remaining=bursts.slice(),finish=bursts.map(()=>0),timeline=[];let clock=0,iterations=0;while(remaining.some(x=>x>0) && iterations++<500){for(let i=0;i<remaining.length;i++){if(!remaining[i])continue;let delta=Math.min(q,remaining[i]);timeline.push({proc:String.fromCharCode(65+i),start:clock,end:clock+delta});remaining[i]-=delta;clock+=delta;if(remaining[i]===0)finish[i]=clock;}}return {timeline,finish,total:clock,averageWait:finish.reduce((a,c,i)=>a+(c-bursts[i]),0)/bursts.length};}
+function schedulerPage(){let arr=String(st.bursts).split(',').map(x=>Number(x.trim()));let good=arr.length>0&&arr.length<=5&&arr.every(x=>Number.isInteger(x)&&x>=1&&x<=30);let res=good?schedule(arr,st.quantum):null;return panel('03 · CPU Scheduler — Round Robin 교육용 모델',`<div class="controls-row"><div class="field"><label>프로세스 CPU burst (예: 5,3,4)</label><input id="osBursts" value="${esc(st.bursts)}" placeholder="5,3,4"></div><div class="field"><label>Time quantum</label><input type="number" id="osQuantum" min="1" max="10" value="${st.quantum}"></div><button class="button primary" id="osScheduleRun">실행</button></div>${res?`<div class="os-gantt">${res.timeline.map(t=>`<span class="os-gantt-chunk" title="${t.proc}: ${t.start}-${t.end}" style="flex:${t.end-t.start}">${t.proc}<small>${t.start}→${t.end}</small></span>`).join('')}</div>`:''}<p class="muted">모든 프로세스 도착 시간=0, CPU 1개, 전환 오버헤드=0인 <strong>RR 학습용 모델</strong>이다. Linux 일반 작업 스케줄러를 RR로 오해하면 안 돼.</p>`)+output(res?`종료 시간: ${res.finish.map((x,i)=>String.fromCharCode(65+i)+'='+x).join(', ')}\n평균 대기 시간: ${res.averageWait.toFixed(2)} ticks\n완료 시점: ${res.total} ticks\n스케줄 횟수: ${res.timeline.length}\n\nCPU-bound: CPU 시간 소모. Blocked I/O는 runnable 큐에서 빠질 수 있음.\n실제 Linux 일반 스케줄링은 커널/정책별 EEVDF 계열이지 단순 RR이 아님.`:'오류: 각 burst는 1~30 정수, 최대 5개');}
+function fdPage(){const n=st.fdCount, data='abcdef',first=data.slice(0,n),second=st.fdMode==='dup'?data.slice(n,n+n):data.slice(0,n);return panel('04 · FD와 open file description',`<div class="controls-row"><div class="field"><label>FD 시나리오</label><select id="osFdMode"><option value="dup" ${st.fdMode==='dup'?'selected':''}>dup(fd) — 공유 offset</option><option value="open" ${st.fdMode==='open'?'selected':''}>별도 open — 독립 offset</option></select></div><div class="field"><label>첫 read 크기 (bytes)</label><input type="number" id="osFdCount" min="1" max="3" value="${n}"></div><button class="button primary" id="osFdRun">read 2회</button></div><div class="os-fd-box">PROCESS FD TABLE → kernel open file description → inode/socket<br><br>fd=3 : ${st.fdMode==='dup'?'shared description #1':'description #1'}<br>fd=4 : ${st.fdMode==='dup'?'shared description #1':'description #2'}</div>`)+output(`파일 내용: ${data}\nos.read(fd=3,${n}) → ${JSON.stringify(first)}\nos.read(fd=4,${n}) → ${JSON.stringify(second)}\n\n${st.fdMode==='dup'?'fd 3과 4는 하나의 파일 오프셋을 공유한다.':'독립적으로 open하면 파일 오프셋이 각각 0에서 시작한다.'}\nFD=숫자 핸들이며 socket()도 FD를 반환한다.\nclose(fd)는 해당 참조를 해제한다.`);}
+const mapping={0:{frame:4,rights:'rw',present:true},1:{frame:8,rights:'rw',present:true},2:{frame:12,rights:'r',present:true},3:{frame:null,rights:'rw',present:false}};
+function memPage(){const addr=Number(st.virtualAddress),vpn=Math.floor(addr/4096),offset=addr%4096,entry=mapping[vpn];let msg;if(!Number.isSafeInteger(addr)||addr<0||addr>65535)msg='입력은 0~65535 정수 가상 주소를 사용해.';else if(!entry)msg=`vpn=${vpn}, offset=${offset}\n할당되지 않은 가상 영역: 접근 위반 → SIGSEGV 가능 (모델).`;else if(!entry.rights.includes(st.access==='write'?'w':'r'))msg=`vpn=${vpn}, offset=${offset}\n페이지 권한 위반: write 불가 → protection fault / SIGSEGV 가능.`;else if(!entry.present)msg=`vpn=${vpn}, offset=${offset}\n페이지가 할당되어 있지만 RAM에 없음 → 정상적인 demand page fault 후 로딩 가능.\nMinor/Major 구분은 backing 여부에 달림.`;else msg=`vpn=${vpn}, offset=${offset}\nvirtual page ${vpn} → physical frame ${entry.frame}\nphysical address=${entry.frame*4096+offset}\nread/write 권한=${entry.rights}\nAccess OK`;
+return panel('05 · 가상 메모리 주소 번역',`<div class="controls-row"><div class="field"><label>가상 주소 (0~65535)</label><input id="osAddress" type="number" min="0" max="65535" value="${st.virtualAddress}"></div><div class="field"><label>요청 접근</label><select id="osAccess"><option value="read" ${st.access==='read'?'selected':''}>read</option><option value="write" ${st.access==='write'?'selected':''}>write</option></select></div><button class="button primary" id="osMemRun">주소 변환</button></div><p>4KiB/page · VPN 0→frame4(RW), VPN1→frame8(RW), VPN2→frame12(RO), VPN3→demand paging, 나머지 미할당</p><div class="pill-group">${[['4099','4099 (RW 정상)'],['8195','8195 (Read-only)'],['12291','12291 (Demand)'],['20480','20480 (Unmapped)']].map(([v,t])=>`<button class="pill" data-os-addr="${v}">${t}</button>`).join('')}</div>`)+output(msg+'\n\nPage fault가 항상 버그는 아님. 유효한 매핑이 비상주이면 정상 fault도 발생한다.');}
+function permissionInfo(v,who,action){if(!/^[0-7]{3}$/.test(v))return '오류: 3자리 8진수 예: 750';const k=who==='owner'?0:who==='group'?1:2;const bits=Number(v[k]);const need=action==='read'?4:action==='write'?2:1;const fmt=s=>(Number(s)&4?'r':'-')+(Number(s)&2?'w':'-')+(Number(s)&1?'x':'-');return `모드: 0${v} = ${[...v].map(fmt).join('')}\nowner: ${fmt(v[0])} | group: ${fmt(v[1])} | other: ${fmt(v[2])}\n검사: ${who}가 ${action} 시도\n결과: ${(bits&need)?'ALLOW':'DENY'} (단순 rwx 모드 모델)\n\n실제 접근 결과에는 부모 디렉터리 x, ACL, capability, LSM, UID/EUID 등이 추가로 영향을 준다.`;}
+function permPage(){return panel('06 · Linux 권한 비트 계산',`<div class="controls-row"><div class="field"><label>Mode (owner/group/other)</label><input id="osPerm" value="${esc(st.perm)}" maxlength="3"></div><div class="field"><label>접근 주체</label><select id="osActor">${['owner','group','other'].map(x=>`<option value="${x}" ${st.actor===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>동작</label><select id="osOperation">${['read','write','execute'].map(x=>`<option value="${x}" ${st.operation===x?'selected':''}>${x}</option>`).join('')}</select></div><button class="button primary" id="osPermRun">권한 검사</button></div><div class="callout">파일 0750에서 group은 read/execute만 가능, other는 모두 불가. 디렉터리에서는 execute가 탐색 권한이다.</div>`)+output(permissionInfo(st.perm,st.actor,st.operation));}
+function concurrencyPage(){const n=st.semaphore;return panel('07 · Race Condition / Semaphore 실험',`<div class="controls-row"><div class="field"><label>보호 방식</label><select id="osLock"><option value="no" ${!st.threadLock?'selected':''}>락 없음 (lost update)</option><option value="yes" ${st.threadLock?'selected':''}>Mutex로 보호</option></select></div><div class="field"><label>Semaphore permits</label><input type="number" id="osSem" min="1" max="8" value="${n}"></div><button class="button primary" id="osConcurrentRun">실험</button></div><div class="os-queue">${Array.from({length:8},(_,i)=>`<div class="os-worker ${i<n?'running':'queued'}">T${i+1}<small>${i<n?'RUN':'WAIT'}</small></div>`).join('')}</div>`)+output(`${st.threadLock?'Mutex 사용: A가 READ→WRITE 완료 후 B 진입. 결과 counter=2':'락 없음: A read(0), B read(0), A write(1), B write(1) → counter=1'}\n\nSemaphore(${n})는 8개 작업 중 동시에 최대 ${n}개 허용, 나머지 ${8-n}개는 대기.\nSemaphore는 중복 Alert의 exactly-once 처리를 보장하지 않는다.\n멱등성 키/원자적 저장은 별도로 구현해야 한다.`);}
+const EVENTS=[
+{kind:'exec',host:'h1',boot:'b1',pid:420,start:1000,exe:'/usr/sbin/nginx',parent:'systemd'},
+{kind:'exec',host:'h1',boot:'b1',pid:421,start:1200,exe:'/bin/sh',parent:'nginx'},
+{kind:'connect',host:'h1',boot:'b1',pid:421,start:1200,dst:'198.51.100.4:443'},
+{kind:'exec',host:'h1',boot:'b1',pid:421,start:5000,exe:'/usr/bin/backup',parent:'cron'},
+{kind:'connect',host:'h1',boot:'b1',pid:421,start:5000,dst:'192.0.2.20:443'}
+];
+function analyzeJoin(key){const all=EVENTS.filter(x=>x.kind==='exec');const conns=EVENTS.filter(x=>x.kind==='connect');let results=conns.map(c=>{const matches=all.filter(x=>key==='pid'?x.pid===c.pid:x.host===c.host&&x.boot===c.boot&&x.pid===c.pid&&x.start===c.start);return `${c.dst} → ${matches.map(x=>x.exe).join(' + ')}`});return results.join('\n');}
+function telemetryPage(){return panel('08 · EDR Process → Network Join 실험',`<p>같은 PID=421이 서로 다른 시각에 재사용되는 합성 사례. <strong>PID만으로 join하면 잘못된 프로세스를 붙인다.</strong></p><div class="pill-group"><button class="pill ${st.join==='pid'?'active':''}" data-os-join="pid">잘못된 PID-only Join</button><button class="pill ${st.join==='composite'?'active':''}" data-os-join="composite">Host+Boot+PID+Start Join</button></div><div class="table-wrap" style="margin-top:15px"><table class="data-table"><thead><tr><th>Type</th><th>PID</th><th>Start</th><th>Exe / Destination</th></tr></thead><tbody>${EVENTS.map(x=>`<tr><td>${x.kind}</td><td>${x.pid}</td><td>${x.start}</td><td>${esc(x.exe||x.dst)}</td></tr>`).join('')}</tbody></table></div>`)+output(`join=${st.join}\n${analyzeJoin(st.join)}\n\n${st.join==='pid'?'오탐 위험: 하나의 connect에 과거·현재 PID 421 프로세스가 모두 매칭됨.':'프로세스 시작 시간까지 일치하여 연결 주체가 정확하게 구분됨.'}\n\n실제 운영에서는 sensor process GUID, container PID namespace, NAT, event-time drift 등을 추가로 고려한다.`);}
+const Q=[
+ ['fork() 이후 execve()를 실행하면?',['새 PID가 또 생성된다','같은 PID의 실행 이미지가 교체된다','부모 PID가 사라진다'],1,'execve는 현재 프로세스 실행 이미지를 대체하며 PID는 유지된다.'],
+ ['await sleep이 미완료될 때?',['다른 coroutine이 실행될 수 있다','OS가 Python 함수를 직접 실행한다','스레드가 무조건 종료된다'],0,'Python event loop 수준에서 제어권이 양보될 수 있다.'],
+ ['dup(fd)를 생성하면?',['독립 offset을 갖는다','같은 open file description을 공유한다','파일 내용이 복제된다'],1,'dup FD는 파일 오프셋을 공유한다.'],
+ ['유효한 비상주 페이지 접근은?',['항상 공격이다','정상 page fault가 발생할 수 있다','반드시 SIGSEGV다'],1,'Demand paging은 정상 실행의 일부다.'],
+ ['750 모드에서 group의 권한은?',['r-x','rw-','---'],0,'5=4(read)+1(execute).'],
+ ['PID만으로 로그를 조인하면?',['항상 안전하다','PID 재사용으로 잘못 붙을 수 있다','변경 없이 유일한 키다'],1,'host·boot·start time 또는 sensor GUID를 함께 쓴다.'],
+ ['Semaphore(3)의 의미는?',['작업 3개만 존재','동시에 최대 3개의 임계 구역 진입','exactly-once 보장'],1,'동시 허용량을 제한한다.'],
+ ['컨테이너와 VM의 주요 차이는?',['일반적인 컨테이너는 host kernel 공유','컨테이너마다 독립 커널','컨테이너에서는 cgroup을 쓸 수 없다'],0,'보통 namespace/cgroup으로 프로세스를 격리한다.']
+];
+function quizPage(){let correct=Q.filter((q,i)=>st.quiz[i]===q[2]).length;return panel('OS Quick Check · 8문항',`<p>핵심 구분을 이해했는지 점검해봐. 선택하면 즉시 해설이 표시돼.</p><div class="os-quiz-count">정답: <strong>${correct}</strong> / ${Q.length} · 응답 ${Object.keys(st.quiz).length}/${Q.length}</div>${Q.map((q,i)=>`<div class="question"><h3>${i+1}. ${esc(q[0])}</h3>${q[1].map((choice,j)=>`<label class="answer-option ${st.quiz[i]===j?(j===q[2]?'correct':'wrong'):''}"><input type="radio" name="osq${i}" data-os-quiz="${i}" value="${j}" ${st.quiz[i]===j?'checked':''}>${esc(choice)}</label>`).join('')}${st.quiz[i]!==undefined?`<p class="muted">${esc(q[3])}</p>`:''}</div>`).join('')}<button class="button" id="osQuizReset">문제 초기화</button>`);}
+window.osLabPage=function(){const idx=TABS.findIndex(x=>x[0]===st.tab);return `${header('OS Lab · 운영체제 핵심 실습','코드의 실제 OS 동작을 이해하기 위한 안전한 브라우저 모델. CPU·메모리·FD·권한·프로세스·탐지 상관분석을 조작해봐.')}<div class="callout warn"><strong>중요:</strong> 아래는 브라우저 내부 계산 모델이며 Linux 커널·OS syscall을 실행하지 않는다. 실제 Python 코드는 OS 학습 모듈과 다운로드 프로젝트의 <code>labs/os_essentials.py</code>에서 확인할 수 있다.</div><div class="tab-bar os-tab-bar">${TABS.map(([v,t])=>`<button class="tab ${st.tab===v?'active':''}" data-os-tab="${v}">${t}</button>`).join('')}<button class="tab ${st.tab==='quiz'?'active':''}" data-os-tab="quiz">Quiz</button></div>${[syscallPage,processPage,schedulerPage,fdPage,memPage,permPage,concurrencyPage,telemetryPage][idx]?.()||quizPage()}<div class="section-title">다음 학습 <small>OS → Detection → Correlation</small></div><div class="grid-2"><div class="card"><h3>Linux 기초 11개 모듈</h3><p>각 주제는 필드 설명 · Python 최소 코드 · 정상/악성 구분을 포함해.</p><button class="button" data-go="os-kernel">OS 기초부터 →</button></div><div class="card"><h3>Detection Engineering에 연결</h3><p>프로세스 트리 + DNS/Flow 로그 + AI Agent 조사 단계를 연결해봐.</p><button class="button" data-go="detection">탐지 룰 실험실 →</button></div></div>`;};
+window.wireOsLab=function(){const pg=document.querySelector('#page');if(!pg)return;
+pg.querySelectorAll('[data-os-tab]').forEach(b=>b.addEventListener('click',()=>{st.tab=b.dataset.osTab;refresh()}));
+pg.querySelectorAll('[data-os-sys]').forEach(b=>b.addEventListener('click',()=>{st.syscall=b.dataset.osSys;refresh()}));
+pg.querySelector('#osProcNext')?.addEventListener('click',()=>{st.procStep=Math.min(processStates.length-1,st.procStep+1);refresh()});
+pg.querySelector('#osProcPrev')?.addEventListener('click',()=>{st.procStep=Math.max(0,st.procStep-1);refresh()});
+pg.querySelector('#osProcReset')?.addEventListener('click',()=>{st.procStep=0;refresh()});
+pg.querySelector('#osScheduleRun')?.addEventListener('click',()=>{st.bursts=pg.querySelector('#osBursts').value;st.quantum=Math.max(1,Math.min(10,parseInt(pg.querySelector('#osQuantum').value,10)||2));refresh()});
+pg.querySelector('#osFdRun')?.addEventListener('click',()=>{st.fdMode=pg.querySelector('#osFdMode').value;st.fdCount=Math.max(1,Math.min(3,parseInt(pg.querySelector('#osFdCount').value,10)||2));refresh()});
+pg.querySelector('#osMemRun')?.addEventListener('click',()=>{st.virtualAddress=Number(pg.querySelector('#osAddress').value);st.access=pg.querySelector('#osAccess').value;refresh()});
+pg.querySelectorAll('[data-os-addr]').forEach(b=>b.addEventListener('click',()=>{st.virtualAddress=Number(b.dataset.osAddr);refresh()}));
+pg.querySelector('#osPermRun')?.addEventListener('click',()=>{st.perm=pg.querySelector('#osPerm').value.trim();st.actor=pg.querySelector('#osActor').value;st.operation=pg.querySelector('#osOperation').value;refresh()});
+pg.querySelector('#osConcurrentRun')?.addEventListener('click',()=>{st.threadLock=pg.querySelector('#osLock').value==='yes';st.semaphore=Math.max(1,Math.min(8,parseInt(pg.querySelector('#osSem').value,10)||3));refresh()});
+pg.querySelectorAll('[data-os-join]').forEach(b=>b.addEventListener('click',()=>{st.join=b.dataset.osJoin;refresh()}));
+pg.querySelectorAll('[data-os-quiz]').forEach(b=>b.addEventListener('change',()=>{st.quiz[b.dataset.osQuiz]=Number(b.value);refresh()}));
+pg.querySelector('#osQuizReset')?.addEventListener('click',()=>{st.quiz={};refresh()});
+function refresh(){pg.innerHTML=window.osLabPage();window.wireOsLab();pg.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{location.hash=el.dataset.go;}));}
+};
+window.OS_LAB_TEST={schedule,permissionInfo,analyzeJoin};
+})();
+
+</script><script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('ko-KR');
+const pages={overview:'Overview',simulator:'Network Simulator',logs:'Log Explorer',detection:'Detection Studio',coding:'Code Playground',cookbook:'Python Cookbook',playbooks:'Investigation Playbooks',streamlab:'Event-time Lab',oslab:'OS Interactive Lab',quiz:'Knowledge Check',resources:'Resources'};
+const state={view:'overview',tab:'tcp',filter:'all',type:'all',search:'',logSelected:null,rule:'scan',thresholds:{scan:18,beacon:0.16,dns:3.65,exfil:15000000,brute:7,lateral:4},lastResult:null,codeType:'scan',answers:{},quizFinished:false,recipeSelected:'scan',recipeCategory:'all',caseSelected:'scan',streamLateness:0,streamDedup:true,streamThreshold:4,progress:new Set()};
+try{state.progress=new Set(JSON.parse(localStorage.getItem('dl-complete')||'[]'));}catch(_e){}
+function save(){try{localStorage.setItem('dl-complete',JSON.stringify([...state.progress]));}catch(_e){}}
+function toast(t){$('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2500)}
+function nav(view){state.view=view;location.hash=view;render();window.scrollTo({top:0,behavior:'instant'});$('#sidebar').classList.remove('open');}
+function renderNav(){const net=LESSONS.filter(l=>!l.os),os=LESSONS.filter(l=>l.os);function html(arr){return arr.map((l,i)=>`<button class="nav-item ${state.view===l.id?'active':''}" data-view="${l.id}"><span class="lesson-dot ${state.progress.has(l.id)?'done':''}"></span><span>${String(i+1).padStart(2,'0')} · ${l.title}</span></button>`).join('')}$('#lessonNav').innerHTML=html(net);$('#osLessonNav').innerHTML=html(os);$('#progressMini').textContent=`${net.filter(l=>state.progress.has(l.id)).length}/${net.length}`;$('#osProgressMini').textContent=`${os.filter(l=>state.progress.has(l.id)).length}/${os.length}`;$$('.nav-item').forEach(el=>{if(el.closest('#lessonNav')||el.closest('#osLessonNav'))return;el.classList.toggle('active',el.dataset.view===state.view)})}
+function render(){renderNav();let l=LESSONS.find(x=>x.id===state.view);$('#crumb').textContent=l?l.title:pages[state.view]||'Overview';let content=l?lessonPage(l):({'overview':overview,'simulator':simulator,'logs':logs,'detection':detection,'coding':coding,'cookbook':cookbook,'playbooks':playbooks,'streamlab':streamlab,'oslab':osLabPage,'quiz':quiz,'resources':resources}[state.view]||overview)();$('#page').innerHTML=content;wire();}
+function card(t,h,desc,cta,view){return `<div class="card lesson-card" role="button" tabindex="0" data-go="${view}"><div class="lesson-top"><span class="lesson-num">${t}</span><span class="tag">${h}</span></div><h3>${desc}</h3><div class="bottom">${cta} →</div></div>`}
+function header(label,title,sub){return `<div class="eyebrow">${label}</div><h1 class="page-title">${title}</h1><p class="page-sub">${sub}</p>`}
+function overview(){let pct=Math.round(state.progress.size/LESSONS.length*100);return `<div class="hero"><div class="eyebrow">◉ SECURITY ENGINEERING / INTERACTIVE BOOTCAMP</div><h1>From Network<br>to <span class="accent">Detection Engineering.</span></h1><p>패킷과 OS 커널·프로세스·메모리·FD의 원리부터 보안 로그, 공격 징후, 탐지 룰, 오탐 튜닝, Agentic Investigation까지. 설명을 읽고 브라우저에서 바로 코드를 실행하세요.</p><div class="hero-actions"><button class="button primary" data-go="${LESSONS.find(x=>!state.progress.has(x.id))?.id||'detection'}">학습 시작 ↗</button><button class="button" data-go="detection">탐지 실험실 열기 ◇</button><button class="button ghost" data-go="coding">코드 직접 실행 { }</button></div></div>
+<div class="stats-grid"><div class="stat-card"><div class="stat-label">CORE LESSONS</div><div class="number">${LESSONS.length}<span class="muted"> modules</span></div><div class="stat-desc">기초부터 실시간 탐지·Agent까지</div></div><div class="stat-card"><div class="stat-label">INTERACTIVE LABS</div><div class="number">8<span class="muted"> + 3</span></div><div class="stat-desc">네트워크 도구 4종 + OS 실습 8종 + 로그/탐지/코드</div></div><div class="stat-card"><div class="stat-label">PROGRESS</div><div class="number">${pct}<span class="muted">%</span></div><div class="progress-line"><div style="width:${pct}%"></div></div></div><div class="stat-card"><div class="stat-label">EXPECTED STUDY</div><div class="number">2+1<span class="muted"> days</span></div><div class="stat-desc">Network + Detection 2일 · OS 1일 압축 입문</div></div></div>
+<div class="section-title">실습 환경 <small>LIVE · NO BACKEND REQUIRED</small></div><div class="grid-3">${card('01','INTERACTIVE','TCP · CIDR · DNS · TLS','시뮬레이터 열기','simulator')}${card('02','DATA ANALYSIS','Zeek-like Log Explorer','로그 분석 시작','logs')}${card('03','DETECTION AS CODE','탐지 룰과 Precision / Recall','직접 튜닝하기','detection')}${card('04','JAVASCRIPT','룰 코드를 직접 수정·실행','코딩 시작','coding')}${card('05','ASSESSMENT','12문항 지식 점검','퀴즈 풀기','quiz')}${card('06','REFERENCE','공식 문서와 Python 예제','자료 보기','resources')}${card('07','PYTHON RECIPES','14개 독립 실행 코드 예제','코드 레시피 열기','cookbook')}${card('08','INCIDENT PLAYBOOKS','8개 공격 탐지/조사 시나리오','시나리오 분석','playbooks')}${card('09','STREAM PROCESSING','Watermark / Late / Dedup 실험','실시간 스트림 실습','streamlab')}${card('10','OS ESSENTIALS','Process / Memory / FD / Permissions','OS 시뮬레이터 열기','oslab')}</div>
+<div class="section-title">2일 압축 로드맵 <small>네트워크 깊이: 실무 중급까지</small></div><div class="grid-2"><div class="card"><div class="overline">DAY 01 · 6–8 HOURS</div><h3 style="margin-top:13px">Protocol → Telemetry</h3><div class="timeline"><div class="timeline-item"><strong>TCP, IP, DNS, HTTP/TLS</strong><span>각 로그가 어떻게 생성되는지 이해</span></div><div class="timeline-item"><strong>Zeek, Flow, EDR, Cloud</strong><span>관측 한계와 스키마 비교</span></div><div class="timeline-item"><strong>네트워크 4종 실습</strong><span>TCP 시뮬레이터 / CIDR / DNS / TLS</span></div></div></div><div class="card"><div class="overline">DAY 02 · 6–8 HOURS</div><h3 style="margin-top:13px">Detection → Investigation</h3><div class="timeline"><div class="timeline-item"><strong>MITRE ATT&CK와 탐지 규칙</strong><span>Port Scan / C2 / DNS / 유출 / 인증 / 횡적 이동</span></div><div class="timeline-item"><strong>Rule Lab + Code Lab</strong><span>Threshold 튜닝, TP/FP/FN, 예외 처리</span></div><div class="timeline-item"><strong>Streaming + Agentic</strong><span>Window, dedup, evidence, read-only tool</span></div></div></div></div>
+<div class="section-title">OS 1일 집중 과정 <small>커널 → 프로세스 → 메모리 → FD → 권한 → EDR</small></div><div class="grid-2"><div class="card"><h3>Operating Systems for Detection</h3><p>fork/exec, CPU·await, 주소 공간·페이지 폴트, FD와 socket, 권한, auditd/eBPF, 컨테이너 격리까지 11개 모듈.</p><button class="button primary" data-go="os-kernel">OS 필수 11개 학습 →</button></div><div class="card"><h3>OS 브라우저 실험실</h3><p>Process lifecycle / RR / FD offset / Virtual Memory / chmod / Race / Telemetry Join을 숫자와 조건으로 바꿔 실험.</p><button class="button" data-go="oslab">OS 시뮬레이터 열기 →</button></div></div><div class="section-title">전체 커리큘럼 <small>${state.progress.size}/${LESSONS.length} 완료</small></div><div class="grid-3">${LESSONS.map((l,i)=>`<div class="card lesson-card" role="button" tabindex="0" data-go="${l.id}"><div class="lesson-top"><span class="lesson-num">MODULE ${String(i+1).padStart(2,'0')}</span><span class="tag ${l.level.toLowerCase()}">${l.level} · ${l.duration}</span></div><h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p><div class="bottom">${state.progress.has(l.id)?'✓ 학습 완료':'학습하기'} →</div></div>`).join('')}</div><div class="callout" style="margin-top:24px">이 사이트에는 실제 외부 대상 스캔, 방화벽 조작, 자동 차단 기능이 없습니다. 모든 이벤트와 공격 시나리오는 교육용 합성 데이터입니다.</div>`}
+function lessonPage(l){const i=LESSONS.indexOf(l),prev=LESSONS[i-1],next=LESSONS[i+1];return `${header(`MODULE ${String(i+1).padStart(2,'0')} · ${l.level}`,esc(l.title),esc(l.summary))}<div class="lesson-layout"><article class="article"><div class="article-block">${l.html}</div>${deepSection(l)}<div class="card"><div class="panel-head"><h3>학습 완료 체크</h3><span class="tag ${state.progress.has(l.id)?'green':''}">${state.progress.has(l.id)?'완료':'진행 중'}</span></div><p>아래 내용을 설명할 수 있다면 완료로 표시하세요.</p>${l.goals.map(g=>`<div class="check-row"><span class="dot"></span>${esc(g)}</div>`).join('')}<div class="controls-row" style="margin-top:15px"><button class="button primary" id="toggleComplete" data-id="${l.id}">${state.progress.has(l.id)?'완료 취소':'✓ 학습 완료 표시'}</button>${next?`<button class="button" data-go="${next.id}">다음 모듈 →</button>`:`<button class="button" data-go="quiz">퀴즈 풀기 →</button>`}</div></div></article><aside class="right-rail"><div class="card toc-box"><div class="cap">MODULE OBJECTIVES</div>${l.goals.map((g,i)=>`<p><span class="accent mono">0${i+1}.</span> ${esc(g)}</p>`).join('')}<div class="progress-line"><div style="width:${state.progress.size/LESSONS.length*100}%"></div></div><p class="muted" style="font-size:11px">총 ${state.progress.size}/${LESSONS.length}개 학습 완료</p></div><div class="card toc-box"><div class="cap">PRACTICE</div><p>읽고 끝내지 말고 로그와 룰을 조작해보세요.</p><button class="button sm" data-go="simulator">네트워크 실습 →</button> <button class="button sm" data-go="detection">탐지 실습 →</button> <button class="button sm" data-go="cookbook">짧은 Python 코드 →</button></div>${prev?`<button class="button ghost" data-go="${prev.id}">← 이전 모듈</button>`:''}</aside></div>`}
+function deepSection(l){const n=DEEP_NOTES[l.id];if(!n)return '';return `<div class="article-block depth-section"><div class="overline">DEEP DIVE / MECHANISM → TELEMETRY → CODE → VALIDATION</div><h2>${esc(n.title)}</h2><p>${esc(n.conceptual)}</p><h3>① 필드 단위로 읽기</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>데이터 / 필드</th><th>어디서 얻는가</th><th>판단 시 유의점</th></tr></thead><tbody>${n.fields.map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><h3>② Python 3 최소 실행 코드</h3><div class="code-heading"><span>stdlib · isolated offline example</span><button class="button sm" data-deep-copy="${l.id}">코드 복사</button></div><pre>${esc(n.code)}</pre><p class="hint"><strong>실행 결과:</strong> ${esc(n.expected)}</p><h3>③ 오탐·가시성·운영 실패 지점</h3><ul>${n.nuances.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="callout"><strong>직접 확인할 것:</strong> ${esc(n.exercise)}</div><div class="depth-links"><button class="button sm" data-go="${l.os?'oslab':'cookbook'}">${l.os?'OS 시뮬레이터 →':'14개 Python 레시피 →'}</button><a href="${esc(n.source)}" target="_blank" rel="noreferrer">공식 레퍼런스 ↗</a></div></div>`}
+function cookbook(){const cats=[['all','전체'],['network','Network'],['telemetry','Telemetry'],['detection','Detection'],['stream','Stream'],['correlation','Correlation'],['evaluation','Evaluation'],['agent','Agent']];let rec=CODE_RECIPES.find(x=>x.id===state.recipeSelected)||CODE_RECIPES[0];let filtered=CODE_RECIPES.filter(x=>state.recipeCategory==='all'||x.category===state.recipeCategory);return `${header('PRACTICAL PYTHON / STANDARD LIBRARY','Python 코드 레시피 14선','각 예제는 의존성 없는 독립 실행 코드입니다. 코드를 복사해 Python 3에서 돌리거나 전체 프로젝트의 labs/recipes.py를 실행하세요.')}<div class="callout">콘텐츠는 오프라인 합성 데이터만 사용합니다. 브라우저에서 직접 고치는 JS 코드는 <button class="inline-action" data-go="coding">Code Playground →</button>에서 실행할 수 있습니다.</div><div class="tab-bar">${cats.map(([k,t])=>`<button class="tab ${state.recipeCategory===k?'active':''}" data-recipe-cat="${k}">${t}</button>`).join('')}</div><div class="recipe-grid"><div class="recipe-list">${filtered.map(r=>`<button class="recipe-row ${rec.id===r.id?'selected':''}" data-recipe="${r.id}"><span class="overline">${esc(r.category)}</span><strong>${esc(r.title)}</strong><small>${esc(r.why)}</small></button>`).join('')}</div><div class="card recipe-detail"><div class="panel-head"><h3>${esc(rec.title)}</h3><span class="tag green">STD LIB ONLY</span></div><p>${esc(rec.why)}</p><div class="code-heading"><span>python3 · ${esc(rec.id)}.py</span><button class="button sm" data-recipe-copy="${rec.id}">코드 복사</button></div><pre class="code-block">${esc(rec.code)}</pre><h3>예상 실행 결과</h3><div class="lab-output">${esc(rec.expected)}</div><div class="callout warn">${esc(rec.gotcha)}</div><div class="controls-row"><button class="button primary" data-go="coding">브라우저에서 JS 탐지 룰 직접 실행 →</button><button class="button" data-go="streamlab">이벤트 타임 시뮬레이터 →</button></div></div></div><div class="card" style="margin-top:16px"><h3>Python CLI로 모두 실행</h3><pre class="code-block">python labs/recipes.py all
+python labs/recipes.py scan
+python labs/recipes.py beacon
+python -m unittest discover -s tests -v</pre><h3>OS 필수 Python 실습</h3><pre>python labs/os_essentials.py all
+python labs/os_essentials.py fd
+python labs/os_essentials.py permissions
+python labs/os_essentials.py correlation</pre><p>실제 시스템을 변경하지 않고 현재 실행 프로세스 및 임시파일만 사용해 안전하게 실습합니다. Linux 전용 /proc, cgroup 실습은 Linux에서 진행하세요.</p><p>전체 프로젝트 ZIP에는 같은 recipes.py와 단위 테스트가 포함돼 있습니다.</p></div>`}
+function playbooks(){const q=DETECTION_CASES.find(x=>x.id===state.caseSelected)||DETECTION_CASES[0];return `${header('INCIDENT RESPONSE / EVIDENCE FIRST','탐지·조사 플레이북 8선','각 시나리오를 공격 가설 → 필요한 원본 로그 → 집계 → 오탐 배제 → 검증 → 판단 순서로 따라갑니다.')}<div class="tab-bar">${DETECTION_CASES.map(c=>`<button class="tab ${q.id===c.id?'active':''}" data-case="${c.id}">${esc(c.title)}</button>`).join('')}</div><div class="case-hero"><span class="tag green">${esc(q.technique)}</span><h2>${esc(q.title)}</h2><p>${esc(q.hypothesis)}</p></div><div class="grid-2"><div class="card"><div class="overline">REQUIRED TELEMETRY</div><h3>실제 확인할 증거 소스</h3><ul class="detail-list">${q.logs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card"><div class="overline">ANALYST WORKFLOW</div><h3>조사 순서</h3><ol class="detail-list">${q.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div><div class="card" style="margin-top:15px"><div class="panel-head"><h3>최소 Python 탐지/집계 코드</h3><button class="button sm" data-case-copy="${q.id}">코드 복사</button></div><pre class="code-block">${esc(q.python)}</pre></div><div class="grid-2" style="margin-top:15px"><div class="card"><div class="overline">POSSIBLE FALSE POSITIVES</div><h3>정상 패턴과 구분</h3><ul class="detail-list">${q.fp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card"><div class="overline">VALIDATION PLAN</div><h3>테스트와 대응 기준</h3><p>${esc(q.validation)}</p><div class="callout">${esc(q.decision)}</div></div></div><div class="controls-row" style="margin-top:20px"><button class="button primary" data-go="detection">이 공격을 탐지 룰로 실험 →</button><button class="button" data-go="logs">합성 로그 분석 →</button></div>`}
+function simulateStream(lateness,dedup,threshold){const seen=new Set(),buckets=new Map(),closed=new Set(),snapshots=[],trace=[];let maxEvent=-Infinity,dropped=0,duplicate=0,accepted=0;
+for(const e of [...STREAM_SAMPLE].sort((a,b)=>a.arrival-b.arrival)){
+ const watermark=Math.max(maxEvent,e.event)-lateness;maxEvent=Math.max(maxEvent,e.event);
+ if(dedup&&seen.has(e.id)){duplicate++;trace.push({...e,result:'DEDUP',watermark});continue}
+ if(dedup)seen.add(e.id);
+ const win=Math.floor(e.event/60)*60,k=e.src+'|'+win;
+ if(e.event<watermark||closed.has(k)){dropped++;trace.push({...e,result:'LATE',watermark});continue}
+ if(!buckets.has(k))buckets.set(k,{src:e.src,win,events:[],ports:new Set()});const b=buckets.get(k);b.events.push(e);b.ports.add(e.port);accepted++;trace.push({...e,result:'OK',watermark});
+ for(const [key,group] of buckets){if(!closed.has(key)&&group.win+60<=watermark){snapshots.push({...group,unique:group.ports.size,count:group.events.length,final:'watermark'});closed.add(key)}}
+}
+for(const [key,group] of buckets)if(!closed.has(key))snapshots.push({...group,unique:group.ports.size,count:group.events.length,final:'end-of-stream'});
+return {trace,snapshots:snapshots.sort((a,b)=>a.win-b.win||a.src.localeCompare(b.src)),alerts:snapshots.filter(x=>x.unique>=threshold),dropped,duplicate,accepted};}
+function streamlab(){const r=simulateStream(state.streamLateness,state.streamDedup,state.streamThreshold);return `${header('DISTRIBUTED DETECTION / EVENT TIME','Watermark · Late Event · Dedup 실습','실제 Kafka/Flink를 실행하는 대신, 합성 이벤트의 도착순서를 재생해 처리 결과를 비교합니다. 60초 Tumbling Window, distinct destination ports 집계입니다.')}<div class="card"><div class="controls-row"><div class="field"><label>Watermark 허용 지연 (초)</label><select id="streamLateness">${[0,10,30,60].map(x=>`<option value="${x}" ${state.streamLateness===x?'selected':''}>${x}초</option>`).join('')}</select></div><div class="field"><label>Alert distinct port threshold</label><input id="streamThreshold" type="number" min="1" max="20" value="${state.streamThreshold}"></div><div class="field"><label>event_id 중복 제거</label><select id="streamDedup"><option value="yes" ${state.streamDedup?'selected':''}>ON</option><option value="no" ${!state.streamDedup?'selected':''}>OFF</option></select></div><button class="button primary" id="streamRun">▶ 리플레이 실행</button></div></div><div class="metrics-grid" style="margin-top:14px">${metric('ACCEPTED',r.accepted,'good')}${metric('LATE DROPPED',r.dropped,'bad')}${metric('DUPLICATES',r.duplicate,'')}${metric('ALERT WINDOWS',r.alerts.length,'good')}</div><div class="grid-2" style="margin-top:15px"><div class="card"><h3>윈도우 결과</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>자산</th><th>Event-time 구간</th><th>Events</th><th>Distinct ports</th><th>Alert</th></tr></thead><tbody>${r.snapshots.map(x=>`<tr><td>${esc(x.src)}</td><td>${x.win}–${x.win+60}s</td><td>${x.count}</td><td>${x.unique}</td><td>${x.unique>=state.streamThreshold?'<span class="tag red">ALERT</span>':'<span class="tag">NO</span>'}</td></tr>`).join('')}</tbody></table></div><div class="callout">Alert 식별자 예시: <code>scan|v1|host|window_start</code>. Sink에 upsert하면 재처리 시 중복 Alert 생성을 줄일 수 있어요.</div></div><div class="card"><h3>Arrival 순서의 이벤트 평가</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Arrive</th><th>Event</th><th>Dst port</th><th>Watermark</th><th>Result</th></tr></thead><tbody>${r.trace.map(x=>`<tr><td>${esc(x.id)}</td><td>${x.arrival}s</td><td>${x.event}s</td><td>${x.port}</td><td>${Number(x.watermark).toFixed(0)}s</td><td>${x.result==='OK'?'<span class="tag green">OK</span>':`<span class="tag red">${x.result}</span>`}</td></tr>`).join('')}</tbody></table></div></div></div><div class="card article" style="margin-top:15px"><h3>알고리즘 읽기 · 왜 Event Time인가?</h3><p>현재 리플레이는 <code>max_event_time_seen - allowed_lateness</code>로 watermark를 추정합니다. 이는 Flink의 풍부한 watermark 전략과 달리 <strong>한 데이터 스트림의 매우 단순한 교육용 모델</strong>입니다. 윈도우는 <code>[floor(event_time/60)*60, +60)</code> 범위를 사용합니다.</p><pre>for record in arrival_order:
+    watermark = max_seen_event_time - allowed_lateness
+    if record.event_id in seen: skip_duplicate()
+    if record.event_time &lt; watermark: drop_as_late()
+    else: window[(host, floor(event_time/60)*60)].add(record)
+    if window_end &lt;= watermark: finalize_window()
+
+# prod: persistent checkpoint, event-id TTL, state eviction,
+#       side output of late events, alert-key upsert, audit log</pre><p>과제: lateness 0초→30초→60초로 바꾸면서 누락되는 c6/c7 이벤트 수를 비교하고, Dedup OFF에서 이벤트 총건수와 고유 포트 수가 어떻게 달라지는지 확인하세요.</p><div class="callout warn">프로덕션에서는 sensor clock skew, 여러 파티션의 watermark, 늦은 이벤트 retraction, sink transaction, 재처리 시 동일한 alert_id 발급을 별도로 설계해야 합니다. 이 실습은 운영 보장을 의미하지 않습니다.</div></div>`}
+
+function simulator(){const tabs=[['tcp','TCP handshake'],['cidr','CIDR calculator'],['dns','DNS analyzer'],['tls','TLS visibility']];return `${header('NETWORK FUNDAMENTALS / INTERACTIVE','네트워크 시뮬레이터','TCP 연결 구조, IPv4 서브넷, DNS 문자열 분석, TLS 가시성을 브라우저에서 직접 확인합니다. 모든 계산은 로컬에서 실행됩니다.')}<div class="tab-bar">${tabs.map(([id,t])=>`<button class="tab ${id===state.tab?'active':''}" data-tab="${id}">${t}</button>`).join('')}</div><div id="simContent">${({'tcp':tcpSim,'cidr':cidrSim,'dns':dnsSim,'tls':tlsSim}[state.tab]||tcpSim)()}</div>`}
+let tcpStep=0;const steps=[['SYN','Client → Server','클라이언트가 연결을 시작한다. 서버 포트로 SYN을 보낸다.'],['SYN + ACK','Server → Client','서버가 SYN을 수락하며 자신의 초기 sequence 번호를 알린다.'],['ACK','Client → Server','클라이언트가 ACK를 보내 연결을 성립시킨다.'],['ESTABLISHED','Bidirectional','HTTP/TLS 등 애플리케이션 데이터가 흐를 수 있다.']];
+function tcpSim(){let [flag,dir,explain]=steps[tcpStep];return `<div class="grid-2"><div class="card"><div class="panel-head"><h3>TCP 3-way handshake</h3><span class="tag green">STEP ${tcpStep+1}/4</span></div><div class="steps">${steps.map((s,i)=>`<button class="step ${i===tcpStep?'active':''}" data-tcp-step="${i}">${i+1}. ${s[0]}</button>`).join('')}</div><div style="display:flex;gap:16px;align-items:center;justify-content:space-around;padding:35px 0;font:13px var(--mono)"><div style="text-align:center"><div style="font-size:36px">▣</div>10.0.1.20<br><small class="muted">CLIENT</small></div><div style="text-align:center;min-width:120px"><div class="accent" style="font-size:20px">${tcpStep===1?'←':'→'} ${flag} ${tcpStep===3?'⇄':''}</div><div class="muted" style="font-size:10px">TCP :443</div></div><div style="text-align:center"><div style="font-size:36px">▤</div>10.0.2.30<br><small class="muted">SERVER</small></div></div><div class="controls-row"><button class="button" data-tcp-step="${Math.max(0,tcpStep-1)}" ${tcpStep===0?'disabled':''}>← 이전</button><button class="button primary" data-tcp-step="${Math.min(3,tcpStep+1)}" ${tcpStep===3?'disabled':''}>다음 단계 →</button><button class="button" data-tcp-step="0">초기화</button></div></div><div class="card"><div class="overline">STATE / ${esc(dir)}</div><h3 style="font-size:24px;margin:15px 0;color:var(--accent)">${flag}</h3><p style="font-size:13px;line-height:2">${explain}</p><div class="lab-output">${esc(['10.0.1.20:53022 → 10.0.2.30:443 [SYN]','10.0.2.30:443 → 10.0.1.20:53022 [SYN, ACK]','10.0.1.20:53022 → 10.0.2.30:443 [ACK]','Connection established; now TLS handshake can begin.'][tcpStep])}</div><p><strong>분석 관점:</strong> SYN이 여러 Port에 반복되고 ACK로 이어지지 않으면 스캔 후보. 다만 네트워크 장애와 정상 모니터링도 고려해야 합니다.</p></div></div>`}
+function cidrSim(){return `<div class="card"><div class="panel-head"><h3>IPv4 CIDR 계산기</h3><span class="tag">32-BIT NETWORK</span></div><div class="controls-row"><div class="field"><label>IP address</label><input type="text" id="cidrIP" value="10.0.2.41" placeholder="10.0.2.41"></div><div class="field"><label>Prefix length (0–32)</label><input type="number" id="cidrPrefix" value="24" min="0" max="32"></div><button class="button primary" id="cidrRun">Calculate ↗</button></div><div class="lab-output" id="cidrResult" style="margin-top:17px">계산을 클릭하세요.</div><div class="callout">/31 또는 /32는 전통적인 브로드캐스트 네트워크의 사용 가능 호스트 계산 방식과 다르게 취급됩니다. /31은 포인트투포인트 RFC 3021 등의 용도로 쓰일 수 있습니다.</div></div>`}
+function dnsSim(){return `<div class="grid-2"><div class="card"><h3>DNS Query 분석기</h3><p>도메인 구조, 최장 Label, Shannon entropy를 확인하세요. 이 결과만으로 악성을 판정하지 않습니다.</p><div class="field" style="margin:20px 0 12px"><label>FQDN / Query Name</label><input id="dnsInput" type="text" value="a8f3d9c2e1b7f4a9.lab-demo.invalid"></div><div class="pill-group"><button class="pill" data-domain="www.example.com">정상 웹</button><button class="pill" data-domain="cdn-bf1846ed7de225a9.assets.example.com">긴 CDN 이름</button><button class="pill" data-domain="a8f3d9c2e1b7f4a9.lab-demo.invalid">랜덤 형태</button></div><button class="button primary" id="dnsRun" style="margin-top:18px">Analyze query →</button></div><div class="card"><h3>Query Features</h3><div class="lab-output" id="dnsResult">분석을 클릭하세요.</div><p>DNS Tunneling은 대량의 고유 하위도메인, 긴 페이로드 형태, 반복 요청, 응답/에러 패턴을 함께 사용하여 탐지합니다.</p></div></div>`}
+function tlsSim(){let opts=[['network','Network Sensor'],['proxy','TLS-inspecting Proxy'],['edr','Endpoint EDR']];return `<div class="card"><h3>TLS / HTTPS 가시성 비교</h3><p>관측 위치에 따라 보이는 필드가 달라집니다. 아래에서 센서 유형을 변경해보세요.</p><div class="pill-group" style="margin:20px 0">${opts.map(([v,t],i)=>`<button class="pill ${i===0?'active':''}" data-sensor="${v}">${t}</button>`).join('')}</div><div id="tlsResult"></div><div class="callout warn">TLS 1.3, HTTP/3/QUIC, ECH, 프록시 구성, 인증서 신뢰정책, EDR 권한에 따라 실제 가시성은 달라집니다. 암호화된 payload를 기본 Network Flow에서 보았다고 가정하면 안 됩니다.</div></div>`}
+function tlsOutput(mode){const rows=[['IP / Port / Traffic timing',true,true,true],['Connection Bytes / Direction',true,true,true],['TLS SNI (조건부)',true,true,'조건부'],['HTTP URL path / Body',false,true,'조건부'],['Process Tree / Executable',false,false,true],['User / Device identity',false,'조건부','조건부']];let index={network:1,proxy:2,edr:3}[mode]||1;return `<table class="data-table"><thead><tr><th>Telemetry field</th><th>Visibility</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[index]===true?'<span class="tag green">관측 가능</span>':r[index]===false?'<span class="tag red">기본 불가</span>':'<span class="tag">조건부</span>'}</td></tr>`).join('')}</tbody></table>`}
+// Synthetic unified event schema: educational sample, not raw Zeek or AWS fields.
+let seq=0;const evs=[];function add(e){evs.push({id:'ev-'+String(++seq).padStart(4,'0'),ts:0,src_ip:'10.0.2.20',src_port:52000,dst_ip:'198.51.100.12',dst_port:443,proto:'tcp',event_type:'conn',bytes_out:500,bytes_in:1200,conn_state:'SF',domain:'',process:'',username:'',auth_result:'',scenario:'normal',malicious:false,...e});}
+const seeded=(seed)=>{let x=(seed*1664525+1013904223)>>>0;return x;};
+for(let i=0;i<86;i++){const t=(i*73)%600;add({ts:t,src_ip:'10.0.2.'+(20+(i%13)),dst_ip:'198.51.100.'+(10+i%11),dst_port:[443,80,53,8443][i%4],src_port:50000+i,bytes_out:200+(i*379)%9500,bytes_in:700+(i*181)%18000,process:['browser','healthcheck','sync','api-server'][i%4],event_type:'conn',scenario:'normal'});}
+for(let i=0;i<34;i++)add({ts:68+i,src_ip:'10.0.2.77',dst_ip:'10.0.2.10',dst_port:1000+i,src_port:54001+i,conn_state:i%5?'S0':'REJ',bytes_out:70,bytes_in:0,scenario:'scan',malicious:true,process:'unknown'});
+for(let i=0;i<27;i++)add({ts:210+i,src_ip:'10.0.2.5',dst_ip:'10.0.2.18',dst_port:3000+i,src_port:50000+i,conn_state:i%3?'S0':'REJ',bytes_out:65,bytes_in:0,scenario:'benign-scanner',process:'vuln-scanner'});
+for(let i=0;i<24;i++){add({ts:45+i*21,src_ip:'10.0.2.88',dst_ip:'203.0.113.99',dst_port:443,src_port:52100+i,bytes_out:500+(i%3)*22,bytes_in:320,scenario:'beacon',malicious:true,process:'suspicious-bin'});add({ts:53+i*21,src_ip:'10.0.2.30',dst_ip:'198.51.100.150',dst_port:443,src_port:51300+i,bytes_out:620,bytes_in:400,scenario:'benign-updater',process:'healthcheck'});}
+const letters='abcdef0123456789';function rndLabel(i){let s='';let z=(i*991+319);for(let j=0;j<30;j++){z=seeded(z);s+=letters[z%letters.length]}return s}
+for(let i=0;i<20;i++)add({ts:130+i*8,src_ip:'10.0.2.89',dst_ip:'10.0.2.2',dst_port:53,proto:'udp',event_type:'dns',domain:rndLabel(i)+'.lab-demo.invalid',bytes_out:155,bytes_in:110,scenario:'dns',malicious:true,process:'suspicious-bin'});
+for(let i=0;i<14;i++)add({ts:190+i*8,src_ip:'10.0.2.29',dst_ip:'10.0.2.2',dst_port:53,proto:'udp',event_type:'dns',domain:'cdn-'+rndLabel(i+100)+'.assets.example.com',bytes_out:128,bytes_in:90,scenario:'benign-dns',process:'browser'});
+for(let i=0;i<5;i++){add({ts:350+i*4,src_ip:'10.0.2.80',dst_ip:'203.0.113.70',dst_port:443,bytes_out:8000000,bytes_in:1500,scenario:'exfil',malicious:true,process:'unknown'});add({ts:430+i*4,src_ip:'10.0.2.20',dst_ip:'198.51.100.170',dst_port:443,bytes_out:7000000,bytes_in:1500,scenario:'benign-backup',process:'backup-agent'});}
+for(let i=0;i<15;i++)add({ts:290+i*3,src_ip:'10.0.2.90',dst_ip:'10.0.2.14',dst_port:22,event_type:'auth',username:'admin',auth_result:'failure',bytes_out:90,scenario:'brute',malicious:true,process:'ssh-client'});
+for(let i=0;i<10;i++)add({ts:300+i*4,src_ip:'10.0.2.31',dst_ip:'10.0.2.15',dst_port:22,event_type:'auth',username:'svc-ci',auth_result:'failure',bytes_out:70,scenario:'benign-auth',process:'ci-runner'});
+for(let i=0;i<8;i++)add({ts:490+i*4,src_ip:'10.0.2.91',dst_ip:'10.0.2.'+(100+i),dst_port:[445,3389,22][i%3],bytes_out:2200,scenario:'lateral',malicious:true,process:'unknown'});
+for(let i=0;i<7;i++)add({ts:520+i*4,src_ip:'10.0.2.12',dst_ip:'10.0.2.'+(150+i),dst_port:[445,3389,22][i%3],bytes_out:2700,scenario:'benign-admin',process:'admin-ops'});
+evs.sort((a,b)=>a.ts-b.ts||a.id.localeCompare(b.id));window.SYNTHETIC_EVENTS=evs;
+const scenarioLabels={all:'전체 데이터',normal:'일반 트래픽',scan:'Port Scan',beacon:'C2 Beaconing',dns:'DNS tunneling',exfil:'Data exfiltration',brute:'Brute force',lateral:'Lateral movement','benign-scanner':'정상 보안 스캐너','benign-updater':'정상 Health Check','benign-dns':'정상 CDN DNS','benign-backup':'정상 백업','benign-auth':'정상 CI 인증오류','benign-admin':'정상 관리자 접근'};
+const risk=(e)=>e.malicious?'<span class="tag red">LAB: ATTACK</span>':'<span class="tag green">LAB: BENIGN</span>';
+function logs(){let selected=state.logSelected||evs[0];let filtered=filterLogs();return `${header('TELEMETRY / SYNTHETIC DATA','로그 탐색기','Zeek conn/dns 및 인증/EDR 정보를 통합한 교육용 합성 스키마입니다. 실제 Zeek 원본 스키마와 다르므로 필드 provenance를 확인하세요.')}<div class="card"><div class="panel-head"><h3>Log stream · ${fmt(filtered.length)} / ${fmt(evs.length)} events</h3><span class="tag">FIXED SEEDED DATA</span></div><div class="controls-row"><div class="field"><label>시나리오</label><select id="logScenario">${Object.entries(scenarioLabels).map(([v,t])=>`<option value="${v}" ${state.filter===v?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label>Event source</label><select id="logType"><option value="all">전체</option>${['conn','dns','auth'].map(t=>`<option value="${t}" ${state.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label>IP / Domain 검색</label><input type="text" id="logSearch" value="${esc(state.search)}" placeholder="10.0.2.88"></div><button class="button sm" id="resetLogs">초기화</button><button class="button sm" id="exportLogs">↓ CSV</button></div><div class="table-wrap" style="margin-top:17px"><table class="data-table"><thead><tr><th>TIME</th><th>TYPE</th><th>SRC IP</th><th>DST IP</th><th>PORT</th><th>BYTES OUT</th><th>SCENARIO</th></tr></thead><tbody>${filtered.slice(0,200).map(e=>`<tr class="event-row ${selected?.id===e.id?'selected':''}" data-event="${e.id}"><td>00:${String(Math.floor(e.ts/60)).padStart(2,'0')}:${String(e.ts%60).padStart(2,'0')}</td><td>${e.event_type}</td><td>${e.src_ip}</td><td>${e.dst_ip}</td><td>${e.dst_port}</td><td>${fmt(e.bytes_out)}</td><td><span class="dot ${e.malicious?'attack':''}"></span>${esc(e.scenario)}</td></tr>`).join('')}</tbody></table></div><p class="muted">최대 200개 행 표시 · 각 행을 클릭하면 상세 JSON을 확인할 수 있어요.</p></div><div class="card" style="margin-top:15px"><div class="panel-head"><h3>Selected event · ${selected?.id||'—'}</h3>${selected?risk(selected):''}</div><div class="lab-output" id="eventDetail">${esc(JSON.stringify(selected,null,2))}</div><p>이 데이터의 <code>malicious</code> 라벨은 학습용 정답입니다. 실제 탐지 입력에는 정답 라벨이 없고, 별도 검증 과정에서만 사용합니다.</p></div>`}
+function filterLogs(){return evs.filter(e=>(state.filter==='all'||e.scenario===state.filter)&&(state.type==='all'||e.event_type===state.type)&&(!state.search||[e.src_ip,e.dst_ip,e.domain,e.username,e.process,e.scenario].some(v=>String(v).toLowerCase().includes(state.search.toLowerCase()))))}
+const ruleDefs={scan:{title:'Port Scan',metric:'Distinct destination ports in 60s',min:3,max:40,step:1,unit:'ports',note:'짧은 시간 많은 포트 접근을 감지. 정상 스캐너도 FP.',attack:'scan'},beacon:{title:'C2 Beaconing',metric:'최대 허용 Inter-arrival CV',min:0.01,max:0.6,step:0.01,unit:'CV',note:'CV가 낮은 주기적 통신 탐지. Health check도 FP.',attack:'beacon'},dns:{title:'DNS tunneling 후보',metric:'첫 번째 DNS label entropy',min:1,max:4,step:0.05,unit:'bits',note:'엔트로피 + 길이 25자 이상. CDN/추적용 DNS에서 FP.',attack:'dns'},exfil:{title:'Data Exfiltration',metric:'60초 window outbound bytes',min:1000000,max:50000000,step:1000000,unit:'bytes',note:'대용량 외부 송신 탐지. 정상 Backup도 FP.',attack:'exfil'},brute:{title:'Brute Force',metric:'120초 인증 실패 횟수',min:2,max:17,step:1,unit:'fails',note:'동일 src/user/dst 내 실패 수. CI 인증 설정 오류도 FP.',attack:'brute'},lateral:{title:'Lateral Movement',metric:'60초 내부 privileged dst hosts',min:2,max:9,step:1,unit:'hosts',note:'내부 서버 사이 SSH/SMB/RDP fan-out. 관리 작업에서 FP.',attack:'lateral'}};
+function groupBy(arr,fn){const m=new Map();for(const e of arr){let k=fn(e);if(!m.has(k))m.set(k,[]);m.get(k).push(e)}return m}
+function entropy(s){const counts={};for(let c of s){counts[c]=(counts[c]||0)+1}return Object.values(counts).reduce((x,n)=>{let p=n/s.length;return x-p*Math.log2(p)},0)}
+function computeRule(rule=state.rule,t=state.thresholds[rule],events=evs){const hits=new Set();const notes=[];function flag(rows,detail){rows.forEach(e=>hits.add(e.id));notes.push(detail)}
+if(rule==='scan'){const groups=groupBy(events.filter(e=>e.event_type==='conn'&&['S0','REJ'].includes(e.conn_state)),e=>e.src_ip+'|'+Math.floor(e.ts/60));for(const [k,v] of groups){let n=new Set(v.map(x=>x.dst_port)).size;if(n>=t)flag(v,`${k.split('|')[0]} · ${n} unique ports / 60s`)}}
+if(rule==='beacon'){let groups=groupBy(events.filter(e=>e.event_type==='conn'),e=>[e.src_ip,e.dst_ip,e.dst_port].join('|'));for(const [k,v] of groups){if(v.length<12)continue;v.sort((a,b)=>a.ts-b.ts);let ds=v.slice(1).map((x,i)=>x.ts-v[i].ts),mean=ds.reduce((a,b)=>a+b,0)/ds.length;if(!mean)continue;let sd=Math.sqrt(ds.reduce((a,x)=>a+(x-mean)**2,0)/ds.length),cv=sd/mean;if(cv<=t)flag(v,`${k.replaceAll('|','→')} · CV=${cv.toFixed(3)}, n=${v.length}`)}}
+if(rule==='dns'){for(const e of events.filter(e=>e.event_type==='dns')){let label=e.domain.split('.')[0];let en=entropy(label);if(label.length>=25&&en>=t)flag([e],`${e.src_ip} · label length=${label.length}, entropy=${en.toFixed(2)}`)}}
+if(rule==='exfil'){let groups=groupBy(events.filter(e=>e.event_type==='conn'&&!e.dst_ip.startsWith('10.')),e=>e.src_ip+'|'+e.dst_ip+'|'+Math.floor(e.ts/60));for(let [k,v] of groups){let sum=v.reduce((a,x)=>a+x.bytes_out,0);if(sum>=t)flag(v,`${k.split('|').slice(0,2).join(' → ')} · ${fmt(sum)} bytes`)}}
+if(rule==='brute'){let groups=groupBy(events.filter(e=>e.event_type==='auth'&&e.auth_result==='failure'),e=>[e.src_ip,e.dst_ip,e.username,Math.floor(e.ts/120)].join('|'));for(let [k,v] of groups)if(v.length>=t)flag(v,`${k.split('|').slice(0,3).join(' / ')} · ${v.length} failures`) }
+if(rule==='lateral'){let groups=groupBy(events.filter(e=>e.event_type==='conn'&&e.dst_ip.startsWith('10.')&&[22,445,3389].includes(e.dst_port)),e=>e.src_ip+'|'+Math.floor(e.ts/60));for(let [k,v] of groups){let n=new Set(v.map(x=>x.dst_ip)).size;if(n>=t)flag(v,`${k.split('|')[0]} · ${n} internal hosts`)}}
+return {hits,notes,stats:score(hits,events,rule)};}
+function score(hits,events,rule){let tp=0,fp=0,fn=0,tn=0;for(let e of events){let truth=e.scenario===ruleDefs[rule]?.attack;let predicted=hits.has(e.id);if(truth&&predicted)tp++;else if(!truth&&predicted)fp++;else if(truth)fn++;else tn++}const p=tp+fp?tp/(tp+fp):0,r=tp+fn?tp/(tp+fn):0;return {tp,fp,fn,tn,precision:p,recall:r,f1:p+r?2*p*r/(p+r):0}}
+function metric(name,v,cl){return `<div class="metric ${cl||''}"><div class="lab">${name}</div><div class="val">${v}</div></div>`}
+function detection(){let d=ruleDefs[state.rule],r=state.lastResult?.rule===state.rule?state.lastResult.result:computeRule(),v=state.thresholds[state.rule];return `${header('DETECTION STUDIO / LABELLED SYNTHETIC TRAFFIC','탐지 룰 실험실','6가지 공격 시나리오를 대상으로 임계값을 바꾸고 탐지 결과, 정상 활동으로 인한 오탐, Precision / Recall을 직접 관찰하세요.')}<div class="card"><div class="panel-head"><h3>01 · 탐지 유형 선택</h3><span class="tag green">RULE ENGINE / LOCAL</span></div><div class="pill-group">${Object.entries(ruleDefs).map(([k,d])=>`<button class="pill ${k===state.rule?'active':''}" data-rule="${k}">${d.title}</button>`).join('')}</div><div class="grid-2" style="margin-top:22px"><div><div class="overline">RULE PARAMETER</div><h3 style="font-size:21px;margin:8px 0">${d.title}</h3><p>${d.note}</p><div class="field" style="margin:20px 0 10px"><label>${d.metric}: <span class="accent" id="thresholdLabel">${fmt(v)} ${d.unit}</span></label><input type="range" id="ruleThreshold" value="${v}" min="${d.min}" max="${d.max}" step="${d.step}"></div><button class="button primary" id="runRule">▶ Run detection</button> <button class="button" data-go="coding">Edit rule in JS →</button></div><div><div class="overline">ENGINE DETAILS</div><div class="lab-output">Data source: ${fmt(evs.length)} synthetic unified events\nTime window: 0–10 minutes\nLabelled attack class: ${d.title}\nThreshold: ${fmt(v)} ${d.unit}\nEvaluation unit: individual events (training only)\nNote: normal patterns are intentionally similar</div></div></div></div><div class="section-title">02 · Evaluation <small>Truth labels exist only for this educational dataset</small></div><div class="metrics-grid">${metric('PRECISION',(r.stats.precision*100).toFixed(1)+'%','good')}${metric('RECALL',(r.stats.recall*100).toFixed(1)+'%','good')}${metric('F1 SCORE',r.stats.f1.toFixed(3))}${metric('ALERTED EVENTS',r.hits.size)}</div><div class="grid-4" style="margin-top:10px">${metric('TRUE POSITIVE',r.stats.tp,'good')}${metric('FALSE POSITIVE',r.stats.fp,'bad')}${metric('FALSE NEGATIVE',r.stats.fn,'bad')}${metric('TRUE NEGATIVE',r.stats.tn)}</div><div class="grid-2" style="margin-top:15px"><div class="card"><h3>03 · 탐지 근거</h3><div class="lab-output" style="max-height:310px">${esc(r.notes.slice(0,25).join('\n')||'해당 임계값에서 조건에 일치하는 이벤트 없음')}</div></div><div class="card"><h3>04 · 오탐 분석 가이드</h3><p>일부러 정상 활동이 공격과 비슷하도록 생성했어요. 임계값을 높이면 오탐은 줄 수 있지만 미탐이 늘어날 수 있어요.</p><div class="callout">${state.rule==='scan'?'정상 취약점 스캐너 예외를 생각해보세요. 출발지 IP의 자산 유형/스캐너 승인 여부를 확인해야 합니다.':state.rule==='beacon'?'헬스 체크·API Poller와 C2를 구별하려면 목적지 평판, 프로세스, 주기와 변화량을 결합합니다.':state.rule==='dns'?'랜덤 서브도메인을 쓰는 CDN/Telemetry가 정상 오탐입니다. 엔트로피만으로 차단하지 마세요.':state.rule==='exfil'?'정상 백업 서비스와 데이터 유출을 구분하려면 승인된 업로드 대상과 프로세스, 파일 액세스 기록을 확인하세요.':state.rule==='brute'?'CI 계정 비밀번호 불일치가 반복 인증 실패를 만들 수 있습니다. 계정/자산 변경 이력을 연관하세요.':'자동화 관리 서버도 여러 호스트에 SSH/SMB/RDP 접근합니다. 자산 소유권 및 승인된 점검 작업 여부를 확인하세요.'}</div></div></div>`}
+const codeTemplates={scan:`// Return an array of event IDs to alert on.\n// events = synthetic log rows, params = {threshold: number}\n// Look for many distinct destination ports within a 60s bin.\nconst groups = new Map();\nfor (const e of events) {\n  if (e.event_type !== 'conn' || !['S0','REJ'].includes(e.conn_state)) continue;\n  const key = e.src_ip + '|' + Math.floor(e.ts / 60);\n  if (!groups.has(key)) groups.set(key, []);\n  groups.get(key).push(e);\n}\nconst hits = [];\nfor (const rows of groups.values()) {\n  const ports = new Set(rows.map(e => e.dst_port));\n  if (ports.size >= params.threshold) hits.push(...rows.map(e => e.id));\n}\nreturn hits;`,beacon:`// C2-beacon candidate: repeated, regular connections\nconst groups = new Map();\nfor (const e of events) {\n  if (e.event_type !== 'conn') continue;\n  const key = e.src_ip + '|' + e.dst_ip + '|' + e.dst_port;\n  if (!groups.has(key)) groups.set(key, []);\n  groups.get(key).push(e);\n}\nconst hits = [];\nfor (const rows of groups.values()) {\n  rows.sort((a,b)=>a.ts-b.ts);\n  if (rows.length < 12) continue;\n  const d = rows.slice(1).map((e,i)=>e.ts-rows[i].ts);\n  const avg = d.reduce((a,b)=>a+b,0)/d.length;\n  if (avg <= 0) continue;\n  const cv = Math.sqrt(d.reduce((a,b)=>a+(b-avg)**2,0)/d.length)/avg;\n  if (cv <= params.threshold) hits.push(...rows.map(e=>e.id));\n}\nreturn hits;`,dns:`// Suspiciously long high-entropy first DNS label\nfunction entropy(s) {\n  const counts = {};\n  for (const c of s) counts[c]=(counts[c]||0)+1;\n  return Object.values(counts).reduce((sum,n)=>{\n    const p=n/s.length; return sum-p*Math.log2(p);\n  },0);\n}\nreturn events.filter(e=>e.event_type==='dns')\n  .filter(e=> {\n    const label=e.domain.split('.')[0];\n    return label.length>=25 && entropy(label)>=params.threshold;\n  }).map(e=>e.id);`,exfil:`// Abnormal outbound bytes in a 60s bin\nconst groups = new Map();\nfor (const e of events) {\n  if (e.event_type!=='conn' || e.dst_ip.startsWith('10.')) continue;\n  const k=e.src_ip+'|'+e.dst_ip+'|'+Math.floor(e.ts/60);\n  if(!groups.has(k))groups.set(k,[]);\n  groups.get(k).push(e);\n}\nreturn Array.from(groups.values()).filter(rows=>\n  rows.reduce((n,e)=>n+e.bytes_out,0)>=params.threshold\n).flatMap(rows=>rows.map(e=>e.id));`,brute:`// Repeated failed authentication within 120s\nconst groups=new Map();\nfor(const e of events){\n if(e.event_type!=='auth'||e.auth_result!=='failure')continue;\n const k=[e.src_ip,e.dst_ip,e.username,Math.floor(e.ts/120)].join('|');\n if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);\n}\nreturn Array.from(groups.values()).filter(rows=>rows.length>=params.threshold).flatMap(rows=>rows.map(e=>e.id));`,lateral:`// Fan-out to internal management services\nconst groups=new Map();\nfor(const e of events){\n if(e.event_type!=='conn'||!e.dst_ip.startsWith('10.')||![22,445,3389].includes(e.dst_port))continue;\n const k=e.src_ip+'|'+Math.floor(e.ts/60);\n if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);\n}\nreturn Array.from(groups.values()).filter(rows=>\n new Set(rows.map(e=>e.dst_ip)).size>=params.threshold\n).flatMap(rows=>rows.map(e=>e.id));`};
+let codeCache={};
+function coding(){return `${header('CODE PLAYGROUND / ISOLATED WORKER','코드를 직접 수정하고 실행','아래 JavaScript 코드가 브라우저의 별도 Worker에서 합성 이벤트를 분석합니다. 무한 루프에는 2초 타임아웃이 적용됩니다.')}<div class="card"><div class="panel-head"><h3>Detection rule editor</h3><span class="tag green">LOCAL EXECUTION</span></div><div class="controls-row"><div class="field" style="flex:1"><label>Template</label><select id="codeTemplate">${Object.entries(ruleDefs).map(([id,d])=>`<option value="${id}" ${state.codeType===id?'selected':''}>${d.title}</option>`).join('')}</select></div><div class="field" style="max-width:175px"><label>Threshold</label><input id="codeThreshold" type="number" value="${state.thresholds[state.codeType]}" step="any"></div><button class="button" id="resetCode">원본 코드</button></div><p>사용법: <code>events</code> 배열과 <code>params.threshold</code>가 제공됩니다. <code>return ['ev-0001', ...]</code> 형태로 Alert 대상 이벤트 ID를 반환하세요. 공격 정답 라벨은 Worker에 제공하지 않습니다.</p><textarea id="codeEditor" class="code-editor" aria-label="Detection code editor" spellcheck="false">${esc(codeCache[state.codeType]??codeTemplates[state.codeType])}</textarea><div class="controls-row" style="margin-top:13px"><button class="button primary" id="executeCode">▶ Run code</button><button class="button" id="copyCode">코드 복사</button><button class="button" id="exportData">↓ 합성 JSON</button><span class="muted" style="font-size:11px">실제 네트워크 접근·백엔드 없음</span></div></div><div class="section-title">Execution output <small>max 2 seconds · isolated Web Worker</small></div><div id="codeResults" class="card"><div class="lab-output">Run code를 클릭하면 Alert IDs와 평가 결과가 나타납니다.</div></div><div class="callout warn">이 코드 실행기는 학습용 JS Worker입니다. 임의의 외부 코드나 비밀키를 붙여넣지 마세요. 사이트는 업로드를 요구하지 않고 모든 실습 데이터는 브라우저 내부에 머뭅니다.</div>`}
+function quiz(){let finished=state.quizFinished;const answered=Object.keys(state.answers).length;let scoreN=QUIZ.filter((q,i)=>state.answers[i]===q.a).length;return `${header('ASSESSMENT / 12 QUESTIONS','Detection Engineering 실력 점검','네트워크 / 텔레메트리 / 탐지 엔지니어링 / Agent 안전 설계의 핵심 질문입니다.')}<div class="card"><div class="panel-head"><h3>진행률 ${answered}/${QUIZ.length}</h3><span class="tag ${finished?'green':''}">${finished?`완료 · ${scoreN}/${QUIZ.length}`:'SELF-ASSESSMENT'}</span></div><div class="progress-line"><div style="width:${answered/QUIZ.length*100}%"></div></div></div>${QUIZ.map((q,i)=>`<div class="question"><div class="overline">QUESTION ${String(i+1).padStart(2,'0')}</div><h3>${esc(q.q)}</h3>${q.o.map((o,j)=>`<label class="answer-option ${finished&&j===q.a?'correct':finished&&state.answers[i]===j?'wrong':''}"><input type="radio" name="q${i}" value="${j}" data-quiz="${i}" ${state.answers[i]===j?'checked':''} ${finished?'disabled':''}>${esc(o)}</label>`).join('')}${finished?`<p class="accent" style="font-size:12px">해설: ${esc(q.e)}</p>`:''}</div>`).join('')}<div class="card"><div class="panel-head"><h3>${finished?`결과: ${scoreN}/${QUIZ.length}문항 정답`:'완료 후 점수와 해설 확인'}</h3>${finished?`<span class="quiz-result accent">${Math.round(scoreN/QUIZ.length*100)}%</span>`:''}</div><div class="controls-row"><button class="button primary" id="gradeQuiz" ${answered<QUIZ.length||finished?'disabled':''}>채점하기</button><button class="button" id="resetQuiz">다시 풀기</button></div></div>`}
+function resources(){return `${header('REFERENCE LIBRARY / OFFICIAL SOURCES','공식 문서와 로컬 실행 방법','실습에 사용된 용어와 로그 스키마를 검증하기 위한 공식 문서 목록입니다. 이 사이트의 가상 이벤트와 실제 프로덕션 스키마를 혼동하지 마세요.')}<div class="grid-2">${REFERENCE_LINKS.map(([name,url,why])=>`<div class="card"><div class="overline">DOCUMENTATION</div><h3 style="margin-top:12px"><a href="${url}" target="_blank" rel="noreferrer">${esc(name)} ↗</a></h3><p>${esc(why)}</p></div>`).join('')}</div><div class="section-title">다운로드한 프로젝트 실행</div><div class="card article"><h3>브라우저 웹사이트 실행</h3><pre>cd detection-engineering-lab
+python -m http.server 8000
+# 브라우저에서 http://localhost:8000 접속</pre><h3>Python Detection Lab 실행 (표준 라이브러리만)</h3><pre>python labs/detector.py --rule scan --threshold 18
+python labs/detector.py --rule beacon --threshold 0.16
+python labs/detector.py --rule all
+python -m unittest discover -s tests -v</pre><h3>OS 필수 Python 실습</h3><pre>python labs/os_essentials.py all
+python labs/os_essentials.py fd
+python labs/os_essentials.py permissions
+python labs/os_essentials.py correlation</pre><p>실제 시스템을 변경하지 않고 현재 실행 프로세스 및 임시파일만 사용해 안전하게 실습합니다. Linux 전용 /proc, cgroup 실습은 Linux에서 진행하세요.</p><p>실제 로그를 업로드하거나 다른 사람의 네트워크를 스캔하지 않고, 저장소의 합성 데이터에서만 동작하도록 설계했습니다.</p></div>`}
+function wire(){const pg=$('#page');$$('[data-go]',pg).forEach(e=>{e.addEventListener('click',()=>nav(e.dataset.go));e.addEventListener('keydown',event=>{if(event.key==='Enter')nav(e.dataset.go)})});$('#toggleComplete')?.addEventListener('click',e=>{const id=e.target.dataset.id;state.progress.has(id)?state.progress.delete(id):state.progress.add(id);save();render();toast('학습 진도 저장됨')});$$('[data-tab]',pg).forEach(e=>e.addEventListener('click',()=>{state.tab=e.dataset.tab;render()}));$$('[data-tcp-step]',pg).forEach(e=>e.addEventListener('click',()=>{tcpStep=Number(e.dataset.tcpStep);render()}));$('#cidrRun')?.addEventListener('click',cidrCompute);$('#dnsRun')?.addEventListener('click',dnsCompute);$$('[data-domain]',pg).forEach(e=>e.addEventListener('click',()=>{$('#dnsInput').value=e.dataset.domain;dnsCompute()}));$$('[data-sensor]',pg).forEach(e=>e.addEventListener('click',()=>{$$('[data-sensor]').forEach(x=>x.classList.toggle('active',x===e));$('#tlsResult').innerHTML=tlsOutput(e.dataset.sensor)}));if($('#tlsResult'))$('#tlsResult').innerHTML=tlsOutput('network');
+$('#logScenario')?.addEventListener('change',e=>{state.filter=e.target.value;state.logSelected=null;render()});$('#logType')?.addEventListener('change',e=>{state.type=e.target.value;state.logSelected=null;render()});$('#logSearch')?.addEventListener('change',e=>{state.search=e.target.value;state.logSelected=null;render()});$('#resetLogs')?.addEventListener('click',()=>{state.filter='all';state.type='all';state.search='';state.logSelected=null;render()});$('#exportLogs')?.addEventListener('click',exportCSV);$$('[data-event]',pg).forEach(e=>e.addEventListener('click',()=>{state.logSelected=evs.find(x=>x.id===e.dataset.event);$$('.event-row').forEach(r=>r.classList.toggle('selected',r===e));$('#eventDetail').textContent=JSON.stringify(state.logSelected,null,2)}));
+$$('[data-rule]',pg).forEach(e=>e.addEventListener('click',()=>{state.rule=e.dataset.rule;state.lastResult=null;render()}));$('#ruleThreshold')?.addEventListener('input',e=>{$('#thresholdLabel').textContent=`${fmt(e.target.value)} ${ruleDefs[state.rule].unit}`});$('#ruleThreshold')?.addEventListener('change',e=>{state.thresholds[state.rule]=Number(e.target.value);state.lastResult=null;render()});$('#runRule')?.addEventListener('click',()=>{state.lastResult={rule:state.rule,result:computeRule()};render();toast('탐지 룰 실행 완료')});
+$('#codeTemplate')?.addEventListener('change',e=>{codeCache[state.codeType]=$('#codeEditor').value;state.codeType=e.target.value;render()});$('#codeEditor')?.addEventListener('input',e=>{codeCache[state.codeType]=e.target.value});$('#resetCode')?.addEventListener('click',()=>{codeCache[state.codeType]=codeTemplates[state.codeType];$('#codeEditor').value=codeTemplates[state.codeType];toast('기본 코드로 복구했어요')});$('#copyCode')?.addEventListener('click',()=>{navigator.clipboard?.writeText($('#codeEditor').value).then(()=>toast('코드 복사됨')).catch(()=>toast('복사 실패'))});$('#exportData')?.addEventListener('click',()=>download(JSON.stringify(evs,null,2),'synthetic-detection-events.json','application/json'));$('#executeCode')?.addEventListener('click',executeCode);
+$$('[data-deep-copy]',pg).forEach(e=>e.addEventListener('click',()=>{const n=DEEP_NOTES[e.dataset.deepCopy];if(n)copyText(n.code)}));
+$$('[data-recipe]',pg).forEach(e=>e.addEventListener('click',()=>{state.recipeSelected=e.dataset.recipe;render()}));
+$$('[data-recipe-cat]',pg).forEach(e=>e.addEventListener('click',()=>{state.recipeCategory=e.dataset.recipeCat;const rows=CODE_RECIPES.filter(r=>state.recipeCategory==='all'||r.category===state.recipeCategory);if(!rows.some(r=>r.id===state.recipeSelected))state.recipeSelected=rows[0].id;render()}));
+$$('[data-recipe-copy]',pg).forEach(e=>e.addEventListener('click',()=>{const n=CODE_RECIPES.find(x=>x.id===e.dataset.recipeCopy);if(n)copyText(n.code)}));
+$$('[data-case]',pg).forEach(e=>e.addEventListener('click',()=>{state.caseSelected=e.dataset.case;render()}));
+$$('[data-case-copy]',pg).forEach(e=>e.addEventListener('click',()=>{const n=DETECTION_CASES.find(x=>x.id===e.dataset.caseCopy);if(n)copyText(n.python)}));
+if(state.view==='oslab' && window.wireOsLab)window.wireOsLab();
+$('#streamRun')?.addEventListener('click',()=>{state.streamLateness=Number($('#streamLateness').value);state.streamThreshold=Math.max(1,Math.min(20,Number($('#streamThreshold').value)||4));state.streamDedup=$('#streamDedup').value==='yes';render();toast('합성 이벤트 리플레이 완료')});
+$$('[data-quiz]',pg).forEach(e=>e.addEventListener('change',ev=>{state.answers[Number(ev.target.dataset.quiz)]=Number(ev.target.value);$('#gradeQuiz').disabled=Object.keys(state.answers).length!==QUIZ.length;$('.progress-line>div',pg).style.width=(Object.keys(state.answers).length/QUIZ.length*100)+'%'}));$('#gradeQuiz')?.addEventListener('click',()=>{state.quizFinished=true;render()});$('#resetQuiz')?.addEventListener('click',()=>{state.quizFinished=false;state.answers={};render()});}
+function cidrCompute(){const ip=$('#cidrIP').value.trim(),pre=Number($('#cidrPrefix').value),out=$('#cidrResult');try{const oct=ip.split('.');if(oct.length!==4||oct.some(x=>!/^(0|[1-9]\d{0,2})$/.test(x)||+x>255)||!Number.isInteger(pre)||pre<0||pre>32)throw new Error('유효한 IPv4 / Prefix(0~32)를 입력하세요.');let addr=oct.reduce((a,x)=>((a<<8)|+x)>>>0,0),mask=pre===0?0:(0xffffffff<<(32-pre))>>>0,network=(addr&mask)>>>0,broadcast=(network|(~mask>>>0))>>>0;const asIP=n=>[24,16,8,0].map(v=>(n>>>v)&255).join('.');const cnt=2**(32-pre);out.textContent=`Address       : ${ip}/${pre}\nSubnet Mask   : ${asIP(mask)}\nNetwork       : ${asIP(network)}\nBroadcast     : ${asIP(broadcast)}\nAddresses     : ${fmt(cnt)}\nTraditional usable: ${pre<=30?fmt(Math.max(0,cnt-2)):'특수 규칙 (/31, /32)'}\nPrivate IPv4  : ${privateIP(addr)?'Yes':'No'}\nHost range    : ${pre<=30?asIP(network+1)+' → '+asIP(broadcast-1):'Point-to-point / host special case'}`;}catch(e){out.textContent='ERROR: '+e.message}}
+function privateIP(n){return n>>>24===10||n>>>20===0xac1||n>>>16===0xc0a8}
+function dnsCompute(){let s=$('#dnsInput').value.trim().toLowerCase().replace(/\.$/,'');let out=$('#dnsResult');if(!s||s.length>253||!/^[a-z0-9.-]+$/.test(s)||s.split('.').some(x=>!x||x.length>63)){out.textContent='유효한 DNS 이름을 입력하세요 (ASCII label 최대 63자).';return}let lab=s.split('.')[0],h=entropy(lab);out.textContent=`FQDN: ${s}\nTotal length: ${s.length}\nLabels: ${s.split('.').length}\nFirst label length: ${lab.length}\nFirst label entropy: ${h.toFixed(3)} bits/char\nLong first label: ${lab.length>=25?'Yes':'No'}\nHigh entropy (lab threshold 3.65): ${h>=3.65?'Yes':'No'}\n\n⚠ 교육용 heuristic. 악성 판정 불가.\nNXDOMAIN ratio / volume / asset context 필요.`}
+function copyText(s){navigator.clipboard?.writeText(s).then(()=>toast('코드 복사 완료')).catch(()=>toast('클립보드 복사 실패'))}
+function csv(rows){const keys=['id','ts','event_type','src_ip','src_port','dst_ip','dst_port','proto','bytes_out','bytes_in','conn_state','domain','process','username','auth_result','scenario','malicious'];return [keys.join(','),...rows.map(e=>keys.map(k=>{let s=String(e[k]??'');return '"'+s.replace(/"/g,'""')+'"'}).join(','))].join('\n')}
+function download(s,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function exportCSV(){download(csv(filterLogs()),'synthetic-network-logs.csv','text/csv;charset=utf-8');toast('합성 CSV 다운로드')}
+let currentWorker=null;function executeCode(){let btn=$('#executeCode'),out=$('#codeResults'),code=$('#codeEditor').value,rule=state.codeType,t=Number($('#codeThreshold').value);state.thresholds[rule]=t;codeCache[rule]=code;btn.disabled=true;btn.textContent='실행 중…';out.innerHTML='<div class="lab-output">웹 Worker에서 실행하는 중…</div>';if(currentWorker)currentWorker.terminate();let workerScript=`self.onmessage = function(e){try{const fn=new Function('events','params',e.data.code);const hits=fn(e.data.events,e.data.params);self.postMessage({ok:true,hits});}catch(err){self.postMessage({ok:false,error:String(err)});}};`;let url=URL.createObjectURL(new Blob([workerScript],{type:'application/javascript'}));let w=new Worker(url);URL.revokeObjectURL(url);currentWorker=w;let settled=false;const finish=(x)=>{if(settled)return;settled=true;clearTimeout(timer);w.terminate();currentWorker=null;btn.disabled=false;btn.textContent='▶ Run code';if(!x.ok){out.innerHTML=`<div class="lab-output" style="color:var(--danger)">${esc(x.error)}</div>`;return}if(!Array.isArray(x.hits)){out.innerHTML='<div class="lab-output">ERROR: return 값은 이벤트 ID 배열이어야 합니다.</div>';return}let legal=new Set(evs.map(x=>x.id));let hits=new Set(x.hits.filter(id=>typeof id==='string'&&legal.has(id))),s=score(hits,evs,rule);out.innerHTML=`<div class="metrics-grid">${metric('PRECISION',(s.precision*100).toFixed(1)+'%','good')}${metric('RECALL',(s.recall*100).toFixed(1)+'%','good')}${metric('FALSE POSITIVE',s.fp,'bad')}${metric('FALSE NEGATIVE',s.fn,'bad')}</div><div class="section-title">Results · ${hits.size} events alerted</div><div class="lab-output">${esc(JSON.stringify({rule,threshold:t,tp:s.tp,fp:s.fp,fn:s.fn,tn:s.tn,alert_ids:[...hits].slice(0,50)},null,2))}</div>`;};let timer=setTimeout(()=>finish({ok:false,error:'Timeout: 실행이 2초를 초과했습니다. 루프/연산량을 확인하세요.'}),2000);w.onmessage=e=>finish(e.data);w.onerror=e=>finish({ok:false,error:'Worker 오류: '+e.message});w.postMessage({code,events:evs.map(({malicious,scenario,...rest})=>rest),params:{threshold:t}})}
+$$('.nav-item').forEach(e=>e.addEventListener('click',()=>nav(e.dataset.view)));$('#mobileToggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));window.addEventListener('hashchange',()=>{let hash=decodeURIComponent(location.hash.slice(1));if(hash!==state.view&&(pages[hash]||LESSONS.some(x=>x.id===hash))){state.view=hash;render()}});let initial=location.hash.slice(1);state.view=pages[initial]||LESSONS.some(x=>x.id===initial)?(initial||'overview'):'overview';render();
+})();
+
+</script>
+</body>
+</html>
